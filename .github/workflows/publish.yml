@@ -85,7 +85,7 @@ jobs:
                   changed = True
 
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-              output.write(f"changed={'true' if changed else 'false'}\n")
+              output.write(f"changed={'true' if changed else 'false'}\\n")
 
           print("Расписание изменилось" if changed else "Расписание без изменений")
           PY
@@ -93,6 +93,8 @@ jobs:
       - name: Настроить GitHub Pages
         if: steps.compare.outputs.changed == 'true' || github.event_name != 'schedule'
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Подготовить только файлы сайта
         if: steps.compare.outputs.changed == 'true' || github.event_name != 'schedule'
