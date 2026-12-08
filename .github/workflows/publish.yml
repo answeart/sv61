@@ -1,0 +1,117 @@
+name: Обновление графика и публикация
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - data.json
+  schedule:
+    - cron: "0 * * * *"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Получить исходный код
+        uses: actions/checkout@v4
+
+      - name: Сохранить опубликованный график для сравнения
+        run: |
+          if curl --fail --silent --show-error --location \
+            "https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/data.json?check=${GITHUB_RUN_ID}" \
+            --output /tmp/previous-data.json; then
+            echo "Предыдущий график сохранён"
+          else
+            rm -f /tmp/previous-data.json
+            echo "Предыдущий график недоступен — первая публикация или временная ошибка"
+          fi
+
+      - name: Подготовить Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Получить актуальный график
+        id: update_data
+        continue-on-error: true
+        run: python scripts/update_schedule.py
+
+      - name: Использовать предыдущий график при ошибке API
+        if: steps.update_data.outcome != 'success'
+        run: |
+          if [ -s /tmp/previous-data.json ]; then
+            cp /tmp/previous-data.json data.json
+            echo "Оставляем последнюю опубликованную версию графика"
+          else
+            echo "Нет предыдущего графика для безопасной публикации"
+            exit 1
+          fi
+
+      - name: Проверить, изменилось ли расписание
+        id: compare
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          previous_path = Path("/tmp/previous-data.json")
+          current_path = Path("data.json")
+
+          def comparable(path):
+              value = json.loads(path.read_text(encoding="utf-8"))
+              value.pop("updated_at", None)
+              return value
+
+          changed = True
+          if previous_path.is_file() and current_path.is_file():
+              try:
+                  changed = comparable(previous_path) != comparable(current_path)
+              except (ValueError, TypeError):
+                  changed = True
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"changed={'true' if changed else 'false'}\n")
+
+          print("Расписание изменилось" if changed else "Расписание без изменений")
+          PY
+
+      - name: Настроить GitHub Pages
+        if: steps.compare.outputs.changed == 'true' || github.event_name != 'schedule'
+        uses: actions/configure-pages@v5
+
+      - name: Подготовить только файлы сайта
+        if: steps.compare.outputs.changed == 'true' || github.event_name != 'schedule'
+        run: |
+          mkdir -p public
+          cp index.html data.json sw.js manifest.webmanifest public/
+
+      - name: Собрать сайт
+        if: steps.compare.outputs.changed == 'true' || github.event_name != 'schedule'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+      # GitHub может не сразу показать только что загруженный Pages-артефакт через API.
+      - name: Дождаться регистрации артефакта
+        if: steps.compare.outputs.changed == 'true' || github.event_name != 'schedule'
+        run: sleep 10
+
+      - name: Опубликовать сайт
+        if: steps.compare.outputs.changed == 'true' || github.event_name != 'schedule'
+        id: deployment
+        uses: actions/deploy-pages@v4
