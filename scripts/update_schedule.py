@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Fetch Mykolaivoblenergo schedule and produce data.json for GitHub Pages."""
-import json, time
+import json
+import time
 from datetime import datetime, timezone
 from urllib.request import Request, urlopen
-from urllib.error import URLError, HTTPError
 from zoneinfo import ZoneInfo
 
 BASE = "https://off.energy.mk.ua"
@@ -14,11 +14,18 @@ URLS = {
     "active": BASE + "/api/v2/schedule/active",
 }
 
+
 def get_json(url):
     last = None
     for attempt in range(4):
         try:
-            req = Request(url, headers={"User-Agent":"sv61-schedule/1.0 (+GitHub Actions)", "Accept":"application/json"})
+            req = Request(
+                url,
+                headers={
+                    "User-Agent": "sv61-schedule/1.0 (+GitHub Actions)",
+                    "Accept": "application/json",
+                },
+            )
             with urlopen(req, timeout=25) as response:
                 if response.status != 200:
                     raise RuntimeError(f"HTTP {response.status} for {url}")
@@ -29,6 +36,7 @@ def get_json(url):
                 time.sleep(2 ** attempt)
     raise RuntimeError(f"Не удалось получить {url}: {last}")
 
+
 def rows(value):
     if isinstance(value, list):
         return value
@@ -38,12 +46,16 @@ def rows(value):
                 return value[key]
     raise RuntimeError("Неожиданный формат ответа API")
 
+
 def main():
     queues = rows(get_json(URLS["queues"]))
     times = rows(get_json(URLS["times"]))
     active = rows(get_json(URLS["active"]))
 
-    queue = next((q for q in queues if str(q.get("name", "")).strip() == "6.1"), None)
+    queue = next(
+        (q for q in queues if str(q.get("name", "")).strip() == "6.1"),
+        None,
+    )
     if not queue:
         raise RuntimeError("Очередь 6.1 не найдена в официальном API")
     qid = queue.get("id")
@@ -69,36 +81,67 @@ def main():
             if not raw_from:
                 continue
             try:
-                dt = datetime.fromisoformat(raw_from.replace("Z", "+00:00")).astimezone(TZ)
+                dt = datetime.fromisoformat(
+                    raw_from.replace("Z", "+00:00")
+                ).astimezone(TZ)
             except ValueError:
                 continue
             if dt.date() == target:
                 selected_day = day
                 break
-        slots = [{"start": f"{i//2:02d}:{'30' if i%2 else '00'}",
-                  "end": f"{(i+1)//2:02d}:{'30' if (i+1)%2 else '00'}",
-                  "status": "enable", "type": "ENABLE"} for i in range(48)]
+
+        default_status = "enable" if selected_day else "unknown"
+        default_type = "ENABLE" if selected_day else None
+        slots = [
+            {
+                "start": f"{i // 2:02d}:{'30' if i % 2 else '00'}",
+                "end": f"{(i + 1) // 2:02d}:{'30' if (i + 1) % 2 else '00'}",
+                "status": default_status,
+                "type": default_type,
+            }
+            for i in range(48)
+        ]
+
         if selected_day:
             for item in selected_day.get("series", []):
                 if str(item.get("outage_queue_id")) != str(qid):
                     continue
-                interval = time_map.get(int(item.get("time_series_id", -1)))
+                try:
+                    interval = time_map.get(int(item.get("time_series_id", -1)))
+                except (TypeError, ValueError):
+                    interval = None
                 if not interval:
                     continue
+
                 start, end = interval
                 try:
                     first = int(start[:2]) * 2 + int(start[3:5]) // 30
                     last = int(end[:2]) * 2 + int(end[3:5]) // 30
                 except (ValueError, IndexError):
                     continue
+
                 status_type = str(item.get("type", "")).upper()
-                status = ("off" if status_type in ("OFF", "SURE_OFF")
-                          else "probably" if status_type == "PROBABLY_OFF"
-                          else "enable" if status_type == "ENABLE" else "unknown")
+                status = (
+                    "off" if status_type in ("OFF", "SURE_OFF")
+                    else "probably" if status_type == "PROBABLY_OFF"
+                    else "enable" if status_type == "ENABLE"
+                    else "unknown"
+                )
                 for i in range(max(0, first), min(48, last)):
                     slots[i]["status"] = status
                     slots[i]["type"] = status_type or None
-        days.append({"date": target.isoformat(), "slots": slots, "available": selected_day is not None})
+
+        days.append({
+            "date": target.isoformat(),
+            "slots": slots,
+            "available": selected_day is not None,
+        })
+
+    if not any(day["available"] for day in days):
+        raise RuntimeError(
+            "API не вернуло расписание ни на сегодня, ни на завтра; "
+            "не публикуем пустые данные"
+        )
 
     result = {
         "queue": "6.1",
@@ -110,6 +153,7 @@ def main():
     with open("data.json", "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, separators=(",", ":"))
     print("Готово: очередь 6.1, даты", ", ".join(d["date"] for d in days))
+
 
 if __name__ == "__main__":
     main()
