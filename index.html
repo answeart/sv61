@@ -104,13 +104,13 @@ body[data-theme="light"] .foot{color:#71849b}
 
 /* Светлая тема: контрастные состояния, выделение и карточка выбранного интервала */
 body[data-theme="light"] .slot.selected{
- border-top:2px solid #713b79;
- border-bottom:2px solid #713b79;
- filter:brightness(.94) saturate(1.18);
- box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 3px #713b79,0 0 0 1px #713b79,0 0 9px #713b7955
+ border-top:2px solid #263e58;
+ border-bottom:2px solid #263e58;
+ filter:brightness(.96) saturate(1.08);
+ box-shadow:inset 0 0 0 1px #fff,inset 0 0 0 2px #263e58,0 0 0 1px #263e58,0 0 7px #263e5838
 }
-body[data-theme="light"] .slot.selected-zone-start{border-left:2px solid #713b79}
-body[data-theme="light"] .slot.selected-zone-end{border-right:2px solid #713b79}
+body[data-theme="light"] .slot.selected-zone-start{border-left:2px solid #263e58}
+body[data-theme="light"] .slot.selected-zone-end{border-right:2px solid #263e58}
 body[data-theme="light"] .slot.current-live{animation:lightCurrentGlow 3.6s ease-in-out infinite}
 body[data-theme="light"] .slot.current-live::after{background:#17283d;animation:lightCurrentPulse 3.6s ease-in-out infinite}
 body[data-theme="light"] .slot.current-live::before{border-color:#17283d;animation:lightCurrentEdge 3.6s ease-in-out infinite}
@@ -272,7 +272,7 @@ function render(forceDetails=false){
  for(let i=0;i<48;i++){
   const s=slots[i]||{status:"unknown",start:timeAt(i),end:timeAt(i+1)};
   const el=timeline.children[i];
-  const nextClass="slot "+(s.status||"unknown")+(activeRange&&i>=activeRange.first&&i<=activeRange.last?" selected":"")+(currentRange&&i>=currentRange.first&&i<=currentRange.last?" current-live":"");
+  const inSelectedRange=!!(activeRange&&i>=activeRange.first&&i<=activeRange.last);const nextClass="slot "+(s.status||"unknown")+(inSelectedRange?" selected":"")+(inSelectedRange&&i===activeRange.first?" selected-zone-start":"")+(inSelectedRange&&i===activeRange.last?" selected-zone-end":"")+(currentRange&&i>=currentRange.first&&i<=currentRange.last?" current-live":"");
   if(el.className!==nextClass)el.className=nextClass;
   const title=(s.start||timeAt(i))+" — "+(s.end||timeAt(i+1))+" · "+(labels[s.status]||labels.unknown);
   if(el.title!==title){el.title=title;el.setAttribute("aria-label",title);}
@@ -300,7 +300,30 @@ async function load(){
  }finally{loading=false}
 }
 $("moreBtn").onclick=()=>{const p=$("periods"),open=p.style.display!=="none";p.style.display=open?"none":"block";$("moreBtn").setAttribute("aria-expanded",String(!open));$("moreBtn").textContent=open?"Подробнее об отключениях ↓":"Скрыть подробности ↑"};
-$("timeline").addEventListener("click",event=>{const el=event.target.closest(".slot");if(!el)return;const index=Number(el.dataset.index);if(!Number.isInteger(index)||!renderedSlots[index])return;hidePopover();activeRange=getStatusRange(renderedSlots,index);for(let i=activeRange.first;i<=activeRange.last;i++){const part=$("timeline").children[i];part?.classList.add("selected");if(i===activeRange.first)part?.classList.add("selected-zone-start");if(i===activeRange.last)part?.classList.add("selected-zone-end");}showPopover(activeRange)});
+function selectTimelineSlot(event){
+ const el=event.target.closest(".slot");
+ if(!el)return;
+ const index=Number(el.dataset.index);
+ if(!Number.isInteger(index)||!renderedSlots[index])return;
+ hidePopover();
+ activeRange=getStatusRange(renderedSlots,index);
+ for(let i=activeRange.first;i<=activeRange.last;i++){
+  const part=$("timeline").children[i];
+  part?.classList.add("selected");
+  if(i===activeRange.first)part?.classList.add("selected-zone-start");
+  if(i===activeRange.last)part?.classList.add("selected-zone-end");
+ }
+ showPopover(activeRange);
+}
+// Мышь и сенсорный экран выбирают интервал сразу при нажатии.
+// Click оставлен только для клавиатурной активации кнопок.
+$("timeline").addEventListener("pointerdown",event=>{
+ if(event.pointerType==="mouse"&&event.button!==0)return;
+ selectTimelineSlot(event);
+});
+$("timeline").addEventListener("click",event=>{
+ if(event.detail===0)selectTimelineSlot(event);
+});
 $("popClose").onclick=hidePopover;
 $("todayTab").onclick=()=>{selected=0;render()};
 $("tomorrowTab").onclick=()=>{selected=1;render()};
