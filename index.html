@@ -141,7 +141,7 @@ function render(){
  if(day.date===today){next=all.find(s=>slotMinutes(s.start)>nowMin&&s.status!==slots[Math.min(47,Math.floor(nowMin/30))]?.status)}
  else next=all.find((s,i)=>i>0&&s.status!==all[i-1].status);
  $("nextChange").textContent=next?next.start:"Нет ближайших изменений";
- $("updatedAt").textContent=payload.updated_at?new Date(payload.updated_at).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"}):"—";
+ $("updatedAt").textContent=payload.updated_at?new Date(payload.updated_at).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Kyiv"}):"—";
  $("footnote").textContent="Расписание очереди 6.1 · Время киевское"+(payload.stale?" · данные не обновились":"");
 }
 async function load(){
