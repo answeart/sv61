@@ -15,6 +15,7 @@ main{width:min(100%,640px);margin:auto;padding:22px 16px 40px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .brand{font-size:12px;font-weight:800;letter-spacing:.16em;color:#a9bdd5}
 .queue{border:1px solid #405674;border-radius:999px;padding:6px 12px;font-size:12px;color:#dce9f8;background:#14243a}
+.theme-btn{border:1px solid #405674;border-radius:999px;padding:7px 11px;background:#14243a;color:#eaf2fc;font:650 11px system-ui;white-space:nowrap;cursor:pointer}.top-actions{display:flex;align-items:center;gap:8px}
 h1{font-size:clamp(26px,7vw,32px);line-height:1.12;letter-spacing:-.035em;margin:24px 0 5px}
 .region{color:var(--muted);font-size:14px}
 .status{margin:20px 0 14px;padding:18px;border-radius:24px;background:linear-gradient(135deg,#1d3450,#14253a);border:1px solid #3b5878;display:flex;align-items:center;gap:14px;box-shadow:0 12px 30px #0002}
@@ -31,6 +32,7 @@ h1{font-size:clamp(26px,7vw,32px);line-height:1.12;letter-spacing:-.035em;margin
 .slot:focus-visible{outline:2px solid #f3f7fd;outline-offset:3px;z-index:3}
 .slot.selected{z-index:2;outline:2px solid #fff;outline-offset:-2px}
 .slot.current{z-index:1;outline:2px solid #f5f7ff;outline-offset:1px}
+.slot.current::after{content:"";position:absolute;inset:-2px;border:2px solid currentColor;border-radius:inherit;pointer-events:none;animation:currentPulse 2s ease-out infinite;z-index:2}@keyframes currentPulse{0%{opacity:.9;transform:scale(.92)}70%,100%{opacity:0;transform:scale(1.35)}}
 .slot.off{background:linear-gradient(180deg,#ff9a9f 0%,#f36b76 48%,#d94c5c 100%);color:#ff7b85}
 .slot.probably{background:linear-gradient(180deg,#ffe9a7 0%,#ffd36c 50%,#e7ae42 100%);color:#ffd56c}
 .slot.enable{background:linear-gradient(180deg,#83e9b5 0%,#4bd397 50%,#20a96e 100%);color:#55dba0}
@@ -70,11 +72,43 @@ h1{font-size:clamp(26px,7vw,32px);line-height:1.12;letter-spacing:-.035em;margin
 .foot{color:#71849e;font-size:10px;text-align:center;margin-top:16px}
 @media(min-width:480px){main{padding-top:30px}.timeline{height:66px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body[data-theme="light"]{color-scheme:light;--bg:#edf3fa;--panel:#fff;--panel2:#e5edf7;--muted:#61748d;--text:#17283d;--line:#d3dfed;background:radial-gradient(ellipse at 50% -12%,#d7e7f8 0,transparent 55%),var(--bg);color:var(--text)}
+body[data-theme="light"] .brand{color:#536982}
+body[data-theme="light"] .queue,body[data-theme="light"] .theme-btn{background:#fff;color:#29425e;border-color:#c4d3e4}
+body[data-theme="light"] .status{background:linear-gradient(135deg,#fff,#eaf2fb);border-color:#c6d7e9;box-shadow:0 12px 30px #29425e12}
+body[data-theme="light"] .status small{color:#647991}
+body[data-theme="light"] .card{background:linear-gradient(145deg,#fff,#f2f6fb);border-color:#cbd9e8;box-shadow:0 18px 44px #29425e12,inset 0 1px 0 #fff}
+body[data-theme="light"] .day-total{background:#fff0f0;border-color:#f2c9cc}
+body[data-theme="light"] .day-total span{color:#96666b}
+body[data-theme="light"] .tabs{background:#e7eef7;border-color:#ccd9e8}
+body[data-theme="light"] .tab{color:#536982}
+body[data-theme="light"] .tab[aria-selected=true]{background:#294968;color:#fff}
+body[data-theme="light"] .timeline{background:linear-gradient(145deg,#e5edf6,#dce6f1);border-color:#c5d4e5;box-shadow:inset 0 2px 8px #243d5812}
+body[data-theme="light"] .axis,body[data-theme="light"] .chart-axis{color:#647991}
+body[data-theme="light"] .legend{color:#405873}
+body[data-theme="light"] .slot-popover{box-shadow:0 10px 26px #29425e18}
+body[data-theme="light"] .pop-duration{background:#fff;color:#243b55}
+body[data-theme="light"] .pop-close{background:#e1eaf4;color:#29425e}
+body[data-theme="light"] .detail{border-color:#d8e2ee}
+body[data-theme="light"] .detail span{color:#657991}
+body[data-theme="light"] .more-btn{background:#e8eff7;color:#243d59;border-color:#c8d7e7}
+body[data-theme="light"] .period-group h3{color:#536982}
+body[data-theme="light"] .period-row{background:#e8eff7;color:#263d57}
+body[data-theme="light"] .detail-chart{background:linear-gradient(155deg,#f8fbff,#eaf1f8);border-color:#cbd9e8;box-shadow:inset 0 1px 0 #fff,0 9px 24px #29425e10}
+body[data-theme="light"] .chart-subtitle,body[data-theme="light"] .chart-key{color:#536982}
+body[data-theme="light"] .chart-key i{filter:saturate(.9)}
+body[data-theme="light"] .notice{color:#80652b;background:#f7edcf}
+body[data-theme="light"] .refresh-note{background:linear-gradient(135deg,#fff,#edf4fb);border-color:#cbd9e8;color:#405873}
+body[data-theme="light"] .refresh-note strong{color:#203954}
+body[data-theme="light"] .refresh-note a{color:#1764a5}
+body[data-theme="light"] .source{color:#536982}
+body[data-theme="light"] .foot{color:#71849b}
+
 </style>
 </head>
 <body>
 <main>
- <div class="top"><div class="brand">МОЯ ЭНЕРГИЯ</div><div class="queue">Очередь 6.1</div></div>
+ <div class="top"><div class="brand">МОЯ ЭНЕРГИЯ</div><div class="top-actions"><div class="queue">Очередь 6.1</div><button class="theme-btn" id="themeToggle" type="button" aria-label="Переключить тему">☀️ Светлая</button></div></div>
  <h1>График отключений</h1><div class="region">Николаевская область</div>
  <section class="status" aria-live="polite"><div class="status-dot" id="statusDot"></div><div><strong id="statusTitle">Загружаем расписание…</strong><small id="statusSub">Получаем данные с сайта облэнерго</small></div></section>
  <section class="card">
@@ -94,6 +128,17 @@ h1{font-size:clamp(26px,7vw,32px);line-height:1.12;letter-spacing:-.035em;margin
 </main>
 <script>
 const $=id=>document.getElementById(id);
+function applyTheme(theme){
+ const light=theme==="light";
+ document.body.dataset.theme=light?"light":"dark";
+ const button=$("themeToggle");
+ if(button){button.textContent=light?"🌙 Тёмная":"☀️ Светлая";button.setAttribute("aria-label",light?"Включить тёмную тему":"Включить светлую тему");}
+ try{localStorage.setItem("sv61-theme",light?"light":"dark")}catch(e){}
+}
+let initialTheme="dark";
+try{initialTheme=localStorage.getItem("sv61-theme")==="light"?"light":"dark"}catch(e){}
+applyTheme(initialTheme);
+$("themeToggle").addEventListener("click",()=>applyTheme(document.body.dataset.theme==="light"?"dark":"light"));
 let payload=null,selected=0,loading=false,renderedSlots=[],renderedDayKey="",activeRange=null;
 const labels={off:"Нет электричества",probably:"Возможно отключение",enable:"Электричество есть",unknown:"Нет актуальных данных"};
 function dateKey(d){return d.toLocaleDateString("en-CA",{timeZone:"Europe/Kyiv"})}
