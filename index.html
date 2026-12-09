@@ -53,6 +53,14 @@ h1{font-size:clamp(26px,7vw,32px);line-height:1.12;letter-spacing:-.035em;margin
 .more-btn:active{background:#263e5c}
 .periods{display:block;margin-top:14px}
 .period-group{margin-top:15px}.period-group h3{font-size:12px;color:#b5c5d8;margin:0 0 8px;font-weight:700}
+.detail-chart{margin:4px 0 19px;padding:15px 13px 12px;border:1px solid #344d6b;border-radius:19px;background:linear-gradient(155deg,#14283e,#101d30);box-shadow:inset 0 1px 0 #ffffff0a,0 9px 24px #0002}
+.chart-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
+.chart-title{font-size:13px;font-weight:750;letter-spacing:.01em}.chart-subtitle{font-size:10px;color:#8fa5bf;margin-top:3px}
+.chart-key{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:10px;color:#b9c8da;font-size:9px}
+.chart-key span{display:flex;align-items:center;gap:5px}.chart-key i{width:14px;height:2px;border-radius:3px;display:inline-block}
+.detail-chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart-axis{display:flex;justify-content:space-between;padding-left:34px;margin-top:1px;color:#8297b1;font-size:9px;font-variant-numeric:tabular-nums}
+
 .period-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 13px;margin-top:7px;border-radius:12px;background:#1a2a40;font-size:12px}
 .period-row b{font-variant-numeric:tabular-nums;font-size:13px}.period-row.off{border-left:3px solid var(--red)}.period-row.probably{border-left:3px solid var(--yellow)}
 .period-empty{color:var(--muted);font-size:12px;padding:7px 0}
@@ -108,9 +116,61 @@ function rangesFor(slots,status){
 function getStatusRange(slots,index){const status=slots[index]?.status||"unknown";let first=index,last=index;while(first>0&&(slots[first-1]?.status||"unknown")===status)first--;while(last<slots.length-1&&(slots[last+1]?.status||"unknown")===status)last++;return{status,first,last,start:slots[first]?.start||timeAt(first),end:slots[last]?.end||timeAt(last+1)}}
 function showPopover(range){$("popTime").textContent="С "+range.start+" до "+range.end;$("popState").textContent=labels[range.status]||labels.unknown;$("popDuration").textContent=durationText(range.start,range.end);$("slotPopover").dataset.status=range.status;$("slotPopover").classList.add("show")}
 function hidePopover(){ $("slotPopover").classList.remove("show");if(activeRange){for(let i=activeRange.first;i<=activeRange.last;i++)$("timeline").children[i]?.classList.remove("selected")}activeRange=null;$("slotPopover").removeAttribute("data-status"); }
+function renderDetailChart(slots){
+ const width=560,left=38,right=550,top=13,bottom=119,step=(right-left)/48;
+ const yFor={enable:25,probably:62,off:101,unknown:62};
+ const colorFor={enable:"#55dfa1",probably:"#ffd36c",off:"#ff737e",unknown:"#8294ab"};
+ let grid="";
+ for(const [status,y] of [["enable",25],["probably",62],["off",101]]){
+  grid+=`<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke="#ffffff" stroke-opacity=".10" stroke-dasharray="3 6"/>`;
+ }
+ for(let h=0;h<=24;h+=3){
+  const x=left+(right-left)*h/24;
+  grid+=`<line x1="${x}" y1="${top}" x2="${x}" y2="${bottom}" stroke="#ffffff" stroke-opacity=".07"/>`;
+ }
+ const labelsSvg=[["ВКЛ",25],["ВОЗМ.",62],["ОТКЛ",101]].map(([t,y])=>`<text x="30" y="${y+3}" fill="#91a6bf" font-size="9" text-anchor="end">${t}</text>`).join("");
+ let paths="";
+ for(let i=0;i<48;i++){
+  const status=slots[i]?.status||"unknown";
+  const y=yFor[status]??yFor.unknown;
+  const x1=left+i*step,x2=left+(i+1)*step;
+  if(status==="unknown"){
+   paths+=`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#8294ab" stroke-opacity=".48" stroke-width="1.3" stroke-dasharray="2 4"/>`;
+   continue;
+  }
+  const nextStatus=slots[i+1]?.status||status;
+  const nextY=yFor[nextStatus]??y;
+  paths+=`<path d="M ${x1} ${y} H ${x2}${i<47&&nextStatus!=="unknown"?` V ${nextY}`:""}" fill="none" stroke="${colorFor[status]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".96"/>`;
+  if(i===0||slots[i-1]?.status!==status){
+   paths+=`<circle cx="${x1}" cy="${y}" r="2.1" fill="${colorFor[status]}" stroke="#13243a" stroke-width="1"/>`;
+  }
+ }
+ const area=[];
+ let areaStart=0;
+ while(areaStart<48){
+  const status=slots[areaStart]?.status||"unknown";
+  let areaEnd=areaStart+1;
+  while(areaEnd<48&&(slots[areaEnd]?.status||"unknown")===status)areaEnd++;
+  if(status!=="unknown"){
+   const y=yFor[status],x1=left+areaStart*step,x2=left+areaEnd*step;
+   area.push(`<path d="M ${x1} ${y} H ${x2} V ${bottom} H ${x1} Z" fill="${colorFor[status]}" opacity=".055"/>`);
+  }
+  areaStart=areaEnd;
+ }
+ return `<section class="detail-chart" aria-label="График подачи электроэнергии по времени">
+  <div class="chart-head"><div><div class="chart-title">Энергия в течение суток</div><div class="chart-subtitle">Изменение состояния по временной шкале</div></div></div>
+  <svg viewBox="0 0 ${width} 132" role="img" aria-label="Линейный график периодов с электричеством и без него">
+   <defs><filter id="lineGlow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="2.1" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+   ${grid}${area.join("")}${labelsSvg}
+   <g filter="url(#lineGlow)">${paths}</g>
+  </svg>
+  <div class="chart-axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+  <div class="chart-key"><span><i style="background:#55dfa1"></i>Есть свет</span><span><i style="background:#ff737e"></i>Нет света</span><span><i style="background:#ffd36c"></i>Возможно отключение</span></div>
+ </section>`;
+}
 function showPeriods(slots){
  const groups=[["off","Периоды без электричества"],["probably","Возможные отключения"]];
- $("periods").innerHTML=groups.map(([status,title])=>{
+ $("periods").innerHTML=renderDetailChart(slots)+groups.map(([status,title])=>{
   const ranges=rangesFor(slots,status);
   const rows=ranges.length?ranges.map((r,n)=>'<div class="period-row '+status+'"><span>'+(status==="off"?"Период №"+(n+1):"Возможный период №"+(n+1))+'</span><b>С '+r.start+' по '+r.end+'</b></div>').join(""):'<div class="period-empty">Нет периодов в графике</div>';
   return '<section class="period-group"><h3>'+title+'</h3>'+rows+'</section>';
