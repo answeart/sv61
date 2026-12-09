@@ -27,10 +27,9 @@ h1{font-size:clamp(26px,7vw,32px);line-height:1.12;letter-spacing:-.035em;margin
 .tab{border:0;background:transparent;color:#b0c1d6;border-radius:999px;padding:9px 14px;font:650 12px system-ui;white-space:nowrap;transition:background .2s,color .2s,transform .2s}
 .tab[aria-selected=true]{background:#d9e8ff;color:#18304a;box-shadow:0 2px 9px #0003}
 .timeline{display:grid;grid-template-columns:repeat(48,minmax(0,1fr));gap:3px;height:66px;padding:5px;border-radius:22px;background:linear-gradient(145deg,#101e31,#0b1728);border:1px solid #344b68;box-shadow:inset 0 2px 8px #0004,0 1px 0 #ffffff12}
-.slot{min-width:0;border:0;padding:0;appearance:none;cursor:pointer;border-radius:7px;background:#46566c;transition:filter .12s ease,transform .12s ease;position:relative;isolation:isolate;contain:paint}
-.slot:active{filter:brightness(1.18);transform:scaleY(.88)}
+.slot{min-width:0;border:0;padding:0;appearance:none;cursor:pointer;border-radius:7px;background:#46566c;position:relative;isolation:isolate;contain:paint}
 .slot:focus-visible{outline:2px solid #f3f7fd;outline-offset:3px;z-index:3}
-.slot.selected{z-index:2;filter:brightness(1.12);outline:2px solid #fff;outline-offset:-2px}
+.slot.selected{z-index:2;outline:2px solid #fff;outline-offset:-2px}
 .slot.current{z-index:1;outline:2px solid #f5f7ff;outline-offset:1px}
 .slot.off{background:linear-gradient(180deg,#ff9a9f 0%,#f36b76 48%,#d94c5c 100%);color:#ff7b85}
 .slot.probably{background:linear-gradient(180deg,#ffe9a7 0%,#ffd36c 50%,#e7ae42 100%);color:#ffd56c}
@@ -42,6 +41,8 @@ h1{font-size:clamp(26px,7vw,32px);line-height:1.12;letter-spacing:-.035em;margin
 .legend span{display:flex;align-items:center;gap:6px}.swatch{width:9px;height:9px;border-radius:3px;flex:none}
 .slot-popover{display:none;position:relative;margin-top:15px;padding:15px 48px 15px 17px;border-radius:20px;background:linear-gradient(135deg,#294665,#1b3049);border:1px solid #557493;box-shadow:0 10px 26px #0003}
 .slot-popover.show{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:78px;z-index:5}
+.slot-popover[data-status="off"]{background:linear-gradient(135deg,#63313d,#3e2635);border-color:#e66b76}.slot-popover[data-status="probably"]{background:linear-gradient(135deg,#65512d,#40351f);border-color:#e7bd5c}.slot-popover[data-status="enable"]{background:linear-gradient(135deg,#245b48,#1b4038);border-color:#45c98e}.slot-popover[data-status="unknown"]{background:linear-gradient(135deg,#35475d,#26364a);border-color:#71839a}
+.slot-popover[data-status="off"] .pop-state{color:#ffb0b5}.slot-popover[data-status="probably"] .pop-state{color:#ffe09a}.slot-popover[data-status="enable"] .pop-state{color:#9bf0c5}.slot-popover[data-status="unknown"] .pop-state{color:#c2d0e0}
 .pop-info{min-width:0}.pop-state{font-size:11px;color:#b9cbe0;margin-bottom:4px}.pop-time{font-size:clamp(17px,4.5vw,21px);font-weight:850;letter-spacing:.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pop-duration{flex:none;padding:8px 10px;border-radius:11px;background:#14243a;color:#f3f7fd;font-size:12px;font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pop-close{position:absolute;right:9px;top:8px;width:28px;height:28px;border:0;border-radius:8px;background:#314965;color:#eaf2fc;font-size:18px}
@@ -86,7 +87,7 @@ h1{font-size:clamp(26px,7vw,32px);line-height:1.12;letter-spacing:-.035em;margin
 </main>
 <script>
 const $=id=>document.getElementById(id);
-let payload=null,selected=0,loading=false,renderedSlots=[],renderedDayKey="",activeSlot=null,activeSlotIndex=-1;
+let payload=null,selected=0,loading=false,renderedSlots=[],renderedDayKey="",activeRange=null;
 const labels={off:"Нет электричества",probably:"Возможно отключение",enable:"Электричество есть",unknown:"Нет актуальных данных"};
 function dateKey(d){return d.toLocaleDateString("en-CA",{timeZone:"Europe/Kyiv"})}
 function fmtDate(s){const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString("ru-RU",{day:"numeric",month:"long"})}
@@ -104,8 +105,9 @@ function rangesFor(slots,status){
  if(start!==null)out.push({start,end:last});
  return out;
 }
-function showPopover(slots,index){const status=slots[index]?.status||"unknown";let first=index,last=index;while(first>0&&(slots[first-1]?.status||"unknown")===status)first--;while(last<slots.length-1&&(slots[last+1]?.status||"unknown")===status)last++;const start=slots[first]?.start||timeAt(first),end=slots[last]?.end||timeAt(last+1);$("popTime").textContent="С "+start+" до "+end;$("popState").textContent=labels[status]||labels.unknown;$("popDuration").textContent=durationText(start,end);$("slotPopover").classList.add("show")}
-function hidePopover(){ $("slotPopover").classList.remove("show"); if(activeSlot)activeSlot.classList.remove("selected"); activeSlot=null; activeSlotIndex=-1; }
+function getStatusRange(slots,index){const status=slots[index]?.status||"unknown";let first=index,last=index;while(first>0&&(slots[first-1]?.status||"unknown")===status)first--;while(last<slots.length-1&&(slots[last+1]?.status||"unknown")===status)last++;return{status,first,last,start:slots[first]?.start||timeAt(first),end:slots[last]?.end||timeAt(last+1)}}
+function showPopover(range){$("popTime").textContent="С "+range.start+" до "+range.end;$("popState").textContent=labels[range.status]||labels.unknown;$("popDuration").textContent=durationText(range.start,range.end);$("slotPopover").dataset.status=range.status;$("slotPopover").classList.add("show")}
+function hidePopover(){ $("slotPopover").classList.remove("show");if(activeRange){for(let i=activeRange.first;i<=activeRange.last;i++)$("timeline").children[i]?.classList.remove("selected")}activeRange=null;$("slotPopover").removeAttribute("data-status"); }
 function showPeriods(slots){
  const groups=[["off","Периоды без электричества"],["probably","Возможные отключения"]];
  $("periods").innerHTML=groups.map(([status,title])=>{
@@ -133,7 +135,7 @@ function render(){
  for(let i=0;i<48;i++){
   const s=slots[i]||{status:"unknown",start:timeAt(i),end:timeAt(i+1)};
   const el=timeline.children[i];
-  el.className="slot "+(s.status||"unknown")+(i===currentIndex?" current":"")+(i===activeSlotIndex?" selected":"");
+  el.className="slot "+(s.status||"unknown")+(i===currentIndex?" current":"")+(activeRange&&i>=activeRange.first&&i<=activeRange.last?" selected":"");
   el.title=(s.start||timeAt(i))+" — "+(s.end||timeAt(i+1))+" · "+(labels[s.status]||labels.unknown);
   el.setAttribute("aria-label",el.title);
  }
@@ -158,7 +160,7 @@ async function load(){
  }finally{loading=false}
 }
 $("moreBtn").onclick=()=>{const p=$("periods"),open=p.style.display!=="none";p.style.display=open?"none":"block";$("moreBtn").setAttribute("aria-expanded",String(!open));$("moreBtn").textContent=open?"Подробнее об отключениях ↓":"Скрыть подробности ↑"};
-$("timeline").addEventListener("click",event=>{const el=event.target.closest(".slot");if(!el)return;const index=Number(el.dataset.index);if(!Number.isInteger(index)||!renderedSlots[index])return;if(activeSlot)activeSlot.classList.remove("selected");activeSlot=el;activeSlotIndex=index;el.classList.add("selected");showPopover(renderedSlots,index)});
+$("timeline").addEventListener("click",event=>{const el=event.target.closest(".slot");if(!el)return;const index=Number(el.dataset.index);if(!Number.isInteger(index)||!renderedSlots[index])return;hidePopover();activeRange=getStatusRange(renderedSlots,index);for(let i=activeRange.first;i<=activeRange.last;i++)$("timeline").children[i]?.classList.add("selected");showPopover(activeRange)});
 $("popClose").onclick=hidePopover;
 $("todayTab").onclick=()=>{selected=0;render()};
 $("tomorrowTab").onclick=()=>{selected=1;render()};
