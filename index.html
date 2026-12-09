@@ -27,23 +27,21 @@ h1{font-size:clamp(26px,7vw,32px);line-height:1.12;letter-spacing:-.035em;margin
 .tab{border:0;background:transparent;color:#b0c1d6;border-radius:999px;padding:9px 14px;font:650 12px system-ui;white-space:nowrap;transition:background .2s,color .2s,transform .2s}
 .tab[aria-selected=true]{background:#d9e8ff;color:#18304a;box-shadow:0 2px 9px #0003}
 .timeline{display:grid;grid-template-columns:repeat(48,minmax(0,1fr));gap:3px;height:66px;padding:5px;border-radius:22px;background:linear-gradient(145deg,#101e31,#0b1728);border:1px solid #344b68;box-shadow:inset 0 2px 8px #0004,0 1px 0 #ffffff12}
-.slot{min-width:0;border:0;padding:0;appearance:none;cursor:pointer;border-radius:7px;background:#46566c;transition:filter .22s cubic-bezier(.2,.8,.2,1),transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s;position:relative;isolation:isolate}
+.slot{min-width:0;border:0;padding:0;appearance:none;cursor:pointer;border-radius:7px;background:#46566c;transition:filter .12s ease,transform .12s ease;position:relative;isolation:isolate;contain:paint}
 .slot:active{filter:brightness(1.18);transform:scaleY(.88)}
 .slot:focus-visible{outline:2px solid #f3f7fd;outline-offset:3px;z-index:3}
-.slot.selected{z-index:2;filter:brightness(1.14) saturate(1.08);box-shadow:inset 0 0 0 2px #fff,0 0 0 2px #dceaff55,0 4px 12px #0005}
-.slot.current{z-index:1;animation:currentPulse 1.9s cubic-bezier(.4,0,.6,1) infinite;box-shadow:0 0 0 2px #f5f7ff,0 0 13px currentColor}
+.slot.selected{z-index:2;filter:brightness(1.12);outline:2px solid #fff;outline-offset:-2px}
+.slot.current{z-index:1;outline:2px solid #f5f7ff;outline-offset:1px}
 .slot.off{background:linear-gradient(180deg,#ff9a9f 0%,#f36b76 48%,#d94c5c 100%);color:#ff7b85}
 .slot.probably{background:linear-gradient(180deg,#ffe9a7 0%,#ffd36c 50%,#e7ae42 100%);color:#ffd56c}
 .slot.enable{background:linear-gradient(180deg,#83e9b5 0%,#4bd397 50%,#20a96e 100%);color:#55dba0}
 .slot.unknown{background:linear-gradient(180deg,#66778f,#3d5069);color:#8290a3}
-@keyframes currentPulse{0%,100%{filter:brightness(1);box-shadow:0 0 0 1px #f5f7ffcc,0 0 5px currentColor}50%{filter:brightness(1.3);box-shadow:0 0 0 2px #fff,0 0 17px currentColor}}
 @media(max-width:380px){.timeline{gap:2px;padding:4px;height:58px}.slot{border-radius:4px}}
 .axis{display:flex;justify-content:space-between;color:#879ab3;font-size:10px;margin-top:9px}
 .legend{display:flex;flex-wrap:wrap;gap:12px 16px;margin-top:17px;color:#c5d1e0;font-size:11px}
 .legend span{display:flex;align-items:center;gap:6px}.swatch{width:9px;height:9px;border-radius:3px;flex:none}
-.slot-popover{display:none;position:relative;margin-top:15px;padding:15px 48px 15px 17px;border-radius:20px;background:linear-gradient(135deg,#294665,#1b3049);border:1px solid #557493;box-shadow:0 10px 26px #0003;animation:pop .2s cubic-bezier(.2,.8,.2,1)}
+.slot-popover{display:none;position:relative;margin-top:15px;padding:15px 48px 15px 17px;border-radius:20px;background:linear-gradient(135deg,#294665,#1b3049);border:1px solid #557493;box-shadow:0 10px 26px #0003}
 .slot-popover.show{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:78px;z-index:5}
-@keyframes pop{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
 .pop-info{min-width:0}.pop-state{font-size:11px;color:#b9cbe0;margin-bottom:4px}.pop-time{font-size:clamp(17px,4.5vw,21px);font-weight:850;letter-spacing:.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pop-duration{flex:none;padding:8px 10px;border-radius:11px;background:#14243a;color:#f3f7fd;font-size:12px;font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pop-close{position:absolute;right:9px;top:8px;width:28px;height:28px;border:0;border-radius:8px;background:#314965;color:#eaf2fc;font-size:18px}
@@ -88,7 +86,7 @@ h1{font-size:clamp(26px,7vw,32px);line-height:1.12;letter-spacing:-.035em;margin
 </main>
 <script>
 const $=id=>document.getElementById(id);
-let payload=null,selected=0,loading=false;
+let payload=null,selected=0,loading=false,renderedSlots=[],renderedDayKey="",activeSlot=null,activeSlotIndex=-1;
 const labels={off:"Нет электричества",probably:"Возможно отключение",enable:"Электричество есть",unknown:"Нет актуальных данных"};
 function dateKey(d){return d.toLocaleDateString("en-CA",{timeZone:"Europe/Kyiv"})}
 function fmtDate(s){const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString("ru-RU",{day:"numeric",month:"long"})}
@@ -106,8 +104,8 @@ function rangesFor(slots,status){
  if(start!==null)out.push({start,end:last});
  return out;
 }
-function showPopover(slots,index){const status=slots[index]?.status||"unknown";let first=index,last=index;while(first>0&&(slots[first-1]?.status||"unknown")===status)first--;while(last<slots.length-1&&(slots[last+1]?.status||"unknown")===status)last++;const start=slots[first]?.start||timeAt(first),end=slots[last]?.end||timeAt(last+1);$("popTime").textContent="С "+start+" до "+end;$("popState").textContent=labels[status]||labels.unknown;$("popDuration").textContent=durationText(start,end);$("slotPopover").classList.add("show");$("slotPopover").scrollIntoView({behavior:"smooth",block:"nearest"})}
-function hidePopover(){$("slotPopover").classList.remove("show")}
+function showPopover(slots,index){const status=slots[index]?.status||"unknown";let first=index,last=index;while(first>0&&(slots[first-1]?.status||"unknown")===status)first--;while(last<slots.length-1&&(slots[last+1]?.status||"unknown")===status)last++;const start=slots[first]?.start||timeAt(first),end=slots[last]?.end||timeAt(last+1);$("popTime").textContent="С "+start+" до "+end;$("popState").textContent=labels[status]||labels.unknown;$("popDuration").textContent=durationText(start,end);$("slotPopover").classList.add("show")}
+function hidePopover(){ $("slotPopover").classList.remove("show"); if(activeSlot)activeSlot.classList.remove("selected"); activeSlot=null; activeSlotIndex=-1; }
 function showPeriods(slots){
  const groups=[["off","Периоды без электричества"],["probably","Возможные отключения"]];
  $("periods").innerHTML=groups.map(([status,title])=>{
@@ -121,19 +119,24 @@ function render(){
  const day=payload.days[selected];if(!day){$("timeline").innerHTML="";return}
  $("dayTitle").textContent=(selected?"Завтра, ":"Сегодня, ")+fmtDate(day.date);
  $("todayTab").setAttribute("aria-selected",String(selected===0));$("tomorrowTab").setAttribute("aria-selected",String(selected===1));
- const slots=day.slots||[];$("timeline").innerHTML="";
+ const slots=day.slots||[];renderedSlots=slots;
+ const dayChanged=day.date!==renderedDayKey;
+ if(dayChanged){renderedDayKey=day.date;hidePopover();showPeriods(slots);}
  const now=kyivNow(),today=dateKey(now),nowMin=now.getHours()*60+now.getMinutes();
  const currentIndex=day.date===today?Math.min(47,Math.floor(nowMin/30)):-1;
+ const timeline=$("timeline");
+ if(timeline.childElementCount!==48){
+  const fragment=document.createDocumentFragment();
+  for(let i=0;i<48;i++){const el=document.createElement("button");el.type="button";el.dataset.index=String(i);el.className="slot unknown";fragment.append(el);}
+  timeline.replaceChildren(fragment);
+ }
  for(let i=0;i<48;i++){
   const s=slots[i]||{status:"unknown",start:timeAt(i),end:timeAt(i+1)};
-  const el=document.createElement("button");el.type="button";el.className="slot "+(s.status||"unknown");
-  if(i===currentIndex)el.classList.add("current");
+  const el=timeline.children[i];
+  el.className="slot "+(s.status||"unknown")+(i===currentIndex?" current":"")+(i===activeSlotIndex?" selected":"");
   el.title=(s.start||timeAt(i))+" — "+(s.end||timeAt(i+1))+" · "+(labels[s.status]||labels.unknown);
   el.setAttribute("aria-label",el.title);
-  el.addEventListener("click",()=>{document.querySelectorAll(".slot.selected").forEach(node=>node.classList.remove("selected"));let first=i,last=i;const status=s.status||"unknown";while(first>0&&(slots[first-1]?.status||"unknown")===status)first--;while(last<47&&(slots[last+1]?.status||"unknown")===status)last++;for(let n=first;n<=last;n++)$("timeline").children[n]?.classList.add("selected");showPopover(slots,i)});
-  $("timeline").append(el);
  }
- showPeriods(slots);hidePopover();
  if(day.date===today){const idx=currentIndex;const s=slots[idx]||{status:"unknown"};$("statusTitle").textContent=labels[s.status]||labels.unknown;$("statusSub").textContent="Сейчас · "+timeAt(idx)+"–"+timeAt(idx+1)+" · очередь 6.1";$("currentState").textContent=labels[s.status]||labels.unknown;$("statusDot").style.background=s.status==="off"?"var(--red)":s.status==="probably"?"var(--yellow)":s.status==="enable"?"var(--green)":"#8290a3"}
  else{$("statusTitle").textContent="Просмотр другого дня";$("statusSub").textContent="Выбрано расписание очереди 6.1";$("statusDot").style.background="#8290a3";$("currentState").textContent="—"}
  const offMinutes=rangesFor(slots,"off").reduce((sum,r)=>sum+Math.max(0,slotMinutes(r.end)-slotMinutes(r.start)),0);const offHours=Math.floor(offMinutes/60),offRemainder=offMinutes%60;const offText=offHours?offHours+" ч"+(offRemainder?" "+offRemainder+" мин":""):offMinutes+" мин";$("withoutPower").textContent=day.available===false?"—":offText;
@@ -155,6 +158,7 @@ async function load(){
  }finally{loading=false}
 }
 $("moreBtn").onclick=()=>{const p=$("periods"),open=p.style.display!=="none";p.style.display=open?"none":"block";$("moreBtn").setAttribute("aria-expanded",String(!open));$("moreBtn").textContent=open?"Подробнее об отключениях ↓":"Скрыть подробности ↑"};
+$("timeline").addEventListener("click",event=>{const el=event.target.closest(".slot");if(!el)return;const index=Number(el.dataset.index);if(!Number.isInteger(index)||!renderedSlots[index])return;if(activeSlot)activeSlot.classList.remove("selected");activeSlot=el;activeSlotIndex=index;el.classList.add("selected");showPopover(renderedSlots,index)});
 $("popClose").onclick=hidePopover;
 $("todayTab").onclick=()=>{selected=0;render()};
 $("tomorrowTab").onclick=()=>{selected=1;render()};
