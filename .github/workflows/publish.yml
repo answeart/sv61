@@ -50,16 +50,33 @@ jobs:
         continue-on-error: true
         run: python scripts/update_schedule.py
 
-      - name: Использовать предыдущий график при ошибке API
-        if: steps.update_data.outcome != 'success'
+      - name: Проверить полученные данные
+        id: validate_data
+        if: steps.update_data.outcome == 'success'
+        continue-on-error: true
+        run: python scripts/validate_data.py
+
+      - name: Использовать предыдущий график при ошибке API или проверки
+        if: steps.update_data.outcome != 'success' || steps.validate_data.outcome != 'success'
         run: |
           if [ -s /tmp/previous-data.json ]; then
             cp /tmp/previous-data.json data.json
-            echo "Оставляем последнюю опубликованную версию графика"
+            python - <<'PY'
+          import json
+          from pathlib import Path
+          path = Path("data.json")
+          data = json.loads(path.read_text(encoding="utf-8"))
+          data["stale"] = True
+          path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+          print("Используем последнюю опубликованную версию; помечаем её как устаревшую")
+          PY
           else
             echo "Нет предыдущего графика для безопасной публикации"
             exit 1
           fi
+
+      - name: Финальная проверка данных перед публикацией
+        run: python scripts/validate_data.py
 
       - name: Проверить, изменилось ли расписание
         id: compare
