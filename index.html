@@ -333,18 +333,8 @@ function timelineIndexAt(clientX){
  if(x<0||x>innerWidth)return -1;
  return Math.min(47,Math.floor(x/innerWidth*48));
 }
-// Наведение и нажатие работают по всей ширине временной шкалы,
-// включая промежутки между маленькими визуальными делениями.
-// Любое деление раскрывает и подсвечивает весь непрерывный блок
-// одинакового статуса (зелёный, красный, жёлтый и т. д.).
-$("timeline").addEventListener("pointermove",event=>{
- if(event.pointerType!=="mouse")return;
- const index=timelineIndexAt(event.clientX);
- if(index>=0)selectTimelineIndex(index);
-});
-$("timeline").addEventListener("pointerleave",event=>{
- if(event.pointerType==="mouse")hidePopover();
-});
+// Выбор происходит только по нажатию. Наведение ничего не меняет.
+// Координата по всей шкале учитывает и промежутки между полосками.
 $("timeline").addEventListener("pointerdown",event=>{
  if(event.pointerType==="mouse"&&event.button!==0)return;
  const index=timelineIndexAt(event.clientX);
