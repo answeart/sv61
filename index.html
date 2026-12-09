@@ -30,7 +30,7 @@ h1{font-size:clamp(26px,7vw,32px);line-height:1.12;letter-spacing:-.035em;margin
 .timeline{display:grid;grid-template-columns:repeat(48,minmax(0,1fr));gap:3px;height:66px;padding:5px;border-radius:22px;background:linear-gradient(145deg,#101e31,#0b1728);border:1px solid #344b68;box-shadow:inset 0 2px 8px #0004,0 1px 0 #ffffff12;position:relative;isolation:isolate}
 .slot{min-width:0;border:0;padding:0;appearance:none;cursor:pointer;border-radius:7px;background:#46566c;position:relative;isolation:isolate;transition:filter .25s ease,box-shadow .25s ease}.slot.current-live{z-index:1;animation:currentWhiteGlow 3.6s ease-in-out infinite}.slot.current-live::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:#fff;opacity:0;animation:currentWhitePulse 3.6s ease-in-out infinite}.slot.current-live::before{content:"";position:absolute;inset:2px;border-radius:4px;pointer-events:none;border:1px solid #fff;opacity:.18;animation:currentWhiteEdge 3.6s ease-in-out infinite}@keyframes currentWhitePulse{0%,100%{opacity:0}48%{opacity:.72}58%{opacity:.82}}@keyframes currentWhiteEdge{0%,100%{opacity:.12}50%{opacity:1}}@keyframes currentWhiteGlow{0%,100%{filter:brightness(1);box-shadow:inset 0 0 0 1px #ffffff20}50%{filter:brightness(1.38);box-shadow:inset 0 0 0 1px #ffffffd9,0 0 9px #ffffff9c}}
 .slot:focus-visible{outline:2px solid #f3f7fd;outline-offset:3px;z-index:3}
-.slot.selected{z-index:1}
+.slot.selected{z-index:2;border-top:2px solid #ffffffb8;border-bottom:2px solid #ffffffb8}.slot.selected-zone-start{border-left:2px solid #ffffffb8;border-radius:6px 0 0 6px}.slot.selected-zone-end{border-right:2px solid #ffffffb8;border-radius:0 6px 6px 0}
 .slot.off{background:linear-gradient(180deg,#ff9a9f 0%,#f36b76 48%,#d94c5c 100%);color:#ff7b85}
 .slot.probably{background:linear-gradient(180deg,#ffe9a7 0%,#ffd36c 50%,#e7ae42 100%);color:#ffd56c}
 .slot.enable{background:linear-gradient(180deg,#83e9b5 0%,#4bd397 50%,#20a96e 100%);color:#55dba0}
@@ -157,7 +157,7 @@ function rangesFor(slots,status){
 }
 function getStatusRange(slots,index){const status=slots[index]?.status||"unknown";let first=index,last=index;while(first>0&&(slots[first-1]?.status||"unknown")===status)first--;while(last<slots.length-1&&(slots[last+1]?.status||"unknown")===status)last++;return{status,first,last,start:slots[first]?.start||timeAt(first),end:slots[last]?.end||timeAt(last+1)}}
 function showPopover(range){$("popTime").textContent="С "+range.start+" до "+range.end;$("popState").textContent=labels[range.status]||labels.unknown;$("popDuration").textContent=durationText(range.start,range.end);$("slotPopover").dataset.status=range.status;$("slotPopover").classList.add("show")}
-function hidePopover(){ $("slotPopover").classList.remove("show");if(activeRange){for(let i=activeRange.first;i<=activeRange.last;i++)$("timeline").children[i]?.classList.remove("selected")}activeRange=null;$("slotPopover").removeAttribute("data-status"); }
+function hidePopover(){ $("slotPopover").classList.remove("show");if(activeRange){for(let i=activeRange.first;i<=activeRange.last;i++)$("timeline").children[i]?.classList.remove("selected","selected-zone-start","selected-zone-end")}activeRange=null;$("slotPopover").removeAttribute("data-status"); }
 function renderDetailChart(slots){
  const width=560,left=38,right=550,top=13,bottom=119,step=(right-left)/48;
  const yFor={enable:25,probably:62,off:101,unknown:62};
@@ -267,7 +267,7 @@ async function load(){
  }finally{loading=false}
 }
 $("moreBtn").onclick=()=>{const p=$("periods"),open=p.style.display!=="none";p.style.display=open?"none":"block";$("moreBtn").setAttribute("aria-expanded",String(!open));$("moreBtn").textContent=open?"Подробнее об отключениях ↓":"Скрыть подробности ↑"};
-$("timeline").addEventListener("click",event=>{const el=event.target.closest(".slot");if(!el)return;const index=Number(el.dataset.index);if(!Number.isInteger(index)||!renderedSlots[index])return;hidePopover();activeRange=getStatusRange(renderedSlots,index);for(let i=activeRange.first;i<=activeRange.last;i++)$("timeline").children[i]?.classList.add("selected");showPopover(activeRange)});
+$("timeline").addEventListener("click",event=>{const el=event.target.closest(".slot");if(!el)return;const index=Number(el.dataset.index);if(!Number.isInteger(index)||!renderedSlots[index])return;hidePopover();activeRange=getStatusRange(renderedSlots,index);for(let i=activeRange.first;i<=activeRange.last;i++){const part=$("timeline").children[i];part?.classList.add("selected");if(i===activeRange.first)part?.classList.add("selected-zone-start");if(i===activeRange.last)part?.classList.add("selected-zone-end");}showPopover(activeRange)});
 $("popClose").onclick=hidePopover;
 $("todayTab").onclick=()=>{selected=0;render()};
 $("tomorrowTab").onclick=()=>{selected=1;render()};
