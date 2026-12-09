@@ -28,7 +28,7 @@ h1{font-size:clamp(26px,7vw,32px);line-height:1.12;letter-spacing:-.035em;margin
 .tab{border:0;background:transparent;color:#b0c1d6;border-radius:999px;padding:9px 14px;font:650 12px system-ui;white-space:nowrap;transition:background .2s,color .2s,transform .2s}
 .tab[aria-selected=true]{background:#d9e8ff;color:#18304a;box-shadow:0 2px 9px #0003}
 .timeline{display:grid;grid-template-columns:repeat(48,minmax(0,1fr));gap:3px;height:66px;padding:5px;border-radius:22px;background:linear-gradient(145deg,#101e31,#0b1728);border:1px solid #344b68;box-shadow:inset 0 2px 8px #0004,0 1px 0 #ffffff12;position:relative;isolation:isolate}
-.slot{min-width:0;border:0;padding:0;appearance:none;cursor:pointer;border-radius:7px;background:#46566c;position:relative;isolation:isolate;transition:filter .25s ease,box-shadow .25s ease}.slot.current-live{z-index:1;background-size:260% 100%;animation:liveColorFlow 4.2s ease-in-out infinite,liveSegmentGlow 3.2s ease-in-out infinite;animation-delay:calc(var(--live-order,0)*-55ms),calc(var(--live-order,0)*-55ms)}.slot.current-live.enable{background-image:linear-gradient(110deg,#159b68 0%,#39d68e 28%,#f5d46a 52%,#42d99a 76%,#159b68 100%)}.slot.current-live.probably{background-image:linear-gradient(110deg,#d99a25 0%,#ffe17a 27%,#58d8e8 53%,#f7c64e 77%,#d99a25 100%)}.slot.current-live.off{background-image:linear-gradient(110deg,#cf394b 0%,#ff6875 28%,#d68aff 53%,#ff806c 77%,#cf394b 100%)}.slot.current-live::after{content:"";position:absolute;inset:1px;border-radius:5px;pointer-events:none;background:linear-gradient(180deg,#ffffff45,transparent 48%,#00000018);opacity:.45;animation:liveSegmentShimmer 3.2s ease-in-out infinite}@keyframes liveColorFlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}@keyframes liveSegmentGlow{0%,100%{filter:brightness(1) drop-shadow(0 0 1px currentColor);box-shadow:inset 0 0 0 1px #ffffff18}50%{filter:brightness(1.14) drop-shadow(0 0 5px currentColor);box-shadow:inset 0 0 0 1px #ffffff55}}@keyframes liveSegmentShimmer{0%,100%{opacity:.25}50%{opacity:.68}}
+.slot{min-width:0;border:0;padding:0;appearance:none;cursor:pointer;border-radius:7px;background:#46566c;position:relative;isolation:isolate;transition:filter .25s ease,box-shadow .25s ease}.slot.current-live{z-index:1;box-shadow:inset 0 0 0 1px #ffffff30}.slot.current-live::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;animation:statusTint 2.8s ease-in-out infinite}.slot.current-live.enable::after{background:#ffd45c}.slot.current-live.probably::after{background:#42d9f0}.slot.current-live.off::after{background:#bd8cff}@keyframes statusTint{0%,100%{opacity:.12}50%{opacity:.58}}
 .slot:focus-visible{outline:2px solid #f3f7fd;outline-offset:3px;z-index:3}
 .slot.selected{z-index:2;outline:2px solid #fff;outline-offset:-2px}
 .slot.off{background:linear-gradient(180deg,#ff9a9f 0%,#f36b76 48%,#d94c5c 100%);color:#ff7b85}
@@ -202,9 +202,9 @@ function renderDetailChart(slots){
  return `<section class="detail-chart" aria-label="График подачи электроэнергии по времени">
   <div class="chart-head"><div><div class="chart-title">Энергия в течение суток</div><div class="chart-subtitle">Изменение состояния по временной шкале</div></div></div>
   <svg viewBox="0 0 ${width} 132" role="img" aria-label="Линейный график периодов с электричеством и без него">
-   <defs><filter id="lineGlow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="2.1" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+   
    ${grid}${area.join("")}${labelsSvg}
-   <g filter="url(#lineGlow)">${paths}</g>
+   <g>${paths}</g>
   </svg>
   <div class="chart-axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
   <div class="chart-key"><span><i style="background:#55dfa1"></i>Есть свет</span><span><i style="background:#ff737e"></i>Нет света</span><span><i style="background:#ffd36c"></i>Возможно отключение</span></div>
@@ -239,9 +239,10 @@ function render(forceDetails=false){
  for(let i=0;i<48;i++){
   const s=slots[i]||{status:"unknown",start:timeAt(i),end:timeAt(i+1)};
   const el=timeline.children[i];
-  el.className="slot "+(s.status||"unknown")+(activeRange&&i>=activeRange.first&&i<=activeRange.last?" selected":"")+(currentRange&&i>=currentRange.first&&i<=currentRange.last?" current-live":"");el.style.setProperty("--live-order",String(i-(currentRange?.first||0)));
-  el.title=(s.start||timeAt(i))+" — "+(s.end||timeAt(i+1))+" · "+(labels[s.status]||labels.unknown);
-  el.setAttribute("aria-label",el.title);
+  const nextClass="slot "+(s.status||"unknown")+(activeRange&&i>=activeRange.first&&i<=activeRange.last?" selected":"")+(currentRange&&i>=currentRange.first&&i<=currentRange.last?" current-live":"");
+  if(el.className!==nextClass)el.className=nextClass;
+  const title=(s.start||timeAt(i))+" — "+(s.end||timeAt(i+1))+" · "+(labels[s.status]||labels.unknown);
+  if(el.title!==title){el.title=title;el.setAttribute("aria-label",title);}
  }
  // Текущая зона подсвечивается самими сегментами, без общей накладки.
  timeline.classList.remove("has-current-range");
