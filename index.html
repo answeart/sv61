@@ -61,8 +61,7 @@ h1{font-size:clamp(26px,7vw,32px);line-height:1.12;letter-spacing:-.035em;margin
 .detail-chart svg{display:block;width:100%;height:auto;overflow:visible}
 .chart-axis{display:flex;justify-content:space-between;padding-left:34px;margin-top:1px;color:#8297b1;font-size:9px;font-variant-numeric:tabular-nums}
 
-.period-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 13px;margin-top:7px;border-radius:12px;background:#1a2a40;font-size:12px}
-.period-row b{font-variant-numeric:tabular-nums;font-size:13px}.period-row.off{border-left:3px solid var(--red)}.period-row.probably{border-left:3px solid var(--yellow)}
+.period-row{display:block;padding:11px 13px;margin-top:7px;border-radius:12px;background:#1a2a40;font-size:12px;line-height:1.65;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.period-row.off{border-left:3px solid var(--red)}.period-row.probably{border-left:3px solid var(--yellow)}
 .period-empty{color:var(--muted);font-size:12px;padding:7px 0}
 .notice{font-size:11px;color:#cbb77d;margin-top:14px;line-height:1.45;padding:10px 12px;border-radius:11px;background:#332d1d66}
 .actions{display:flex;gap:10px;margin-top:14px}
@@ -169,11 +168,12 @@ function renderDetailChart(slots){
  </section>`;
 }
 function showPeriods(slots){
- const groups=[["off","Периоды без электричества"],["probably","Возможные отключения"]];
+ const groups=[["off","Отключения"],["probably","Возможные отключения"]];
  $("periods").innerHTML=renderDetailChart(slots)+groups.map(([status,title])=>{
   const ranges=rangesFor(slots,status);
-  const rows=ranges.length?ranges.map((r,n)=>'<div class="period-row '+status+'"><span>'+(status==="off"?"Период №"+(n+1):"Возможный период №"+(n+1))+'</span><b>С '+r.start+' по '+r.end+'</b></div>').join(""):'<div class="period-empty">Нет периодов в графике</div>';
-  return '<section class="period-group"><h3>'+title+'</h3>'+rows+'</section>';
+  const summary=ranges.length?ranges.map(r=>r.start+"–"+r.end).join("; "):"Нет периодов в графике";
+  const content=ranges.length?'<div class="period-row '+status+'">'+summary+'</div>':'<div class="period-empty">'+summary+'</div>';
+  return '<section class="period-group"><h3>'+title+'</h3>'+content+'</section>';
  }).join("");
 }
 function render(forceDetails=false){
