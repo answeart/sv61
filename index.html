@@ -176,14 +176,14 @@ function showPeriods(slots){
   return '<section class="period-group"><h3>'+title+'</h3>'+rows+'</section>';
  }).join("");
 }
-function render(){
+function render(forceDetails=false){
  if(!payload?.days?.length){$("statusTitle").textContent="Расписание пока недоступно";$("statusSub").textContent="Данные появятся после автоматического обновления";return}
  const day=payload.days[selected];if(!day){$("timeline").innerHTML="";return}
  $("dayTitle").textContent=(selected?"Завтра, ":"Сегодня, ")+fmtDate(day.date);
  $("todayTab").setAttribute("aria-selected",String(selected===0));$("tomorrowTab").setAttribute("aria-selected",String(selected===1));
  const slots=day.slots||[];renderedSlots=slots;
  const dayChanged=day.date!==renderedDayKey;
- if(dayChanged){renderedDayKey=day.date;hidePopover();showPeriods(slots);}
+ if(dayChanged){renderedDayKey=day.date;hidePopover();}if(dayChanged||forceDetails)showPeriods(slots);
  const now=kyivNow(),today=dateKey(now),nowMin=now.getHours()*60+now.getMinutes();
  const currentIndex=day.date===today?Math.min(47,Math.floor(nowMin/30)):-1;
  const timeline=$("timeline");
@@ -213,7 +213,7 @@ async function load(){
  if(loading)return;loading=true;
  try{
   const r=await fetch("./data.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);
-  payload=await r.json();render();
+  payload=await r.json();render(true);
  }catch(e){
   if(!payload){$("statusTitle").textContent="Не удалось получить расписание";$("statusSub").textContent="Данные появятся после восстановления соединения"}
   $("footnote").textContent="Не удалось загрузить опубликованные данные";
