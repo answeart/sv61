@@ -1,14 +1,14 @@
-<!doctype html>
-<html lang="ru">
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b1424">
-<meta name="description" content="График отключений электроэнергии для очереди 6.1 — Николаевская область">
-<link rel="manifest" href="./manifest.webmanifest">
-<title>Свет 6.1</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
-<style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Свет 6.1</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Unbounded:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
     /* =====================================================================
        1. MATERIAL 3 EXPRESSIVE COLOR SYSTEM & TOKENS
        ===================================================================== */
@@ -659,11 +659,6 @@
       }
     }
 
-    .m3-track-segment:hover {
-      transform: translateY(-3px);
-      z-index: 15;
-    }
-
     .m3-track-segment.is-selected {
       transform: translateY(-4px);
       box-shadow:
@@ -998,8 +993,7 @@
       to {
         opacity: 1;
         transform: translateY(0);
-      }
-    }
+      }    }
 
     .step-chart-card {
       background-color: var(--md-sys-color-surface-container-low);
@@ -1162,7 +1156,7 @@
           <span>Очередь 6.1</span>
         </div>
 
-        <button id="themeToggle" type="button" class="m3-theme-pill" aria-label="Переключить тему оформления">
+        <button id="themeToggleBtn" type="button" class="m3-theme-pill" aria-label="Переключить тему оформления">
           <span id="themeIcon" class="theme-icon-span" aria-hidden="true">☀️</span>
           <span id="themeLabel">Светлая</span>
         </button>
@@ -1180,14 +1174,14 @@
       <div class="live-status-left">
         <div class="beacon-box" aria-hidden="true">
           <span class="beacon-halo"></span>
-          <span class="beacon-halo"></span><span class="beacon-core"></span>
+          <span class="beacon-core"></span>
         </div>
         <div class="live-status-text">
-          <div id="statusTitle" class="live-status-heading">Нет электричества</div>
-          <div id="statusSub" class="live-status-sub">Сейчас • 09:00–11:30 • очередь 6.1</div>
+          <div id="liveStatusHeading" class="live-status-heading">Нет электричества</div>
+          <div id="liveStatusSub" class="live-status-sub">Сейчас • 09:00–11:30 • очередь 6.1</div>
         </div>
       </div>
-      <span id="liveBadge" class="live-status-badge">Откл.</span>
+      <span id="liveStatusBadge" class="live-status-badge">Откл.</span>
     </section>
 
     <!-- 4. MAIN SCHEDULE CARD -->
@@ -1195,11 +1189,11 @@
       <div class="schedule-header">
         <div>
           <h2 class="schedule-title">График отключений</h2>
-          <p id="dayTitle" class="schedule-date">Сегодня, 10 декабря</p>
+          <p id="scheduleDateText" class="schedule-date">Сегодня, 10 декабря</p>
         </div>
 
         <div class="outage-counter-badge">
-          <div id="withoutPower" class="outage-counter-num">3 ч</div>
+          <div id="outageTotalNum" class="outage-counter-num">3 ч</div>
           <div class="outage-counter-label">БЕЗ ЭЛЕКТРИЧЕСТВА</div>
         </div>
       </div>
@@ -1207,8 +1201,8 @@
       <!-- M3 Expressive Segmented Button (Сегодня / Завтра) -->
       <div id="daySegmentedGroup" class="m3-segmented-group" data-day="today" role="tablist">
         <div class="m3-segmented-indicator"></div>
-        <button type="button" class="m3-segment-btn is-active" id="todayTab" data-day="today" role="tab" aria-selected="true">Сегодня</button>
-        <button type="button" class="m3-segment-btn" id="tomorrowTab" data-day="tomorrow" role="tab" aria-selected="false">Завтра</button>
+        <button type="button" class="m3-segment-btn is-active" data-day="today" role="tab" aria-selected="true">Сегодня</button>
+        <button type="button" class="m3-segment-btn" data-day="tomorrow" role="tab" aria-selected="false">Завтра</button>
       </div>
 
       <!-- 24-Hour M3 Expressive Segmented Timeline -->
@@ -1223,7 +1217,7 @@
 
         <!-- M3 Expressive Segmented Track + Vertical Slider Handle -->
         <div class="m3-track-shell">
-          <div id="timeline" class="m3-segmented-track"></div>
+          <div id="m3SegmentedTrack" class="m3-segmented-track"></div>
           <div id="m3SliderHandle" class="m3-slider-handle" style="left: 37.5%;" aria-hidden="true">
             <div class="m3-slider-handle-bar"></div>
           </div>
@@ -1285,25 +1279,25 @@
       <div class="kv-list">
         <div class="kv-row">
           <span class="kv-key">Ближайшее изменение</span>
-          <span id="nextChange" class="kv-val">11:30</span>
+          <span id="kvNextChange" class="kv-val">11:30</span>
         </div>
         <div class="kv-row">
           <span class="kv-key">Состояние сейчас</span>
-          <span id="currentState" class="kv-val">Нет электричества</span>
+          <span id="kvCurrentState" class="kv-val">Нет электричества</span>
         </div>
         <div class="kv-row">
           <span class="kv-key">Данные обновлены</span>
-          <span id="updatedAt" class="kv-val">08:57</span>
+          <span id="kvUpdatedAt" class="kv-val">08:57</span>
         </div>
       </div>
 
       <!-- Expandable M3 Expressive Tonal Button -->
-      <button id="moreBtn" type="button" class="m3-expand-btn" aria-expanded="false">
+      <button id="expandDetailsBtn" type="button" class="m3-expand-btn" aria-expanded="false">
         <span id="expandDetailsLabel">Подробнее об отключениях ↓</span>
       </button>
 
       <!-- Collapsible Details Section -->
-      <div id="periods" class="details-container">
+      <div id="detailsContainer" class="details-container">
         <div class="step-chart-card">
           <div>
             <div class="step-chart-title">Энергия в течение суток</div>
@@ -1352,100 +1346,380 @@
     <div class="footer-source-caption animate-entry delay-4">
       <a href="https://off.energy.mk.ua" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">Официальный источник: off.energy.mk.ua ↗</a>
     </div>
-    <div class="footer-source-caption" id="footnote">Расписание очереди 6.1 · Время киевское</div>
   </main>
 
-  <script><script>
-const $=id=>document.getElementById(id);
-function applyTheme(theme){
- const light=theme==="light";document.documentElement.setAttribute("data-theme",light?"light":"dark");
- $("themeIcon").textContent=light?"🌙":"☀️";$("themeLabel").textContent=light?"Тёмная":"Светлая";
- $("themeToggle").setAttribute("aria-label",light?"Включить тёмную тему":"Включить светлую тему");
- try{localStorage.setItem("sv61-theme",light?"light":"dark")}catch(e){}
-}
-let initialTheme="dark";
-try{initialTheme=localStorage.getItem("sv61-theme")==="light"?"light":"dark"}catch(e){}
-applyTheme(initialTheme);
-$("themeToggle").addEventListener("click",()=>applyTheme(document.body.dataset.theme==="light"?"dark":"light"));
-let payload=null,selected=0,loading=false,renderedSlots=[],renderedDayKey="",activeRange=null;
-const labels={off:"Нет электричества",probably:"Возможно отключение",enable:"Электричество есть",unknown:"Нет актуальных данных"};
-function dateKey(d){return d.toLocaleDateString("en-CA",{timeZone:"Europe/Kyiv"})}
-function fmtDate(s){const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString("ru-RU",{day:"numeric",month:"long"})}
-function kyivNow(){return new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Kyiv"}))}
-function slotMinutes(s){const [h,m]=s.split(":").map(Number);return h*60+m}
-function durationText(start,end){let minutes=slotMinutes(end)-slotMinutes(start);if(minutes<0)minutes+=1440;const hours=Math.floor(minutes/60),rest=minutes%60;return hours?(rest?hours+" ч "+rest+" мин":hours+" ч"):rest+" мин"}
-function timeAt(i){return String(Math.floor(i/2)).padStart(2,"0")+":"+(i%2?"30":"00")}
-function rangesFor(slots,status){
- const out=[];let start=null,last=null;
- for(let i=0;i<slots.length;i++){
-  const slot=slots[i];
-  if(slot.status===status){if(start===null)start=slot.start||timeAt(i);last=slot.end||timeAt(i+1)}
-  else if(start!==null){out.push({start,end:last});start=null;last=null}
- }
- if(start!==null)out.push({start,end:last});
- return out;
-}
-function getStatusRange(slots,index){const status=slots[index]?.status||"unknown";let first=index,last=index;while(first>0&&(slots[first-1]?.status||"unknown")===status)first--;while(last<slots.length-1&&(slots[last+1]?.status||"unknown")===status)last++;return{status,first,last,start:slots[first]?.start||timeAt(first),end:slots[last]?.end||timeAt(last+1)}}
-function paintInspector(range,isSelected){const colors={off:"var(--md-sys-color-error)",probably:"var(--md-status-warn-fill)",enable:"var(--md-status-on-fill)",unknown:"#8294ab"};const box=$("segmentInspector");box.classList.add("is-active");$("inspectorHint").classList.add("is-hidden");box.style.backgroundColor=range.status==="unknown"?"var(--md-sys-color-surface-container-low)":range.status==="off"?"var(--md-sys-color-error-container)":range.status==="probably"?"var(--md-status-warn-container)":"var(--md-status-on-container)";$("inspectorDot").style.backgroundColor=colors[range.status]||colors.unknown;$("inspectorRange").textContent=range.start+" — "+range.end;$("inspectorDuration").textContent="("+durationText(range.start,range.end)+")";$("inspectorChip").textContent="Выбранный отрезок";$("inspectorChip").style.backgroundColor=colors[range.status]||colors.unknown;$("inspectorChip").style.color="#fff";$("inspectorStatusLine").textContent=(labels[range.status]||labels.unknown)+" · Выделен весь непрерывный участок";$("inspectorStatusLine").style.color=colors[range.status]||colors.unknown;$("inspectorClearBtn").classList.toggle("is-visible",!!isSelected)}
-function clearInspector(){const box=$("segmentInspector");box.classList.remove("is-active");$("inspectorHint").classList.remove("is-hidden");$("inspectorClearBtn").classList.remove("is-visible")}
-function showPopover(range){paintInspector(range,true)}
-function hidePopover(){activeRange=null;clearInspector();render()}
-function renderDetailChart(slots){
- const width=520,height=155,padL=46,padR=12,padT=14,padB=26,plotW=width-padL-padR,plotH=height-padT-padB;
- const y={enable:padT+plotH*.14,probably:padT+plotH*.5,off:padT+plotH*.86,unknown:padT+plotH*.5};
- const colors={enable:"var(--md-status-on-fill)",probably:"var(--md-status-warn-fill)",off:"var(--md-sys-color-error)",unknown:"#8294ab"};
- const grid="var(--md-sys-color-outline-variant)",labels=[["enable","ВКЛ"],["probably","ВОЗМ."],["off","ОТКЛ"]];
- let svg="";
- labels.forEach(([key,label])=>{svg+=`<line x1="${padL}" y1="${y[key]}" x2="${width-padR}" y2="${y[key]}" stroke="${grid}" stroke-dasharray="3 3"/><text x="${padL-8}" y="${y[key]+4}" text-anchor="end" fill="var(--md-sys-color-outline)" font-size="10" font-weight="700">${label}</text>`});
- [0,12,24,36,48].forEach(i=>{const x=padL+i/48*plotW;svg+=`<line x1="${x}" y1="${padT}" x2="${x}" y2="${height-padB}" stroke="${grid}"/><text x="${x}" y="${height-7}" text-anchor="middle" fill="var(--md-sys-color-outline)" font-size="10" font-weight="700">${timeAt(i)}</text>`});
- for(let i=0;i<48;i++){const st=slots[i]?.status||"unknown",x1=padL+i/48*plotW,x2=padL+(i+1)/48*plotW,yy=y[st]??y.unknown;svg+=`<line x1="${x1}" y1="${yy}" x2="${x2}" y2="${yy}" stroke="${colors[st]||colors.unknown}" stroke-width="2.6" stroke-linecap="round"/>`;if(i<47&&(slots[i+1]?.status||"unknown")!==st){const ny=y[slots[i+1]?.status||"unknown"]??y.unknown;svg+=`<line x1="${x2}" y1="${yy}" x2="${x2}" y2="${ny}" stroke="${colors[slots[i+1]?.status]||colors.unknown}" stroke-width="2"/>`}}
- return '<div class="step-chart-card"><div><div class="step-chart-title">Энергия в течение суток</div><div class="step-chart-sub">Изменение состояния по временной шкале</div></div><svg class="step-chart-svg" viewBox="0 0 520 155" role="img" aria-label="Энергия в течение суток">'+svg+'</svg><div class="step-chart-legend"><span class="step-legend-item"><i class="step-legend-bar" style="background:var(--md-status-on-fill)"></i>Есть свет</span><span class="step-legend-item"><i class="step-legend-bar" style="background:var(--md-sys-color-error)"></i>Нет света</span><span class="step-legend-item"><i class="step-legend-bar" style="background:var(--md-status-warn-fill)"></i>Возможно отключение</span></div></div>';
-}
-function showPeriods(slots){const groups=[["off","Отключения","is-error"],["probably","Возможные отключения","is-warn"]];$("periods").innerHTML=renderDetailChart(slots)+groups.map(([status,title,cls])=>{const ranges=rangesFor(slots,status);const summary=ranges.length?ranges.map(r=>r.start+"–"+r.end).join("; "):"Нет периодов в графике";return '<section class="interval-block"><div class="interval-block-label">'+title+'</div><div class="interval-accent-card '+cls+'">'+summary+'</div></section>'}).join("")}
-function render(forceDetails=false){
- if(!payload?.days?.length){$("statusTitle").textContent="Расписание пока недоступно";$("statusSub").textContent="Данные появятся после автоматического обновления";return}
- const day=payload.days[selected];if(!day){$("timeline").innerHTML="";return}
- $("dayTitle").textContent=(selected?"Завтра, ":"Сегодня, ")+fmtDate(day.date);
- $("todayTab").setAttribute("aria-selected",String(selected===0));$("tomorrowTab").setAttribute("aria-selected",String(selected===1));
- $("todayTab").classList.toggle("is-active",selected===0);$("tomorrowTab").classList.toggle("is-active",selected===1);$("daySegmentedGroup").dataset.day=selected?"tomorrow":"today";
- const slots=day.slots||[];renderedSlots=slots;const dayChanged=day.date!==renderedDayKey;if(dayChanged){renderedDayKey=day.date;activeRange=null}if(dayChanged||forceDetails)showPeriods(slots);
- const now=kyivNow(),today=dateKey(now),nowMin=now.getHours()*60+now.getMinutes(),currentIndex=day.date===today?Math.min(47,Math.floor(nowMin/30)):-1;
- const currentRange=currentIndex>=0&&slots.length?getStatusRange(slots,currentIndex):null;
- const timeline=$("timeline"),fragment=document.createDocumentFragment();let first=0;
- while(first<48){const status=slots[first]?.status||"unknown";let last=first;while(last+1<48&&(slots[last+1]?.status||"unknown")===status)last++;
- const el=document.createElement("button");el.type="button";el.className="m3-track-segment status-"+({enable:"G",probably:"Y",off:"R",unknown:"unknown"}[status]||"unknown");if(first===0)el.classList.add("is-first");if(last===47)el.classList.add("is-last");if(day.date===today&&currentIndex>=first&&currentIndex<=last)el.classList.add("is-live-now");if(activeRange&&first===activeRange.first&&last===activeRange.last)el.classList.add("is-selected");el.style.animationDelay=((first/48)*0.18).toFixed(3)+"s";
- el.style.gridColumn=(first+1)+" / "+(last+2);el.dataset.first=String(first);el.dataset.last=String(last);
- const start=slots[first]?.start||timeAt(first),end=slots[last]?.end||timeAt(last+1);el.setAttribute("aria-label",start+" — "+end+" · "+(labels[status]||labels.unknown));
- const segmentSlots=last-first+1;if(segmentSlots>=4){const span=document.createElement("span");span.className="segment-inline-duration";const hours=segmentSlots/2;span.textContent=(Number.isInteger(hours)?hours:hours.toFixed(1))+" ч";el.append(span)}
- fragment.append(el);first=last+1}
- timeline.replaceChildren(fragment);
- const isToday=day.date===today,liveLeft=Math.max(0,Math.min(100,nowMin/1440*100));$("handleHeaderLane").classList.toggle("is-hidden",!isToday);$("m3SliderHandle").classList.toggle("is-hidden",!isToday);$("m3SliderHandle").style.left=liveLeft+"%";$("floatingTimePill").style.left=liveLeft+"%";$("floatingTimeText").textContent=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
- if(isToday){const st=slots[currentIndex]?.status||"unknown";const stateClass={off:"R",probably:"Y",enable:"G",unknown:"R"}[st]||"R";document.querySelector(".live-status-card").className="live-status-card state-"+stateClass+" animate-entry delay-2";$("floatingTimePill").className="floating-time-pill state-"+stateClass;$("statusTitle").textContent=labels[st]||labels.unknown;$("statusSub").textContent="Сейчас · "+(currentRange?currentRange.start+"–"+currentRange.end:timeAt(currentIndex)+"–"+timeAt(currentIndex+1))+" · очередь 6.1";$("currentState").textContent=labels[st]||labels.unknown;$("statusDot").style.background=st==="off"?"var(--red)":st==="probably"?"var(--yellow)":st==="enable"?"var(--green)":"#8290a3";$("liveBadge").textContent=st==="off"?"Откл.":st==="probably"?"Возможное":st==="enable"?"Вкл.":"Нет данных";$("liveBadge").style.background=st==="off"?"var(--red)":st==="probably"?"var(--yellow)":st==="enable"?"var(--green)":"#8290a3"}
- else{$("statusTitle").textContent="Просмотр другого дня";$("statusSub").textContent="Выбрано расписание очереди 6.1";$("statusDot").style.background="#8290a3";$("currentState").textContent="—";$("liveBadge").textContent="Просмотр";$("liveBadge").style.background="#66778f"}
- const offMinutes=rangesFor(slots,"off").reduce((sum,r)=>sum+Math.max(0,slotMinutes(r.end)-slotMinutes(r.start)),0),offHours=Math.floor(offMinutes/60),offRemainder=offMinutes%60;const offText=offHours?offHours+" ч"+(offRemainder?" "+offRemainder+" мин":""):offMinutes+" мин";$("withoutPower").textContent=day.available===false?"—":offText;
- const all=slots.filter(s=>s.status&&s.status!=="unknown");let next=null;if(day.date===today)next=all.find(s=>slotMinutes(s.start)>nowMin&&s.status!==slots[Math.min(47,Math.floor(nowMin/30))]?.status);else next=all.find((s,i)=>i>0&&s.status!==all[i-1].status);
- $("nextChange").textContent=next?next.start:"Нет ближайших изменений";$("updatedAt").textContent=payload.updated_at?new Date(payload.updated_at).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Kyiv"}):"—";$("footnote").textContent="Расписание очереди 6.1 · Время киевское"+(payload.stale?" · данные не обновились":"");
- if(activeRange)paintInspector(activeRange,true);else clearInspector();
-}
-async function load(){
- if(loading)return;loading=true;
- try{
-  const r=await fetch("./data.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);
-  payload=await r.json();render(true);
- }catch(e){
-  if(!payload){$("statusTitle").textContent="Не удалось получить расписание";$("statusSub").textContent="Данные появятся после восстановления соединения"}
-  $("footnote").textContent="Не удалось загрузить опубликованные данные";
- }finally{loading=false}
-}
-$("moreBtn").onclick=()=>{const p=$("periods"),open=p.classList.contains("is-open");p.classList.toggle("is-open",!open);$("moreBtn").setAttribute("aria-expanded",String(!open));$("expandDetailsLabel").textContent=open?"Подробнее об отключениях ↓":"Скрыть подробности ↑"};
-$("timeline").addEventListener("click",event=>{const el=event.target.closest(".m3-track-segment");if(!el)return;const first=Number(el.dataset.first),last=Number(el.dataset.last),status=renderedSlots[first]?.status||"unknown";activeRange={status,first,last,start:renderedSlots[first]?.start||timeAt(first),end:renderedSlots[last]?.end||timeAt(last+1)};$("timeline").querySelectorAll(".m3-track-segment").forEach(part=>part.classList.toggle("is-selected",part===el));showPopover(activeRange)});
-$("inspectorClearBtn").onclick=hidePopover;
+  <script>
+    /* =====================================================================
+       QUEUE 6.1 SCHEDULE DATA & M3 EXPRESSIVE RENDERING ENGINE
+       ===================================================================== */
+    function buildHalfHourSlots(ranges) {
+      const slots = new Array(48).fill('G');
+      ranges.forEach(([startHr, endHr, status]) => {
+        const sIdx = Math.round(startHr * 2);
+        const eIdx = Math.round(endHr * 2);
+        for (let i = sIdx; i < eIdx; i++) {
+          if (i >= 0 && i < 48) slots[i] = status;
+        }
+      });
+      return slots;
+    }
 
-$("todayTab").onclick=()=>{selected=0;render()};
-$("tomorrowTab").onclick=()=>{selected=1;render()};
-load();
-setInterval(load,60*60*1000);
-let lastClockSlot=-1;setInterval(()=>{if(!payload)return;const now=kyivNow(),slot=Math.floor((now.getHours()*60+now.getMinutes())/30);if(slot!==lastClockSlot){lastClockSlot=slot;render()}else{const pct=Math.max(0,Math.min(100,(now.getHours()*60+now.getMinutes())/1440*100));$("m3SliderHandle").style.left=pct+"%";$("floatingTimePill").style.left=pct+"%";$("floatingTimeText").textContent=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0")}},15000);
-if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-</script>
-</body></html>
+    let QUEUE_6_1_DATA = { today: {dateLabel:'Загрузка…',outageDurationLabel:'—',slots:new Array(48).fill('G'),redText:'',yellowText:''}, tomorrow: {dateLabel:'Загрузка…',outageDurationLabel:'—',slots:new Array(48).fill('G'),redText:'',yellowText:''} };
+    let sourcePayload = null;
+    const STATUS_MAP = { off:'R', probably:'Y', enable:'G', unknown:'G' };
+    function rangesText(slots,status){const out=[];let i=0;while(i<48){if(slots[i]!==status){i++;continue;}let j=i+1;while(j<48&&slots[j]===status)j++;out.push(slotToTime(i)+'–'+slotToTime(j));i=j;}return out.length?out.join('; '):'Нет периодов';}
+    function durationForStatus(slots,status){let n=0;for(const s of slots)if(s===status)n++;const mins=n*30,h=Math.floor(mins/60),m=mins%60;return h?(m?h+' ч '+m+' мин':h+' ч'):m+' мин';}
+    function applyScheduleData(payload){
+      if(!payload||!Array.isArray(payload.days)||!payload.days.length)throw Error('Некорректный формат data.json');
+      sourcePayload=payload;
+      const convert=(day)=>{const slots=(day.slots||[]).slice(0,48).map(s=>STATUS_MAP[s.status]||'G');while(slots.length<48)slots.push('G');const date=new Date(day.date+'T12:00:00');const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Kyiv'}));const todayKey=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');const tomorrow=new Date(now);tomorrow.setDate(tomorrow.getDate()+1);const tomorrowKey=tomorrow.getFullYear()+'-'+String(tomorrow.getMonth()+1).padStart(2,'0')+'-'+String(tomorrow.getDate()).padStart(2,'0');const label=day.date===todayKey?'Сегодня, ':day.date===tomorrowKey?'Завтра, ':'';return {date:day.date,dateLabel:label+date.toLocaleDateString('ru-RU',{day:'numeric',month:'long'}),outageDurationLabel:day.available===false?'—':durationForStatus(slots,'R'),slots,redText:rangesText(slots,'R'),yellowText:rangesText(slots,'Y')};};
+      QUEUE_6_1_DATA={today:convert(payload.days[0]),tomorrow:convert(payload.days[1]||payload.days[0])};
+      if(uiState.day==='today'&&uiState.selectedStartSlot===null)uiState.currentMinutes=getNowMinutes();render(false);
+    }
+    const STATUS_META = {
+      R: {
+        label: 'Нет электричества',
+        badge: 'Откл.',
+        colorVar: 'var(--md-sys-color-error)',
+        containerVar: 'var(--md-sys-color-error-container)',
+        borderVar: 'var(--md-sys-color-error-border)'
+      },
+      Y: {
+        label: 'Возможно отключение',
+        badge: 'Возм.',
+        colorVar: 'var(--md-status-warn-fill)',
+        containerVar: 'var(--md-status-warn-container)',
+        borderVar: 'var(--md-status-warn-border)'
+      },
+      G: {
+        label: 'Электричество есть',
+        badge: 'Вкл.',
+        colorVar: 'var(--md-status-on-fill)',
+        containerVar: 'var(--md-status-on-container)',
+        borderVar: 'var(--md-status-on-border)'
+      }
+    };
+
+    function getNowMinutes() {
+      const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Kyiv' }));
+      return now.getHours() * 60 + now.getMinutes();
+    }
+
+    function formatMinutesHHMM(totalMins) {
+      const clamped = Math.max(0, Math.min(1439, totalMins));
+      const hh = String(Math.floor(clamped / 60)).padStart(2, '0');
+      const mm = String(clamped % 60).padStart(2, '0');
+      return `${hh}:${mm}`;
+    }
+
+    const uiState = {
+      day: 'today',
+      currentMinutes: getNowMinutes(),
+      selectedStartSlot: null,
+      detailsOpen: false,
+      theme: 'dark'
+    };
+
+    function slotToTime(slotIdx) {
+      const totalMins = slotIdx * 30;
+      const hh = String(Math.floor(totalMins / 60)).padStart(2, '0');
+      const mm = String(totalMins % 60).padStart(2, '0');
+      return `${hh}:${mm}`;
+    }
+
+    function formatDuration(slotCount) {
+      const mins = slotCount * 30;
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      if (h > 0 && m > 0) return `${h} ч ${m} мин`;
+      if (h > 0) return `${h} ч`;
+      return `${m} мин`;
+    }
+
+    // Compact label for inside the track segment (e.g. "2.5 ч", "8.5 ч", "10.5 ч")
+    function formatCompactSegmentDuration(slotCount) {
+      const hours = slotCount * 0.5;
+      return `${Number.isInteger(hours) ? hours : hours.toFixed(1)} ч`;
+    }
+
+    function groupContiguousSegments(slots) {
+      const segments = [];
+      let i = 0;
+      while (i < slots.length) {
+        const status = slots[i];
+        let j = i + 1;
+        while (j < slots.length && slots[j] === status) {
+          j++;
+        }
+        segments.push({
+          status,
+          startSlot: i,
+          endSlot: j,
+          length: j - i,
+          rangeLabel: `${slotToTime(i)} — ${slotToTime(j)}`,
+          durationLabel: formatDuration(j - i),
+          compactDuration: formatCompactSegmentDuration(j - i)
+        });
+        i = j;
+      }
+      return segments;
+    }
+
+    // Update live white slider bar, floating clock pill, Hero card & Key-Value rows
+    function syncLiveTimeUI() {
+      const todaySegments = groupContiguousSegments(QUEUE_6_1_DATA.today.slots);
+      const liveSlotIdx = Math.min(47, Math.max(0, Math.floor(uiState.currentMinutes / 30)));
+      const currentSeg = todaySegments.find(
+        (s) => liveSlotIdx >= s.startSlot && liveSlotIdx < s.endSlot
+      ) || todaySegments[0];
+
+      const meta = STATUS_META[currentSeg.status];
+      const percent = Math.max(0, Math.min(100, (uiState.currentMinutes / 1440) * 100));
+      const nowFormatted = formatMinutesHHMM(uiState.currentMinutes);
+
+      // Move white vertical slider handle to exact current time
+      const sliderHandle = document.getElementById('m3SliderHandle');
+      sliderHandle.style.left = `${percent.toFixed(3)}%`;
+
+      // Move floating time pill above handle, clamping near 00:00 and 24:00 edges so it never clips
+      const floatingPill = document.getElementById('floatingTimePill');
+      const floatingText = document.getElementById('floatingTimeText');
+      floatingText.textContent = nowFormatted;
+      floatingPill.className = `floating-time-pill state-${currentSeg.status}`;
+
+      if (percent < 7) {
+        floatingPill.style.left = '0%';
+        floatingPill.style.transform = 'translateX(0)';
+      } else if (percent > 93) {
+        floatingPill.style.left = '100%';
+        floatingPill.style.transform = 'translateX(-100%)';
+      } else {
+        floatingPill.style.left = `${percent.toFixed(3)}%`;
+        floatingPill.style.transform = 'translateX(-50%)';
+      }
+
+      // Sync Hero Live Status Card
+      const heroCard = document.getElementById('liveStatusCard');
+      heroCard.className = `live-status-card state-${currentSeg.status} animate-entry delay-2`;
+      document.getElementById('liveStatusHeading').textContent = meta.label;
+      document.getElementById('liveStatusSub').textContent =
+        `Сейчас • ${slotToTime(currentSeg.startSlot)}–${slotToTime(currentSeg.endSlot)} • очередь 6.1`;
+      document.getElementById('liveStatusBadge').textContent = meta.badge;
+
+      // Sync Key-Value Summary Rows
+      const nextChangeText = currentSeg.endSlot < 48
+        ? `${slotToTime(currentSeg.endSlot)} (${STATUS_META[todaySegments.find((s) => s.startSlot === currentSeg.endSlot).status].label.toLowerCase()})`
+        : '24:00';
+      document.getElementById('kvNextChange').textContent = nextChangeText;
+      document.getElementById('kvCurrentState').textContent = meta.label;
+    }
+
+    function updateSegmentInspector(segments) {
+      const selectedSeg=uiState.selectedStartSlot!==null?segments.find(s=>s.startSlot===uiState.selectedStartSlot):null;
+      const hint=document.getElementById('inspectorHint'),box=document.getElementById('segmentInspector'),dot=document.getElementById('inspectorDot'),chip=document.getElementById('inspectorChip'),range=document.getElementById('inspectorRange'),duration=document.getElementById('inspectorDuration'),statusLine=document.getElementById('inspectorStatusLine'),clearBtn=document.getElementById('inspectorClearBtn');
+      if(!selectedSeg){hint.classList.remove('is-hidden');box.classList.remove('is-active');clearBtn.classList.remove('is-visible');return;}
+      const meta=STATUS_META[selectedSeg.status];hint.classList.add('is-hidden');box.classList.add('is-active');box.style.backgroundColor=meta.containerVar;box.style.borderColor=meta.borderVar;dot.style.backgroundColor=meta.colorVar;chip.textContent='Выбранный отрезок';chip.style.backgroundColor=meta.colorVar;chip.style.color='#FFFFFF';range.textContent=selectedSeg.rangeLabel;duration.textContent='('+selectedSeg.durationLabel+')';statusLine.textContent=meta.label+' • Выделен весь непрерывный участок';statusLine.style.color=meta.colorVar;clearBtn.classList.add('is-visible');
+    }
+    function renderSegmentedTrack(segments, animateWave = false) {
+      const track = document.getElementById('m3SegmentedTrack');
+      track.innerHTML = '';
+
+      const liveSlotIdx = Math.min(47, Math.max(0, Math.floor(uiState.currentMinutes / 30)));
+
+      segments.forEach((seg, index) => {
+        const meta = STATUS_META[seg.status];
+        const isFirst = index === 0;
+        const isLast = index === segments.length - 1;
+        const isLiveSegment =
+          uiState.day === 'today' &&
+          liveSlotIdx >= seg.startSlot &&
+          liveSlotIdx < seg.endSlot;
+        const isSelected = uiState.selectedStartSlot === seg.startSlot;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.style.gridColumn = `${seg.startSlot + 1} / ${seg.endSlot + 1}`;
+        if (animateWave) {
+          btn.style.animationDelay = `${index * 0.03}s`;
+        } else {
+          btn.style.animation = 'none';
+        }
+
+        const classNames = ['m3-track-segment', `status-${seg.status}`];
+        if (isFirst) classNames.push('is-first');
+        if (isLast) classNames.push('is-last');
+        if (isLiveSegment) classNames.push('is-live-now');
+        if (isSelected) classNames.push('is-selected');
+        btn.className = classNames.join(' ');
+        btn.setAttribute('aria-label', `${seg.rangeLabel} (${seg.durationLabel}): ${meta.label}`);
+
+        // Render compact duration inside segments >= 2 hours (4 slots) so narrow segments stay clean
+        if (seg.length >= 4) {
+          const span = document.createElement('span');
+          span.className = 'segment-inline-duration';
+          span.textContent = seg.compactDuration;
+          btn.appendChild(span);
+        }
+
+        btn.addEventListener('click', () => {
+          uiState.selectedStartSlot =
+            uiState.selectedStartSlot === seg.startSlot ? null : seg.startSlot;
+          render(false);
+        });
+
+        track.appendChild(btn);
+      });
+
+      const headerLane = document.getElementById('handleHeaderLane');
+      const sliderHandle = document.getElementById('m3SliderHandle');
+      const isToday = uiState.day === 'today';
+
+      headerLane.classList.toggle('is-hidden', !isToday);
+      sliderHandle.classList.toggle('is-hidden', !isToday);
+
+      syncLiveTimeUI();
+      updateSegmentInspector(segments);
+    }
+
+    function renderStepLineChart(slots) {
+      const svg = document.getElementById('stepChartSvg');
+      const W = 520;
+      const H = 155;
+      const padL = 46;
+      const padR = 12;
+      const padT = 14;
+      const padB = 26;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const yCoords = {
+        G: padT + plotH * 0.14,
+        Y: padT + plotH * 0.50,
+        R: padT + plotH * 0.86
+      };
+
+      const isLight = uiState.theme === 'light';
+      const colors = isLight
+        ? { G: '#12A16B', Y: '#E09400', R: '#D93848' }
+        : { G: '#34D399', Y: '#FBBF24', R: '#FF6B78' };
+
+      const gridColor = isLight ? 'rgba(18, 27, 46, 0.09)' : 'rgba(158, 176, 207, 0.12)';
+      const textColor = isLight ? '#6B7E9E' : '#7A8EB2';
+
+      let svgContent = '';
+
+      [
+        { key: 'G', label: 'ВКЛ' },
+        { key: 'Y', label: 'ВОЗМ.' },
+        { key: 'R', label: 'ОТКЛ' }
+      ].forEach((lvl) => {
+        const y = yCoords[lvl.key];
+        svgContent += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${gridColor}" stroke-dasharray="3 3" stroke-width="1" />`;
+        svgContent += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="${textColor}" font-size="10" font-weight="700" font-family="Manrope, sans-serif">${lvl.label}</text>`;
+      });
+
+      [0, 12, 24, 36, 48].forEach((slotIdx) => {
+        const x = padL + (slotIdx / 48) * plotW;
+        svgContent += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${H - padB}" stroke="${gridColor}" stroke-width="1" />`;
+        svgContent += `<text x="${x}" y="${H - 7}" text-anchor="middle" fill="${textColor}" font-size="10" font-weight="700" font-family="Manrope, sans-serif">${slotToTime(slotIdx)}</text>`;
+      });
+
+      for (let i = 0; i < 48; i++) {
+        const status = slots[i];
+        const x1 = padL + (i / 48) * plotW;
+        const x2 = padL + ((i + 1) / 48) * plotW;
+        const y = yCoords[status];
+        const stroke = colors[status];
+
+        if (status === 'R' || status === 'Y') {
+          const tint = status === 'R'
+            ? (isLight ? 'rgba(217, 56, 72, 0.10)' : 'rgba(255, 107, 120, 0.12)')
+            : (isLight ? 'rgba(224, 148, 0, 0.10)' : 'rgba(251, 191, 36, 0.10)');
+          svgContent += `<rect x="${x1}" y="${y}" width="${x2 - x1}" height="${H - padB - y}" fill="${tint}" />`;
+        }
+
+        svgContent += `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${stroke}" stroke-width="2.6" stroke-linecap="round" />`;
+
+        if (i < 47 && slots[i + 1] !== status) {
+          const nextY = yCoords[slots[i + 1]];
+          svgContent += `<line x1="${x2}" y1="${y}" x2="${x2}" y2="${nextY}" stroke="${colors[slots[i + 1]]}" stroke-width="2" />`;
+        }
+      }
+
+      svg.innerHTML = svgContent;
+    }
+
+    function render(animateWave = false) {
+      const dayData = QUEUE_6_1_DATA[uiState.day];
+      const segments = groupContiguousSegments(dayData.slots);
+
+      document.getElementById('scheduleDateText').textContent = dayData.dateLabel;
+      document.getElementById('outageTotalNum').textContent = dayData.outageDurationLabel;
+
+      const segGroup = document.getElementById('daySegmentedGroup');
+      segGroup.dataset.day = uiState.day;
+      document.querySelectorAll('.m3-segment-btn').forEach((btn) => {
+        const active = btn.dataset.day === uiState.day;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+
+      renderSegmentedTrack(segments, animateWave);
+
+      document.getElementById('redSummaryCard').textContent = dayData.redText;
+      document.getElementById('yellowSummaryCard').textContent = dayData.yellowText;
+      renderStepLineChart(dayData.slots);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Theme Toggle
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        uiState.theme = uiState.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', uiState.theme);
+        document.getElementById('themeIcon').textContent = uiState.theme === 'dark' ? '☀️' : '🌙';
+        document.getElementById('themeLabel').textContent = uiState.theme === 'dark' ? 'Светлая' : 'Тёмная';
+        render(false);
+      });
+
+      // Segmented Day Switcher
+      document.querySelectorAll('.m3-segment-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (uiState.day === btn.dataset.day) return;
+          uiState.day = btn.dataset.day;
+          uiState.selectedStartSlot = null;
+          render(true);
+        });
+      });
+
+      // Clear Selection Button
+      document.getElementById('inspectorClearBtn').addEventListener('click', () => {
+        uiState.selectedStartSlot = null;
+        render(false);
+      });
+
+      // Expandable Details Toggle
+      const expandBtn = document.getElementById('expandDetailsBtn');
+      const expandLabel = document.getElementById('expandDetailsLabel');
+      const detailsBox = document.getElementById('detailsContainer');
+
+      expandBtn.addEventListener('click', () => {
+        uiState.detailsOpen = !uiState.detailsOpen;
+        detailsBox.classList.toggle('is-open', uiState.detailsOpen);
+        expandBtn.setAttribute('aria-expanded', String(uiState.detailsOpen));
+        expandLabel.textContent = uiState.detailsOpen
+          ? 'Скрыть подробности ↑'
+          : 'Подробнее об отключениях ↓';
+      });
+
+      render(true);
+
+      // Existing website live data source and hourly refresh.
+      async function loadSchedule(){try{const response=await fetch('./data.json?t='+Date.now(),{cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);applyScheduleData(await response.json());}catch(error){if(!sourcePayload){document.getElementById('liveStatusHeading').textContent='Расписание пока недоступно';document.getElementById('liveStatusSub').textContent='Ожидаем данные с сайта';}}}
+      loadSchedule();
+      setInterval(loadSchedule,60*60*1000);
+      setInterval(()=>{const freshMins=getNowMinutes();if(freshMins!==uiState.currentMinutes){const prevSlot=Math.floor(uiState.currentMinutes/30),nextSlot=Math.floor(freshMins/30);uiState.currentMinutes=freshMins;if(prevSlot!==nextSlot)render(false);else syncLiveTimeUI();}},15000);
+      if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+    });
+  </script>
+</body>
+</html>
