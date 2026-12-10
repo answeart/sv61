@@ -8,54 +8,1357 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <title>Свет 6.1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
-<style>:root{--font-display:'Unbounded',system-ui,sans-serif;--font-sans:'Manrope',system-ui,sans-serif;--spring:cubic-bezier(.34,1.56,.64,1);--bg:#0d121d;--surface:#131a29;--surface2:#182133;--surface3:#202b42;--surface4:#2a3754;--text:#e6ecf8;--muted:#9eb0cf;--outline:#7a8eb2;--line:rgba(158,176,207,.18);--primary:#adc6ff;--primary-container:#26437d;--on-primary:#0f2d66;--green:#34d399;--green-container:rgba(52,211,153,.15);--yellow:#fbbf24;--yellow-container:rgba(251,191,36,.15);--red:#ff6b78;--red-container:rgba(255,107,120,.16);--shadow:0 18px 42px -18px #0009}
-body[data-theme=light]{color-scheme:light;--bg:#f4f7fc;--surface:#edf2fa;--surface2:#fff;--surface3:#e7eef9;--surface4:#dce5f5;--text:#121b2e;--muted:#4a5c7d;--outline:#6b7e9e;--line:rgba(18,27,46,.12);--primary:#1f4e9e;--primary-container:#d8e2ff;--on-primary:#fff;--green:#12a16b;--green-container:#dff8ee;--yellow:#e09400;--yellow-container:#fff3d6;--red:#d93848;--red-container:#ffe8eb;--shadow:0 16px 36px -18px #243d5824}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:18px 14px 44px;background:radial-gradient(ellipse at 50% -12%,#233d5d 0,transparent 52%),var(--bg);color:var(--text);font:500 14px/1.5 var(--font-sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background-color .3s,color .3s}body[data-theme=light]{background:radial-gradient(ellipse at 50% -12%,#d7e7f8 0,transparent 55%),var(--bg)}button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.app-container{width:min(100%,600px);margin:auto;display:flex;flex-direction:column;gap:16px}.top-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.brand-overline{font-size:11px;font-weight:800;letter-spacing:.15em;color:var(--muted);padding:6px 2px}.top-pills{display:flex;align-items:center;gap:8px}.m3-static-chip,.m3-theme-pill{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 15px;border-radius:999px;font-size:13px;font-weight:800;white-space:nowrap}.m3-static-chip{background:var(--primary-container);color:var(--text)}.m3-static-chip svg{width:15px;height:15px}.m3-theme-pill{background:var(--surface3);border:1px solid var(--line);color:var(--text)}.m3-theme-pill:active{transform:scale(.97)}
-.hero-block{padding:2px 2px 4px}.hero-title{font:800 clamp(24px,6vw,32px)/1.15 var(--font-display);letter-spacing:-.02em}.hero-subtitle{margin-top:6px;font-size:14px;font-weight:600;color:var(--muted)}
-.live-status-card{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;border-radius:32px;background:var(--red-container);border:1px solid var(--red-border,rgba(255,107,120,.38))}.live-status-left{display:flex;align-items:center;gap:15px;min-width:0}.beacon-box{width:24px;height:24px;display:flex;align-items:center;justify-content:center;flex:none}.beacon-core{width:12px;height:12px;border-radius:50%;background:var(--red)}.live-status-text{min-width:0}.live-status-heading{font-size:17px;font-weight:800;line-height:1.25}.live-status-sub{margin-top:3px;font-size:13px;font-weight:600;color:var(--muted)}.live-status-badge{flex:none;padding:6px 12px;border-radius:999px;background:var(--red);color:#fff;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
-.schedule-card{background:var(--surface2);border:1px solid var(--line);border-radius:32px;padding:22px 18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:20px}.schedule-header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}.schedule-title{font-size:19px;font-weight:800;letter-spacing:-.01em}.schedule-date{margin-top:4px;font-size:13px;font-weight:600;color:var(--muted)}.outage-counter-badge{flex:none;padding:11px 16px;border-radius:26px 10px 26px 26px;background:var(--red-container);border:1px solid var(--red-border,rgba(255,107,120,.38));text-align:right}.outage-counter-num{font:800 20px/1.1 var(--font-display);color:var(--red);font-variant-numeric:tabular-nums}.outage-counter-label{margin-top:4px;font-size:9.5px;font-weight:800;letter-spacing:.08em;color:var(--muted)}
-.m3-segmented-group{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:var(--surface3);border:1px solid var(--line);align-self:flex-start;min-width:228px}.m3-segmented-indicator{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--primary);transition:transform .35s var(--spring);z-index:1}.m3-segmented-group[data-day=tomorrow] .m3-segmented-indicator{transform:translateX(100%)}.m3-segment-btn{position:relative;z-index:2;border:0;background:transparent;padding:9px 18px;border-radius:999px;font-size:13px;font-weight:800;color:var(--muted)}.m3-segment-btn.is-active{color:var(--on-primary)}
-.timeline-block{display:flex;flex-direction:column;gap:10px}.handle-header-lane{position:relative;height:28px;width:100%;user-select:none}.handle-header-lane.is-hidden{visibility:hidden}.floating-time-pill{position:absolute;top:0;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;background:var(--red);color:#fff;font-size:11px;font-weight:800;white-space:nowrap;z-index:5}.floating-time-dot{width:6px;height:6px;border-radius:50%;background:#fff}.m3-track-shell{position:relative;padding:8px 0}.m3-segmented-track{position:relative;display:grid;grid-template-columns:repeat(48,minmax(0,1fr));gap:4px;height:56px;align-items:stretch}.m3-track-segment{position:relative;min-width:0;height:100%;padding:0;border:0;border-radius:6px;overflow:hidden;transition:none}.m3-track-segment.is-first{border-radius:20px 6px 6px 20px}.m3-track-segment.is-last{border-radius:6px 20px 20px 6px}.m3-track-segment.is-first.is-last{border-radius:20px}.m3-track-segment.status-enable{background:var(--green)}.m3-track-segment.status-probably{background:var(--yellow)}.m3-track-segment.status-off{background:var(--red)}.m3-track-segment.status-unknown{background:#66778f}.m3-track-segment.is-selected{outline:2px solid var(--text);outline-offset:2px;z-index:4}.stop-dots-overlay{position:absolute;inset:0;pointer-events:none}.m3-stop-dot{position:absolute;top:50%;width:3px;height:3px;border-radius:50%;transform:translate(-50%,-50%);background:rgba(13,18,29,.42)}.m3-slider-handle{position:absolute;top:0;bottom:0;width:8px;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:6}.m3-slider-handle.is-hidden{display:none}.m3-slider-handle-bar{width:4px;height:100%;border-radius:999px;background:#f4f7ff;box-shadow:0 0 0 2px var(--surface2)}.time-axis-labels{display:flex;justify-content:space-between;padding:0 2px;font-size:11px;font-weight:700;color:var(--outline)}
-.legend-list{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding-top:2px;font-size:12px;font-weight:600;color:var(--muted)}.legend-entry{display:inline-flex;align-items:center;gap:7px}.legend-dot{width:10px;height:10px;border-radius:4px;flex:none}
-.segment-inspector{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:14px 16px;border-radius:22px;background:var(--surface);border:1px solid var(--line)}.inspector-content{display:flex;align-items:center;gap:12px;min-width:0;flex:1}.inspector-indicator{width:12px;height:12px;border-radius:50%;flex:none}.inspector-details{min-width:0;display:flex;flex-direction:column;gap:3px}.inspector-header-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.inspector-chip{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--surface4);color:var(--muted)}.inspector-time-range{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}.inspector-duration{font-size:13px;font-weight:700;color:var(--muted)}.inspector-status-line{font-size:12px;font-weight:600;color:var(--muted)}.inspector-clear-btn{display:none;align-items:center;gap:5px;padding:7px 13px;border-radius:999px;background:var(--surface3);border:1px solid var(--line);font-size:12px;font-weight:800}.inspector-clear-btn.is-visible{display:inline-flex}
-.kv-list{display:flex;flex-direction:column}.kv-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line);font-size:13.5px}.kv-row:last-child{border-bottom:0;padding-bottom:2px}.kv-key{font-weight:600;color:var(--muted)}.kv-val{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
-.m3-expand-btn{width:100%;padding:14px 20px;border-radius:999px;background:var(--surface3);border:1px solid var(--line);font-size:13.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px}.m3-expand-btn:active{transform:scale(.99)}.details-container{display:none;flex-direction:column;gap:16px}.details-container.is-open{display:flex}.step-chart-card{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:18px 16px;display:flex;flex-direction:column;gap:12px}.step-chart-title{font-size:15px;font-weight:800}.step-chart-sub{font-size:12px;font-weight:600;color:var(--muted);margin-top:2px}.step-chart-svg{width:100%;height:auto;display:block;overflow:visible}.step-chart-legend{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:11.5px;font-weight:700;color:var(--muted)}.step-legend-item{display:inline-flex;align-items:center;gap:6px}.step-legend-bar{width:14px;height:3px;border-radius:99px}.interval-block{display:flex;flex-direction:column;gap:7px}.interval-block-label{font-size:13px;font-weight:700;color:var(--muted);padding-left:2px}.interval-accent-card{position:relative;padding:14px 18px 14px 20px;border-radius:20px;background:var(--surface);border:1px solid var(--line);font-size:14px;font-weight:700;overflow-wrap:anywhere}.interval-accent-card:before{content:'';position:absolute;left:0;top:6px;bottom:6px;width:4px;border-radius:99px}.interval-accent-card.is-error:before{background:var(--red)}.interval-accent-card.is-warn:before{background:var(--yellow)}
-.info-callout{padding:14px 16px;border-radius:20px;background:var(--yellow-container);border:1px solid var(--yellow-border,rgba(251,191,36,.36));font-size:12px;font-weight:600;line-height:1.45;color:var(--text)}.footer-card{background:var(--surface2);border:1px solid var(--line);border-radius:24px;padding:15px 18px;text-align:center;font-size:12px;line-height:1.5;color:var(--muted)}.footer-card strong{color:var(--text);font-weight:800}.footer-link{color:var(--text);font-weight:800;text-decoration:underline}.footer-source-caption{text-align:center;font-size:12px;font-weight:600;color:var(--outline);padding-top:2px}
-@media(min-width:640px){body{padding:30px 24px 60px}.schedule-card{padding:26px 24px;gap:22px}}@media(max-width:380px){.schedule-card{padding:18px 14px}.m3-segmented-track{height:52px;gap:3px}.outage-counter-badge{padding:9px 11px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
-/* Дополнительные стили подробного графика */
-.detail-chart{margin:4px 0 19px;padding:15px 13px 12px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(155deg,var(--surface2),var(--surface));box-shadow:inset 0 1px 0 #ffffff0a,0 9px 24px #0002}
-.chart-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
-.chart-title{font-size:13px;font-weight:750;letter-spacing:.01em}.chart-subtitle{font-size:10px;color:var(--muted);margin-top:3px}
-.chart-key{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:10px;color:var(--muted);font-size:9px}
-.chart-key span{display:flex;align-items:center;gap:5px}.chart-key i{width:14px;height:2px;border-radius:3px;display:inline-block}
-.detail-chart svg{display:block;width:100%;height:auto;overflow:visible}
-.chart-axis{display:flex;justify-content:space-between;padding-left:34px;margin-top:1px;color:var(--outline);font-size:9px;font-variant-numeric:tabular-nums}
-.live-status-card[data-status="off"]{background:var(--red-container);border-color:var(--red-border,rgba(255,107,120,.38))}
-.live-status-card[data-status="probably"]{background:var(--yellow-container);border-color:var(--yellow-border,rgba(251,191,36,.36))}
-.live-status-card[data-status="enable"]{background:var(--green-container,rgba(52,211,153,.15));border-color:var(--green-border,rgba(52,211,153,.36))}
-.live-status-card[data-status="unknown"]{background:var(--surface);border-color:var(--line)}
-.live-status-card[data-status="probably"] .live-status-badge{background:var(--yellow);color:#33270b}
-.live-status-card[data-status="enable"] .live-status-badge{background:var(--green);color:#073d2a}
-</style>
+<style>
+    /* =====================================================================
+       1. MATERIAL 3 EXPRESSIVE COLOR SYSTEM & TOKENS
+       ===================================================================== */
+    :root {
+      --font-display: 'Unbounded', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* M3 Expressive Spring & Standard Motion Curves */
+      --md-sys-motion-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --md-sys-motion-expressive: cubic-bezier(0.22, 1, 0.36, 1);
+      --md-sys-motion-standard: cubic-bezier(0.2, 0, 0, 1);
+
+      /* Dark Theme (Default) */
+      --md-sys-color-surface: #0D121D;
+      --md-sys-color-surface-container-low: #131A29;
+      --md-sys-color-surface-container: #182133;
+      --md-sys-color-surface-container-high: #202B42;
+      --md-sys-color-surface-container-highest: #2A3754;
+
+      --md-sys-color-on-surface: #E6ECF8;
+      --md-sys-color-on-surface-variant: #9EB0CF;
+      --md-sys-color-outline: #7A8EB2;
+      --md-sys-color-outline-variant: rgba(158, 176, 207, 0.18);
+
+      --md-sys-color-primary: #ADC6FF;
+      --md-sys-color-on-primary: #0F2D66;
+      --md-sys-color-primary-container: #26437D;
+      --md-sys-color-on-primary-container: #D8E2FF;
+
+      /* M3 Semantic Tonal Tokens: Power On (Emerald) */
+      --md-status-on-fill: #34D399;
+      --md-status-on-fill-alt: #28B884;
+      --md-status-on-container: rgba(52, 211, 153, 0.15);
+      --md-status-on-border: rgba(52, 211, 153, 0.36);
+      --md-status-on-text: #6EE7B7;
+
+      /* M3 Semantic Tonal Tokens: Possible Outage (Amber/Tertiary) */
+      --md-status-warn-fill: #FBBF24;
+      --md-status-warn-fill-alt: #E5A910;
+      --md-status-warn-container: rgba(251, 191, 36, 0.15);
+      --md-status-warn-border: rgba(251, 191, 36, 0.36);
+      --md-status-warn-text: #FCD34D;
+
+      /* M3 Semantic Tonal Tokens: Power Off (Coral/Error) */
+      --md-sys-color-error: #FF6B78;
+      --md-sys-color-error-alt: #E85260;
+      --md-sys-color-error-container: rgba(255, 107, 120, 0.16);
+      --md-sys-color-on-error-container: #FFD9DC;
+      --md-sys-color-error-border: rgba(255, 107, 120, 0.38);
+
+      --md-track-handle-bg: #F4F7FF;
+      --md-elevation-card: 0 18px 42px -18px rgba(0, 0, 0, 0.6);
+    }
+
+    html[data-theme="light"] {
+      --md-sys-color-surface: #F4F7FC;
+      --md-sys-color-surface-container-low: #EDF2FA;
+      --md-sys-color-surface-container: #FFFFFF;
+      --md-sys-color-surface-container-high: #E7EEF9;
+      --md-sys-color-surface-container-highest: #DCE5F5;
+
+      --md-sys-color-on-surface: #121B2E;
+      --md-sys-color-on-surface-variant: #4A5C7D;
+      --md-sys-color-outline: #6B7E9E;
+      --md-sys-color-outline-variant: rgba(18, 27, 46, 0.12);
+
+      --md-sys-color-primary: #1F4E9E;
+      --md-sys-color-on-primary: #FFFFFF;
+      --md-sys-color-primary-container: #D8E2FF;
+      --md-sys-color-on-primary-container: #0D2757;
+
+      /* M3 Semantic Tonal Tokens: Power On (Emerald) */
+      --md-status-on-fill: #12A16B;
+      --md-status-on-fill-alt: #0E8A5B;
+      --md-status-on-container: #DFF8EE;
+      --md-status-on-border: rgba(18, 161, 107, 0.32);
+      --md-status-on-text: #0A6E48;
+
+      /* M3 Semantic Tonal Tokens: Possible Outage (Amber/Tertiary) */
+      --md-status-warn-fill: #E09400;
+      --md-status-warn-fill-alt: #C78200;
+      --md-status-warn-container: #FFF3D6;
+      --md-status-warn-border: rgba(224, 148, 0, 0.34);
+      --md-status-warn-text: #8F5C00;
+
+      /* M3 Semantic Tonal Tokens: Power Off (Coral/Error) */
+      --md-sys-color-error: #D93848;
+      --md-sys-color-error-alt: #C22938;
+      --md-sys-color-error-container: #FFE8EB;
+      --md-sys-color-on-error-container: #690C17;
+      --md-sys-color-error-border: rgba(217, 56, 72, 0.32);
+
+      --md-track-handle-bg: #121B2E;
+      --md-elevation-card: 0 16px 36px -18px rgba(18, 36, 72, 0.14);
+    }
+
+    /* =====================================================================
+       2. BASE RESET, LAYOUT & CASCADE ENTRY ANIMATIONS
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: var(--font-sans);
+      background-color: var(--md-sys-color-surface);
+      color: var(--md-sys-color-on-surface);
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.3s var(--md-sys-motion-standard), color 0.3s var(--md-sys-motion-standard);
+      overflow-x: hidden;
+    }
+
+    body {
+      padding: 18px 14px 44px;
+    }
+
+    @media (min-width: 640px) {
+      body {
+        padding: 30px 24px 60px;
+      }
+    }
+
+    .app-container {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @keyframes cardRiseIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-entry {
+      opacity: 0;
+      animation: cardRiseIn 0.48s var(--md-sys-motion-expressive) forwards;
+      will-change: transform, opacity;
+    }
+
+    .delay-1 { animation-delay: 0.03s; }
+    .delay-2 { animation-delay: 0.08s; }
+    .delay-3 { animation-delay: 0.13s; }
+    .delay-4 { animation-delay: 0.18s; }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* =====================================================================
+       3. TOP HEADER BAR & DISPLAY TITLE
+       ===================================================================== */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-overline {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--md-sys-color-on-surface-variant);
+      padding: 6px 2px;
+    }
+
+    .top-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .m3-static-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 38px;
+      padding: 0 15px;
+      border-radius: 999px;
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      user-select: none;
+    }
+
+    .m3-static-chip svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .m3-theme-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 38px;
+      padding: 0 15px;
+      border-radius: 999px;
+      background-color: var(--md-sys-color-surface-container-high);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      color: var(--md-sys-color-on-surface);
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform 0.25s var(--md-sys-motion-spring), background-color 0.2s ease;
+    }
+
+    .m3-theme-pill:hover {
+      background-color: var(--md-sys-color-surface-container-highest);
+      transform: translateY(-1px);
+    }
+
+    .m3-theme-pill:active {
+      transform: scale(0.95);
+    }
+
+    .theme-icon-span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.4s var(--md-sys-motion-spring);
+    }
+
+    .m3-theme-pill:hover .theme-icon-span {
+      transform: rotate(22deg) scale(1.08);
+    }
+
+    .hero-block {
+      padding: 2px 2px 4px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 6vw, 32px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .hero-subtitle {
+      margin-top: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    /* =====================================================================
+       4. HERO LIVE STATUS CARD (M3 EXPRESSIVE TONAL CARD)
+       ===================================================================== */
+    .live-status-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 20px;
+      border-radius: 32px;
+      background-color: var(--md-sys-color-error-container);
+      border: 1px solid var(--md-sys-color-error-border);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .live-status-card.state-G {
+      background-color: var(--md-status-on-container);
+      border-color: var(--md-status-on-border);
+    }
+
+    .live-status-card.state-Y {
+      background-color: var(--md-status-warn-container);
+      border-color: var(--md-status-warn-border);
+    }
+
+    .live-status-card.state-R {
+      background-color: var(--md-sys-color-error-container);
+      border-color: var(--md-sys-color-error-border);
+    }
+
+    .live-status-left {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      min-width: 0;
+    }
+
+    .beacon-box {
+      position: relative;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .beacon-halo {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background-color: var(--md-sys-color-error);
+      opacity: 0.45;
+      animation: haloPulse 1.7s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    .beacon-core {
+      position: relative;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: var(--md-sys-color-error);
+    }
+
+    .live-status-card.state-G .beacon-halo,
+    .live-status-card.state-G .beacon-core {
+      background-color: var(--md-status-on-fill);
+    }
+
+    .live-status-card.state-Y .beacon-halo,
+    .live-status-card.state-Y .beacon-core {
+      background-color: var(--md-status-warn-fill);
+    }
+
+    @keyframes haloPulse {
+      0% { transform: scale(0.75); opacity: 0.65; }
+      85%, 100% { transform: scale(1.9); opacity: 0; }
+    }
+
+    .live-status-text {
+      min-width: 0;
+    }
+
+    .live-status-heading {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .live-status-sub {
+      margin-top: 3px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .live-status-badge {
+      flex-shrink: 0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background-color: var(--md-sys-color-error);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .live-status-card.state-G .live-status-badge {
+      background-color: var(--md-status-on-fill);
+      color: #06281B;
+    }
+
+    .live-status-card.state-Y .live-status-badge {
+      background-color: var(--md-status-warn-fill);
+      color: #2B1A00;
+    }
+
+    /* =====================================================================
+       5. MAIN SCHEDULE CARD (32px EXPRESSIVE RADIUS)
+       ===================================================================== */
+    .schedule-card {
+      background-color: var(--md-sys-color-surface-container);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: 32px;
+      padding: 22px 18px;
+      box-shadow: var(--md-elevation-card);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .schedule-card {
+        padding: 26px 24px;
+        gap: 22px;
+      }
+    }
+
+    .schedule-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .schedule-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .schedule-date {
+      margin-top: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .outage-counter-badge {
+      flex-shrink: 0;
+      padding: 11px 16px;
+      border-radius: 26px 10px 26px 26px;
+      background-color: var(--md-sys-color-error-container);
+      border: 1px solid var(--md-sys-color-error-border);
+      text-align: right;
+    }
+
+    .outage-counter-num {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--md-sys-color-error);
+    }
+
+    .outage-counter-label {
+      margin-top: 4px;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--md-sys-color-on-error-container);
+    }
+
+    .m3-segmented-group {
+      position: relative;
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 4px;
+      border-radius: 999px;
+      background-color: var(--md-sys-color-surface-container-high);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      align-self: flex-start;
+      min-width: 228px;
+    }
+
+    .m3-segmented-indicator {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc(50% - 4px);
+      border-radius: 999px;
+      background-color: var(--md-sys-color-primary);
+      transition: transform 0.35s var(--md-sys-motion-spring), background-color 0.25s ease;
+      z-index: 1;
+    }
+
+    .m3-segmented-group[data-day="tomorrow"] .m3-segmented-indicator {
+      transform: translateX(100%);
+    }
+
+    .m3-segment-btn {
+      position: relative;
+      z-index: 2;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--md-sys-color-on-surface-variant);
+      transition: color 0.25s ease;
+    }
+
+    .m3-segment-btn.is-active {
+      color: var(--md-sys-color-on-primary);
+    }
+
+    /* =====================================================================
+       6. MATERIAL 3 EXPRESSIVE 24-HOUR SEGMENTED TRACK & SLIDER HANDLE
+       ===================================================================== */
+    .timeline-block {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .handle-header-lane {
+      position: relative;
+      height: 28px;
+      width: 100%;
+      user-select: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .handle-header-lane.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .floating-time-pill {
+      position: absolute;
+      top: 0;
+      transform: translateX(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background-color: var(--md-sys-color-error);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      z-index: 30;
+      transition: left 0.4s var(--md-sys-motion-expressive), background-color 0.25s ease;
+    }
+
+    .floating-time-pill.state-G {
+      background-color: var(--md-status-on-fill);
+      color: #06281B;
+    }
+
+    .floating-time-pill.state-Y {
+      background-color: var(--md-status-warn-fill);
+      color: #2B1A00;
+    }
+
+    .floating-time-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: currentColor;
+      animation: dotBlink 1.3s ease-in-out infinite;
+    }
+
+    @keyframes dotBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .m3-track-shell {
+      position: relative;
+      padding: 8px 0;
+    }
+
+    .m3-segmented-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(48, minmax(0, 1fr));
+      gap: 4px;
+      height: 56px;
+      align-items: stretch;
+    }
+
+    @keyframes segmentWaveIn {
+      from {
+        opacity: 0;
+        transform: scaleY(0.72) translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: scaleY(1) translateY(0);
+      }
+    }
+
+    /* Individual M3 Expressive Segment with Safe Clipped Duration Label */
+    .m3-track-segment {
+      position: relative;
+      height: 100%;
+      min-width: 0;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+      animation: segmentWaveIn 0.38s var(--md-sys-motion-expressive) backwards;
+      transition:
+        transform 0.34s var(--md-sys-motion-spring),
+        box-shadow 0.25s ease,
+        background-color 0.25s ease;
+    }
+
+    .m3-track-segment.is-first {
+      border-top-left-radius: 20px;
+      border-bottom-left-radius: 20px;
+    }
+
+    .m3-track-segment.is-last {
+      border-top-right-radius: 20px;
+      border-bottom-right-radius: 20px;
+    }
+
+    .m3-track-segment.status-G {
+      background-color: var(--md-status-on-fill);
+      color: #052619;
+    }
+
+    .m3-track-segment.status-Y {
+      background-color: var(--md-status-warn-fill);
+      color: #291800;
+    }
+
+    .m3-track-segment.status-R {
+      background-color: var(--md-sys-color-error);
+      color: #FFFFFF;
+    }
+
+    /* Clean, non-overflowing duration pill text inside wide enough segments */
+    .segment-inline-duration {
+      display: block;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+      opacity: 0.94;
+    }
+
+    @media (max-width: 400px) {
+      .segment-inline-duration {
+        font-size: 10px;
+      }
+    }
+
+    .m3-track-segment:hover {
+      transform: translateY(-3px);
+      z-index: 15;
+    }
+
+    .m3-track-segment.is-selected {
+      transform: translateY(-4px);
+      box-shadow:
+        0 0 0 2.5px var(--md-sys-color-surface-container),
+        0 0 0 5px var(--md-sys-color-on-surface);
+      z-index: 22;
+    }
+
+    /* M3 Expressive Breathing Pulse for CURRENT Live Segment */
+    @keyframes m3ErrorBreathing {
+      0%, 100% {
+        box-shadow:
+          0 0 0 2px var(--md-sys-color-surface-container),
+          0 0 0 4.5px var(--md-sys-color-error);
+      }
+      50% {
+        box-shadow:
+          0 0 0 2px var(--md-sys-color-surface-container),
+          0 0 0 2px rgba(255, 107, 120, 0.28);
+      }
+    }
+
+    @keyframes m3OnBreathing {
+      0%, 100% {
+        box-shadow:
+          0 0 0 2px var(--md-sys-color-surface-container),
+          0 0 0 4.5px var(--md-status-on-fill);
+      }
+      50% {
+        box-shadow:
+          0 0 0 2px var(--md-sys-color-surface-container),
+          0 0 0 2px rgba(52, 211, 153, 0.28);
+      }
+    }
+
+    @keyframes m3WarnBreathing {
+      0%, 100% {
+        box-shadow:
+          0 0 0 2px var(--md-sys-color-surface-container),
+          0 0 0 4.5px var(--md-status-warn-fill);
+      }
+      50% {
+        box-shadow:
+          0 0 0 2px var(--md-sys-color-surface-container),
+          0 0 0 2px rgba(251, 191, 36, 0.28);
+      }
+    }
+
+    .m3-track-segment.is-live-now.status-R {
+      animation:
+        segmentWaveIn 0.38s var(--md-sys-motion-expressive) backwards,
+        m3ErrorBreathing 1.6s ease-in-out 0.4s infinite;
+      z-index: 12;
+    }
+
+    .m3-track-segment.is-live-now.status-G {
+      animation:
+        segmentWaveIn 0.38s var(--md-sys-motion-expressive) backwards,
+        m3OnBreathing 1.8s ease-in-out 0.4s infinite;
+      z-index: 12;
+    }
+
+    .m3-track-segment.is-live-now.status-Y {
+      animation:
+        segmentWaveIn 0.38s var(--md-sys-motion-expressive) backwards,
+        m3WarnBreathing 1.6s ease-in-out 0.4s infinite;
+      z-index: 12;
+    }
+
+    /* Authentic Material 3 Expressive Vertical Slider Handle */
+    .m3-slider-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 8px;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 28;
+      transition: left 0.4s var(--md-sys-motion-expressive), opacity 0.25s ease;
+    }
+
+    .m3-slider-handle.is-hidden {
+      opacity: 0;
+    }
+
+    .m3-slider-handle-bar {
+      width: 4px;
+      height: 100%;
+      border-radius: 999px;
+      background-color: var(--md-track-handle-bg);
+      box-shadow: 0 0 0 2px var(--md-sys-color-surface-container);
+    }
+
+    /* Time Axis */
+    .time-axis-labels {
+      display: flex;
+      justify-content: space-between;
+      padding: 0 2px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--md-sys-color-outline);
+    }
+
+    /* Legend */
+    .legend-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 18px;
+      padding-top: 2px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .legend-entry {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       7. CONTEXTUAL ON-DEMAND SEGMENT INSPECTOR (HIDDEN AT REST)
+       ===================================================================== */
+    .inspector-hint {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 2px 2px 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--md-sys-color-outline);
+    }
+
+    .inspector-hint.is-hidden {
+      display: none;
+    }
+
+    .segment-inspector {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 22px;
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      animation: inspectorFadeIn 0.22s var(--md-sys-motion-expressive);
+    }
+
+    .segment-inspector.is-active {
+      display: flex;
+    }
+
+    @keyframes inspectorFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .inspector-content {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .inspector-indicator {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .inspector-details {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .inspector-header-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .inspector-chip {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background-color: var(--md-sys-color-surface-container-highest);
+      color: #FFFFFF;
+    }
+
+    .inspector-time-range {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .inspector-duration {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .inspector-status-line {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .inspector-clear-btn {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background-color: var(--md-sys-color-surface-container-high);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--md-sys-color-on-surface);
+      transition: transform 0.2s var(--md-sys-motion-spring);
+    }
+
+    .inspector-clear-btn.is-visible {
+      display: inline-flex;
+    }
+
+    .inspector-clear-btn:hover {
+      transform: scale(1.04);
+    }
+
+    /* =====================================================================
+       8. KEY-VALUE SUMMARY ROWS & FAST ZERO-LAG EXPANDABLE DETAILS
+       ===================================================================== */
+    .kv-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .kv-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 2px;
+      border-bottom: 1px solid var(--md-sys-color-outline-variant);
+      font-size: 13.5px;
+    }
+
+    .kv-row:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .kv-key {
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .kv-val {
+      font-weight: 800;
+      color: var(--md-sys-color-on-surface);
+      text-align: right;
+    }
+
+    .m3-expand-btn {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 999px;
+      background-color: var(--md-sys-color-surface-container-high);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--md-sys-color-on-surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.2s ease, transform 0.25s var(--md-sys-motion-spring);
+    }
+
+    .m3-expand-btn:hover {
+      background-color: var(--md-sys-color-surface-container-highest);
+    }
+
+    .m3-expand-btn:active {
+      transform: scale(0.98);
+    }
+
+    .details-container {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      will-change: transform, opacity;
+    }
+
+    .details-container.is-open {
+      display: flex;
+      animation: fadeSlideIn 0.2s var(--md-sys-motion-standard) forwards;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .step-chart-card {
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: 26px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step-chart-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .step-chart-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface-variant);
+      margin-top: 2px;
+    }
+
+    .step-chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .step-chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .step-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .step-legend-bar {
+      width: 14px;
+      height: 3px;
+      border-radius: 99px;
+    }
+
+    .interval-block {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .interval-block-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--md-sys-color-on-surface-variant);
+      padding-left: 2px;
+    }
+
+    .interval-accent-card {
+      position: relative;
+      padding: 14px 18px 14px 20px;
+      border-radius: 20px;
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--md-sys-color-on-surface);
+      overflow: hidden;
+    }
+
+    .interval-accent-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 6px;
+      bottom: 6px;
+      width: 4px;
+      border-radius: 99px;
+    }
+
+    .interval-accent-card.is-error::before {
+      background-color: var(--md-sys-color-error);
+    }
+
+    .interval-accent-card.is-warn::before {
+      background-color: var(--md-status-warn-fill);
+    }
+
+    .info-callout {
+      padding: 14px 16px;
+      border-radius: 20px;
+      background-color: var(--md-status-warn-container);
+      border: 1px solid var(--md-status-warn-border);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--md-status-warn-text);
+    }
+
+    /* =====================================================================
+       9. FOOTER CARD
+       ===================================================================== */
+    .footer-card {
+      background-color: var(--md-sys-color-surface-container);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: 24px;
+      padding: 15px 18px;
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .footer-card strong {
+      color: var(--md-sys-color-on-surface);
+      font-weight: 800;
+    }
+
+    .footer-link {
+      color: var(--md-sys-color-on-surface);
+      font-weight: 800;
+      text-decoration: underline;
+    }
+
+    .footer-source-caption {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--md-sys-color-outline);
+      padding-top: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
 </head>
-<body><main class="app-container">
-<header class="top-bar"><span class="brand-overline">МОЯ ЭНЕРГИЯ</span><div class="top-pills"><div class="m3-static-chip" aria-label="Очередь 6.1"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4.5 13.5H11.5L10.5 22L19.5 10.5H12.5L13 2Z"/></svg><span>Очередь 6.1</span></div><button class="m3-theme-pill" id="themeToggle" type="button"><span id="themeIcon">☀️</span><span id="themeLabel">Светлая</span></button></div></header>
-<section class="hero-block"><h1 class="hero-title">График отключений</h1><p class="hero-subtitle">Николаевская область</p></section>
-<section class="live-status-card" aria-live="polite"><div class="live-status-left"><div class="beacon-box"><span id="statusDot" class="beacon-core"></span></div><div class="live-status-text"><div id="statusTitle" class="live-status-heading">Загружаем расписание…</div><div id="statusSub" class="live-status-sub">Получаем данные с сайта облэнерго</div></div></div><span id="liveBadge" class="live-status-badge">—</span></section>
-<section class="schedule-card"><div class="schedule-header"><div><h2 class="schedule-title">График отключений</h2><p id="dayTitle" class="schedule-date">Сегодня</p></div><div class="outage-counter-badge"><div id="withoutPower" class="outage-counter-num">—</div><div class="outage-counter-label">БЕЗ ЭЛЕКТРИЧЕСТВА</div></div></div>
-<div id="daySegmentedGroup" class="m3-segmented-group" data-day="today" role="tablist"><div class="m3-segmented-indicator"></div><button type="button" class="m3-segment-btn is-active" id="todayTab" role="tab" aria-selected="true">Сегодня</button><button type="button" class="m3-segment-btn" id="tomorrowTab" role="tab" aria-selected="false">Завтра</button></div>
-<div class="timeline-block"><div id="handleHeaderLane" class="handle-header-lane"><div id="floatingTimePill" class="floating-time-pill" style="left:0"><span class="floating-time-dot"></span><span id="floatingTimeText">00:00</span></div></div><div class="m3-track-shell"><div id="timeline" class="m3-segmented-track" role="group" aria-label="График отключений"></div><div id="m3SliderHandle" class="m3-slider-handle" style="left:0" aria-hidden="true"><div class="m3-slider-handle-bar"></div></div></div><div class="time-axis-labels"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
-<div class="legend-list"><span class="legend-entry"><i class="legend-dot" style="background:var(--red)"></i>Электричество отсутствует</span><span class="legend-entry"><i class="legend-dot" style="background:var(--yellow)"></i>Возможно отключение</span><span class="legend-entry"><i class="legend-dot" style="background:var(--green)"></i>Электричество есть</span></div>
-<div id="segmentInspector" class="segment-inspector"><div class="inspector-content"><span id="inspectorDot" class="inspector-indicator"></span><div class="inspector-details"><div class="inspector-header-row"><span id="inspectorChip" class="inspector-chip">Текущий интервал</span><span id="inspectorRange" class="inspector-time-range">—</span><span id="inspectorDuration" class="inspector-duration"></span></div><div id="inspectorStatusLine" class="inspector-status-line">Нажмите на цветовой участок шкалы</div></div></div><button id="inspectorClearBtn" type="button" class="inspector-clear-btn">Сбросить ✕</button></div></div>
-<div class="kv-list"><div class="kv-row"><span class="kv-key">Ближайшее изменение</span><span id="nextChange" class="kv-val">—</span></div><div class="kv-row"><span class="kv-key">Состояние сейчас</span><span id="currentState" class="kv-val">—</span></div><div class="kv-row"><span class="kv-key">Данные обновлены</span><span id="updatedAt" class="kv-val">—</span></div></div>
-<button class="m3-expand-btn" id="moreBtn" type="button" aria-expanded="false"><span id="expandDetailsLabel">Подробнее об отключениях ↓</span></button><div id="periods" class="details-container"></div>
-<div class="info-callout">Жёлтые интервалы — возможное отключение или переходный период. Фактическая ситуация может измениться.</div></section>
-<footer class="footer-card"><strong>Обновление данных — раз в час</strong> (обычно в 11 минут каждого часа). Возможны задержки при получении и публикации данных. Для проверки текущей ситуации сверяйтесь с <a href="https://off.energy.mk.ua/" target="_blank" rel="noopener noreferrer" class="footer-link">официальным сайтом облэнерго</a>.</footer>
-<div class="footer-source-caption"><a href="https://off.energy.mk.ua/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none">Официальный источник: off.energy.mk.ua ↗</a></div><div class="footer-source-caption" id="footnote">Расписание очереди 6.1 · Время киевское</div></main><script>
+<body>
+  <main class="app-container">
+    <!-- 1. TOP HEADER BAR -->
+    <header class="top-bar animate-entry delay-1">
+      <span class="brand-overline">МОЯ ЭНЕРГИЯ</span>
+
+      <div class="top-pills">
+        <div class="m3-static-chip" aria-label="Очередь 6.1">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M13 2L4.5 13.5H11.5L10.5 22L19.5 10.5H12.5L13 2Z" />
+          </svg>
+          <span>Очередь 6.1</span>
+        </div>
+
+        <button id="themeToggle" type="button" class="m3-theme-pill" aria-label="Переключить тему оформления">
+          <span id="themeIcon" class="theme-icon-span" aria-hidden="true">☀️</span>
+          <span id="themeLabel">Светлая</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. DISPLAY HEADER -->
+    <section class="hero-block animate-entry delay-1">
+      <h1 class="hero-title">График отключений</h1>
+      <p class="hero-subtitle">Николаевская область</p>
+    </section>
+
+    <!-- 3. HERO LIVE STATUS CARD -->
+    <section id="liveStatusCard" class="live-status-card state-R animate-entry delay-2" aria-live="polite">
+      <div class="live-status-left">
+        <div class="beacon-box" aria-hidden="true">
+          <span class="beacon-halo"></span>
+          <span class="beacon-halo"></span><span class="beacon-core"></span>
+        </div>
+        <div class="live-status-text">
+          <div id="statusTitle" class="live-status-heading">Нет электричества</div>
+          <div id="statusSub" class="live-status-sub">Сейчас • 09:00–11:30 • очередь 6.1</div>
+        </div>
+      </div>
+      <span id="liveBadge" class="live-status-badge">Откл.</span>
+    </section>
+
+    <!-- 4. MAIN SCHEDULE CARD -->
+    <section class="schedule-card animate-entry delay-3">
+      <div class="schedule-header">
+        <div>
+          <h2 class="schedule-title">График отключений</h2>
+          <p id="dayTitle" class="schedule-date">Сегодня, 10 декабря</p>
+        </div>
+
+        <div class="outage-counter-badge">
+          <div id="withoutPower" class="outage-counter-num">3 ч</div>
+          <div class="outage-counter-label">БЕЗ ЭЛЕКТРИЧЕСТВА</div>
+        </div>
+      </div>
+
+      <!-- M3 Expressive Segmented Button (Сегодня / Завтра) -->
+      <div id="daySegmentedGroup" class="m3-segmented-group" data-day="today" role="tablist">
+        <div class="m3-segmented-indicator"></div>
+        <button type="button" class="m3-segment-btn is-active" id="todayTab" data-day="today" role="tab" aria-selected="true">Сегодня</button>
+        <button type="button" class="m3-segment-btn" id="tomorrowTab" data-day="tomorrow" role="tab" aria-selected="false">Завтра</button>
+      </div>
+
+      <!-- 24-Hour M3 Expressive Segmented Timeline -->
+      <div class="timeline-block">
+        <!-- Floating Live Time Pill Badge Above Handle -->
+        <div id="handleHeaderLane" class="handle-header-lane">
+          <div id="floatingTimePill" class="floating-time-pill" style="left: 37.5%;">
+            <span class="floating-time-dot"></span>
+            <span id="floatingTimeText">09:00</span>
+          </div>
+        </div>
+
+        <!-- M3 Expressive Segmented Track + Vertical Slider Handle -->
+        <div class="m3-track-shell">
+          <div id="timeline" class="m3-segmented-track"></div>
+          <div id="m3SliderHandle" class="m3-slider-handle" style="left: 37.5%;" aria-hidden="true">
+            <div class="m3-slider-handle-bar"></div>
+          </div>
+        </div>
+
+        <!-- Time Axis -->
+        <div class="time-axis-labels">
+          <span>00:00</span>
+          <span>06:00</span>
+          <span>12:00</span>
+          <span>18:00</span>
+          <span>24:00</span>
+        </div>
+
+        <!-- Color Legend -->
+        <div class="legend-list">
+          <span class="legend-entry">
+            <span class="legend-dot" style="background-color: var(--md-sys-color-error);"></span>
+            Электричество отсутствует
+          </span>
+          <span class="legend-entry">
+            <span class="legend-dot" style="background-color: var(--md-status-warn-fill);"></span>
+            Возможно отключение
+          </span>
+          <span class="legend-entry">
+            <span class="legend-dot" style="background-color: var(--md-status-on-fill);"></span>
+            Электричество есть
+          </span>
+        </div>
+
+        <!-- Compact Hint at Rest -->
+        <div id="inspectorHint" class="inspector-hint">
+          <span>Нажмите на цветовой участок шкалы, чтобы посмотреть детали</span>
+        </div>
+
+        <!-- Contextual On-Demand Segment Inspector Card -->
+        <div id="segmentInspector" class="segment-inspector">
+          <div class="inspector-content">
+            <span id="inspectorDot" class="inspector-indicator" style="background-color: var(--md-sys-color-error);"></span>
+            <div class="inspector-details">
+              <div class="inspector-header-row">
+                <span id="inspectorChip" class="inspector-chip">Интервал</span>
+                <span id="inspectorRange" class="inspector-time-range">09:00 — 11:30</span>
+                <span id="inspectorDuration" class="inspector-duration">(2 ч 30 мин)</span>
+              </div>
+              <div id="inspectorStatusLine" class="inspector-status-line">
+                Нет электричества
+              </div>
+            </div>
+          </div>
+
+          <button id="inspectorClearBtn" type="button" class="inspector-clear-btn">
+            Сбросить ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Key-Value Summary Rows -->
+      <div class="kv-list">
+        <div class="kv-row">
+          <span class="kv-key">Ближайшее изменение</span>
+          <span id="nextChange" class="kv-val">11:30</span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-key">Состояние сейчас</span>
+          <span id="currentState" class="kv-val">Нет электричества</span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-key">Данные обновлены</span>
+          <span id="updatedAt" class="kv-val">08:57</span>
+        </div>
+      </div>
+
+      <!-- Expandable M3 Expressive Tonal Button -->
+      <button id="moreBtn" type="button" class="m3-expand-btn" aria-expanded="false">
+        <span id="expandDetailsLabel">Подробнее об отключениях ↓</span>
+      </button>
+
+      <!-- Collapsible Details Section -->
+      <div id="periods" class="details-container">
+        <div class="step-chart-card">
+          <div>
+            <div class="step-chart-title">Энергия в течение суток</div>
+            <div class="step-chart-sub">Изменение состояния по временной шкале</div>
+          </div>
+
+          <svg id="stepChartSvg" class="step-chart-svg" viewBox="0 0 520 155" role="img" aria-label="Энергия в течение суток"></svg>
+
+          <div class="step-chart-legend">
+            <span class="step-legend-item">
+              <span class="step-legend-bar" style="background-color: var(--md-status-on-fill);"></span>
+              Есть свет
+            </span>
+            <span class="step-legend-item">
+              <span class="step-legend-bar" style="background-color: var(--md-sys-color-error);"></span>
+              Нет света
+            </span>
+            <span class="step-legend-item">
+              <span class="step-legend-bar" style="background-color: var(--md-status-warn-fill);"></span>
+              Возможно отключение
+            </span>
+          </div>
+        </div>
+
+        <div class="interval-block">
+          <div class="interval-block-label">Отключения</div>
+          <div id="redSummaryCard" class="interval-accent-card is-error">09:00–11:30; 23:00–23:30</div>
+        </div>
+
+        <div class="interval-block">
+          <div class="interval-block-label">Возможные отключения</div>
+          <div id="yellowSummaryCard" class="interval-accent-card is-warn">08:30–09:00; 11:30–12:00; 22:30–23:00</div>
+        </div>
+      </div>
+
+      <!-- Yellow Intervals Info Callout -->
+      <div class="info-callout">
+        Жёлтые интервалы — возможное отключение или переходный период. Фактическая ситуация может измениться.
+      </div>
+    </section>
+
+    <!-- 5. FOOTER -->
+    <footer class="footer-card animate-entry delay-4">
+      <strong>Обновление данных — раз в час</strong> (обычно в 11 минут каждого часа). Возможны задержки при получении и публикации данных. Для проверки текущей ситуации сверяйтесь с <a href="https://off.energy.mk.ua" target="_blank" rel="noopener noreferrer" class="footer-link">официальным сайтом облэнерго</a>.
+    </footer>
+    <div class="footer-source-caption animate-entry delay-4">
+      <a href="https://off.energy.mk.ua" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">Официальный источник: off.energy.mk.ua ↗</a>
+    </div>
+    <div class="footer-source-caption" id="footnote">Расписание очереди 6.1 · Время киевское</div>
+  </main>
+
+  <script><script>
 const $=id=>document.getElementById(id);
 function applyTheme(theme){
- const light=theme==="light";document.body.dataset.theme=light?"light":"dark";
+ const light=theme==="light";document.documentElement.setAttribute("data-theme",light?"light":"dark");
  $("themeIcon").textContent=light?"🌙":"☀️";$("themeLabel").textContent=light?"Тёмная":"Светлая";
  $("themeToggle").setAttribute("aria-label",light?"Включить тёмную тему":"Включить светлую тему");
  try{localStorage.setItem("sv61-theme",light?"light":"dark")}catch(e){}
@@ -83,60 +1386,20 @@ function rangesFor(slots,status){
  return out;
 }
 function getStatusRange(slots,index){const status=slots[index]?.status||"unknown";let first=index,last=index;while(first>0&&(slots[first-1]?.status||"unknown")===status)first--;while(last<slots.length-1&&(slots[last+1]?.status||"unknown")===status)last++;return{status,first,last,start:slots[first]?.start||timeAt(first),end:slots[last]?.end||timeAt(last+1)}}
-function paintInspector(range,isSelected){const colors={off:"var(--red)",probably:"var(--yellow)",enable:"var(--green)",unknown:"#8294ab"};$("inspectorDot").style.background=colors[range.status]||colors.unknown;$("inspectorRange").textContent=range.start+" — "+range.end;$("inspectorDuration").textContent="("+durationText(range.start,range.end)+")";$("inspectorChip").textContent=isSelected?"Выбранный отрезок":"Текущий интервал";$("inspectorStatusLine").textContent=(labels[range.status]||labels.unknown)+(isSelected?" · Выделен весь непрерывный участок":" · Нажмите на цветовой участок шкалы");$("inspectorClearBtn").classList.toggle("is-visible",!!isSelected)}
+function paintInspector(range,isSelected){const colors={off:"var(--md-sys-color-error)",probably:"var(--md-status-warn-fill)",enable:"var(--md-status-on-fill)",unknown:"#8294ab"};const box=$("segmentInspector");box.classList.add("is-active");$("inspectorHint").classList.add("is-hidden");box.style.backgroundColor=range.status==="unknown"?"var(--md-sys-color-surface-container-low)":range.status==="off"?"var(--md-sys-color-error-container)":range.status==="probably"?"var(--md-status-warn-container)":"var(--md-status-on-container)";$("inspectorDot").style.backgroundColor=colors[range.status]||colors.unknown;$("inspectorRange").textContent=range.start+" — "+range.end;$("inspectorDuration").textContent="("+durationText(range.start,range.end)+")";$("inspectorChip").textContent="Выбранный отрезок";$("inspectorChip").style.backgroundColor=colors[range.status]||colors.unknown;$("inspectorChip").style.color="#fff";$("inspectorStatusLine").textContent=(labels[range.status]||labels.unknown)+" · Выделен весь непрерывный участок";$("inspectorStatusLine").style.color=colors[range.status]||colors.unknown;$("inspectorClearBtn").classList.toggle("is-visible",!!isSelected)}
+function clearInspector(){const box=$("segmentInspector");box.classList.remove("is-active");$("inspectorHint").classList.remove("is-hidden");$("inspectorClearBtn").classList.remove("is-visible")}
 function showPopover(range){paintInspector(range,true)}
-function hidePopover(){activeRange=null;render()}
+function hidePopover(){activeRange=null;clearInspector();render()}
 function renderDetailChart(slots){
- const width=560,left=38,right=550,top=13,bottom=119,step=(right-left)/48;
- const yFor={enable:25,probably:62,off:101,unknown:62};
- const colorFor={enable:"#55dfa1",probably:"#ffd36c",off:"#ff737e",unknown:"#8294ab"};
- let grid="";
- for(const [status,y] of [["enable",25],["probably",62],["off",101]]){
-  grid+=`<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke="#ffffff" stroke-opacity=".10" stroke-dasharray="3 6"/>`;
- }
- for(let h=0;h<=24;h+=3){
-  const x=left+(right-left)*h/24;
-  grid+=`<line x1="${x}" y1="${top}" x2="${x}" y2="${bottom}" stroke="#ffffff" stroke-opacity=".07"/>`;
- }
- const labelsSvg=[["ВКЛ",25],["ВОЗМ.",62],["ОТКЛ",101]].map(([t,y])=>`<text x="30" y="${y+3}" fill="#91a6bf" font-size="9" text-anchor="end">${t}</text>`).join("");
- let paths="";
- for(let i=0;i<48;i++){
-  const status=slots[i]?.status||"unknown";
-  const y=yFor[status]??yFor.unknown;
-  const x1=left+i*step,x2=left+(i+1)*step;
-  if(status==="unknown"){
-   paths+=`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#8294ab" stroke-opacity=".48" stroke-width="1.3" stroke-dasharray="2 4"/>`;
-   continue;
-  }
-  const nextStatus=slots[i+1]?.status||status;
-  const nextY=yFor[nextStatus]??y;
-  paths+=`<path d="M ${x1} ${y} H ${x2}${i<47&&nextStatus!=="unknown"?` V ${nextY}`:""}" fill="none" stroke="${colorFor[status]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".96"/>`;
-  if(i===0||slots[i-1]?.status!==status){
-   paths+=`<circle cx="${x1}" cy="${y}" r="2.1" fill="${colorFor[status]}" stroke="#13243a" stroke-width="1"/>`;
-  }
- }
- const area=[];
- let areaStart=0;
- while(areaStart<48){
-  const status=slots[areaStart]?.status||"unknown";
-  let areaEnd=areaStart+1;
-  while(areaEnd<48&&(slots[areaEnd]?.status||"unknown")===status)areaEnd++;
-  if(status!=="unknown"){
-   const y=yFor[status],x1=left+areaStart*step,x2=left+areaEnd*step;
-   area.push(`<path d="M ${x1} ${y} H ${x2} V ${bottom} H ${x1} Z" fill="${colorFor[status]}" opacity=".055"/>`);
-  }
-  areaStart=areaEnd;
- }
- return `<section class="detail-chart" aria-label="График подачи электроэнергии по времени">
-  <div class="chart-head"><div><div class="chart-title">Энергия в течение суток</div><div class="chart-subtitle">Изменение состояния по временной шкале</div></div></div>
-  <svg viewBox="0 0 ${width} 132" role="img" aria-label="Линейный график периодов с электричеством и без него">
-   
-   ${grid}${area.join("")}${labelsSvg}
-   <g>${paths}</g>
-  </svg>
-  <div class="chart-axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
-  <div class="chart-key"><span><i style="background:#55dfa1"></i>Есть свет</span><span><i style="background:#ff737e"></i>Нет света</span><span><i style="background:#ffd36c"></i>Возможно отключение</span></div>
- </section>`;
+ const width=520,height=155,padL=46,padR=12,padT=14,padB=26,plotW=width-padL-padR,plotH=height-padT-padB;
+ const y={enable:padT+plotH*.14,probably:padT+plotH*.5,off:padT+plotH*.86,unknown:padT+plotH*.5};
+ const colors={enable:"var(--md-status-on-fill)",probably:"var(--md-status-warn-fill)",off:"var(--md-sys-color-error)",unknown:"#8294ab"};
+ const grid="var(--md-sys-color-outline-variant)",labels=[["enable","ВКЛ"],["probably","ВОЗМ."],["off","ОТКЛ"]];
+ let svg="";
+ labels.forEach(([key,label])=>{svg+=`<line x1="${padL}" y1="${y[key]}" x2="${width-padR}" y2="${y[key]}" stroke="${grid}" stroke-dasharray="3 3"/><text x="${padL-8}" y="${y[key]+4}" text-anchor="end" fill="var(--md-sys-color-outline)" font-size="10" font-weight="700">${label}</text>`});
+ [0,12,24,36,48].forEach(i=>{const x=padL+i/48*plotW;svg+=`<line x1="${x}" y1="${padT}" x2="${x}" y2="${height-padB}" stroke="${grid}"/><text x="${x}" y="${height-7}" text-anchor="middle" fill="var(--md-sys-color-outline)" font-size="10" font-weight="700">${timeAt(i)}</text>`});
+ for(let i=0;i<48;i++){const st=slots[i]?.status||"unknown",x1=padL+i/48*plotW,x2=padL+(i+1)/48*plotW,yy=y[st]??y.unknown;svg+=`<line x1="${x1}" y1="${yy}" x2="${x2}" y2="${yy}" stroke="${colors[st]||colors.unknown}" stroke-width="2.6" stroke-linecap="round"/>`;if(i<47&&(slots[i+1]?.status||"unknown")!==st){const ny=y[slots[i+1]?.status||"unknown"]??y.unknown;svg+=`<line x1="${x2}" y1="${yy}" x2="${x2}" y2="${ny}" stroke="${colors[slots[i+1]?.status]||colors.unknown}" stroke-width="2"/>`}}
+ return '<div class="step-chart-card"><div><div class="step-chart-title">Энергия в течение суток</div><div class="step-chart-sub">Изменение состояния по временной шкале</div></div><svg class="step-chart-svg" viewBox="0 0 520 155" role="img" aria-label="Энергия в течение суток">'+svg+'</svg><div class="step-chart-legend"><span class="step-legend-item"><i class="step-legend-bar" style="background:var(--md-status-on-fill)"></i>Есть свет</span><span class="step-legend-item"><i class="step-legend-bar" style="background:var(--md-sys-color-error)"></i>Нет света</span><span class="step-legend-item"><i class="step-legend-bar" style="background:var(--md-status-warn-fill)"></i>Возможно отключение</span></div></div>';
 }
 function showPeriods(slots){const groups=[["off","Отключения","is-error"],["probably","Возможные отключения","is-warn"]];$("periods").innerHTML=renderDetailChart(slots)+groups.map(([status,title,cls])=>{const ranges=rangesFor(slots,status);const summary=ranges.length?ranges.map(r=>r.start+"–"+r.end).join("; "):"Нет периодов в графике";return '<section class="interval-block"><div class="interval-block-label">'+title+'</div><div class="interval-accent-card '+cls+'">'+summary+'</div></section>'}).join("")}
 function render(forceDetails=false){
@@ -150,19 +1413,19 @@ function render(forceDetails=false){
  const currentRange=currentIndex>=0&&slots.length?getStatusRange(slots,currentIndex):null;
  const timeline=$("timeline"),fragment=document.createDocumentFragment();let first=0;
  while(first<48){const status=slots[first]?.status||"unknown";let last=first;while(last+1<48&&(slots[last+1]?.status||"unknown")===status)last++;
- const el=document.createElement("button");el.type="button";el.className="m3-track-segment status-"+status;if(first===0)el.classList.add("is-first");if(last===47)el.classList.add("is-last");if(activeRange&&first===activeRange.first&&last===activeRange.last)el.classList.add("is-selected");
+ const el=document.createElement("button");el.type="button";el.className="m3-track-segment status-"+({enable:"G",probably:"Y",off:"R",unknown:"unknown"}[status]||"unknown");if(first===0)el.classList.add("is-first");if(last===47)el.classList.add("is-last");if(day.date===today&&currentIndex>=first&&currentIndex<=last)el.classList.add("is-live-now");if(activeRange&&first===activeRange.first&&last===activeRange.last)el.classList.add("is-selected");el.style.animationDelay=((first/48)*0.18).toFixed(3)+"s";
  el.style.gridColumn=(first+1)+" / "+(last+2);el.dataset.first=String(first);el.dataset.last=String(last);
  const start=slots[first]?.start||timeAt(first),end=slots[last]?.end||timeAt(last+1);el.setAttribute("aria-label",start+" — "+end+" · "+(labels[status]||labels.unknown));
- if(last-first>=1){const dots=document.createElement("span");dots.className="stop-dots-overlay";for(let boundary=first+1;boundary<=last;boundary++){if(boundary%2===0){const dot=document.createElement("span");dot.className="m3-stop-dot";dot.style.left=((boundary-first)/(last-first+1)*100)+"%";dots.append(dot)}}el.append(dots)}
+ const segmentSlots=last-first+1;if(segmentSlots>=4){const span=document.createElement("span");span.className="segment-inline-duration";const hours=segmentSlots/2;span.textContent=(Number.isInteger(hours)?hours:hours.toFixed(1))+" ч";el.append(span)}
  fragment.append(el);first=last+1}
  timeline.replaceChildren(fragment);
  const isToday=day.date===today,liveLeft=Math.max(0,Math.min(100,nowMin/1440*100));$("handleHeaderLane").classList.toggle("is-hidden",!isToday);$("m3SliderHandle").classList.toggle("is-hidden",!isToday);$("m3SliderHandle").style.left=liveLeft+"%";$("floatingTimePill").style.left=liveLeft+"%";$("floatingTimeText").textContent=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
- if(isToday){const st=slots[currentIndex]?.status||"unknown";document.querySelector(".live-status-card").dataset.status=st;$("statusTitle").textContent=labels[st]||labels.unknown;$("statusSub").textContent="Сейчас · "+(currentRange?currentRange.start+"–"+currentRange.end:timeAt(currentIndex)+"–"+timeAt(currentIndex+1))+" · очередь 6.1";$("currentState").textContent=labels[st]||labels.unknown;$("statusDot").style.background=st==="off"?"var(--red)":st==="probably"?"var(--yellow)":st==="enable"?"var(--green)":"#8290a3";$("liveBadge").textContent=st==="off"?"Откл.":st==="probably"?"Возможное":st==="enable"?"Вкл.":"Нет данных";$("liveBadge").style.background=st==="off"?"var(--red)":st==="probably"?"var(--yellow)":st==="enable"?"var(--green)":"#8290a3"}
+ if(isToday){const st=slots[currentIndex]?.status||"unknown";const stateClass={off:"R",probably:"Y",enable:"G",unknown:"R"}[st]||"R";document.querySelector(".live-status-card").className="live-status-card state-"+stateClass+" animate-entry delay-2";$("floatingTimePill").className="floating-time-pill state-"+stateClass;$("statusTitle").textContent=labels[st]||labels.unknown;$("statusSub").textContent="Сейчас · "+(currentRange?currentRange.start+"–"+currentRange.end:timeAt(currentIndex)+"–"+timeAt(currentIndex+1))+" · очередь 6.1";$("currentState").textContent=labels[st]||labels.unknown;$("statusDot").style.background=st==="off"?"var(--red)":st==="probably"?"var(--yellow)":st==="enable"?"var(--green)":"#8290a3";$("liveBadge").textContent=st==="off"?"Откл.":st==="probably"?"Возможное":st==="enable"?"Вкл.":"Нет данных";$("liveBadge").style.background=st==="off"?"var(--red)":st==="probably"?"var(--yellow)":st==="enable"?"var(--green)":"#8290a3"}
  else{$("statusTitle").textContent="Просмотр другого дня";$("statusSub").textContent="Выбрано расписание очереди 6.1";$("statusDot").style.background="#8290a3";$("currentState").textContent="—";$("liveBadge").textContent="Просмотр";$("liveBadge").style.background="#66778f"}
  const offMinutes=rangesFor(slots,"off").reduce((sum,r)=>sum+Math.max(0,slotMinutes(r.end)-slotMinutes(r.start)),0),offHours=Math.floor(offMinutes/60),offRemainder=offMinutes%60;const offText=offHours?offHours+" ч"+(offRemainder?" "+offRemainder+" мин":""):offMinutes+" мин";$("withoutPower").textContent=day.available===false?"—":offText;
  const all=slots.filter(s=>s.status&&s.status!=="unknown");let next=null;if(day.date===today)next=all.find(s=>slotMinutes(s.start)>nowMin&&s.status!==slots[Math.min(47,Math.floor(nowMin/30))]?.status);else next=all.find((s,i)=>i>0&&s.status!==all[i-1].status);
  $("nextChange").textContent=next?next.start:"Нет ближайших изменений";$("updatedAt").textContent=payload.updated_at?new Date(payload.updated_at).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Kyiv"}):"—";$("footnote").textContent="Расписание очереди 6.1 · Время киевское"+(payload.stale?" · данные не обновились":"");
- const def=activeRange||currentRange||(slots.length?getStatusRange(slots,0):null);if(def)paintInspector(def,!!activeRange);
+ if(activeRange)paintInspector(activeRange,true);else clearInspector();
 }
 async function load(){
  if(loading)return;loading=true;
@@ -182,7 +1445,7 @@ $("todayTab").onclick=()=>{selected=0;render()};
 $("tomorrowTab").onclick=()=>{selected=1;render()};
 load();
 setInterval(load,60*60*1000);
-setInterval(()=>{if(payload)render()},60*1000);
+let lastClockSlot=-1;setInterval(()=>{if(!payload)return;const now=kyivNow(),slot=Math.floor((now.getHours()*60+now.getMinutes())/30);if(slot!==lastClockSlot){lastClockSlot=slot;render()}else{const pct=Math.max(0,Math.min(100,(now.getHours()*60+now.getMinutes())/1440*100));$("m3SliderHandle").style.left=pct+"%";$("floatingTimePill").style.left=pct+"%";$("floatingTimeText").textContent=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0")}},15000);
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script>
 </body></html>
