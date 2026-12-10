@@ -1374,7 +1374,7 @@
       sourcePayload=payload;
       const convert=(day)=>{const slots=(day.slots||[]).slice(0,48).map(s=>STATUS_MAP[s.status]||'G');while(slots.length<48)slots.push('G');const date=new Date(day.date+'T12:00:00');const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Kyiv'}));const todayKey=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');const tomorrow=new Date(now);tomorrow.setDate(tomorrow.getDate()+1);const tomorrowKey=tomorrow.getFullYear()+'-'+String(tomorrow.getMonth()+1).padStart(2,'0')+'-'+String(tomorrow.getDate()).padStart(2,'0');const label=day.date===todayKey?'Сегодня, ':day.date===tomorrowKey?'Завтра, ':'';return {date:day.date,dateLabel:label+date.toLocaleDateString('ru-RU',{day:'numeric',month:'long'}),outageDurationLabel:day.available===false?'—':durationForStatus(slots,'R'),slots,redText:rangesText(slots,'R'),yellowText:rangesText(slots,'Y')};};
       QUEUE_6_1_DATA={today:convert(payload.days[0]),tomorrow:convert(payload.days[1]||payload.days[0])};
-      if(uiState.day==='today'&&uiState.selectedStartSlot===null)uiState.currentMinutes=getNowMinutes();render(false);
+      if(uiState.day==='today'&&uiState.selectedStartSlot===null)uiState.currentMinutes=getNowMinutes();render(true);
     }
     const STATUS_META = {
       R: {
