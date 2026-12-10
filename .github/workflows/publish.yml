@@ -91,7 +91,6 @@ jobs:
 
           def comparable(path):
               value = json.loads(path.read_text(encoding="utf-8"))
-              value.pop("updated_at", None)
               return value
 
           changed = True
