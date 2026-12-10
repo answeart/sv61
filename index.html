@@ -1199,6 +1199,393 @@
       padding-top: 2px;
     }
 
+    /* =====================================================================
+       MOBILE LAYOUT — preserve the desktop composition, tune spacing and
+       information density for narrow touch screens.
+       ===================================================================== */
+    @media (max-width: 640px) {
+      html, body {
+        width: 100%;
+        min-width: 0;
+      }
+
+      body {
+        padding: 12px 10px calc(28px + env(safe-area-inset-bottom));
+      }
+
+      .app-container {
+        width: 100%;
+        max-width: 440px;
+        gap: 12px;
+      }
+
+      .top-bar {
+        gap: 8px;
+        align-items: center;
+      }
+
+      .brand-overline {
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        padding: 4px 1px;
+      }
+
+      .top-pills {
+        gap: 6px;
+      }
+
+      .m3-static-chip,
+      .m3-theme-pill {
+        height: 34px;
+        padding: 0 11px;
+        gap: 6px;
+        font-size: 11px;
+      }
+
+      .m3-static-chip svg {
+        width: 13px;
+        height: 13px;
+      }
+
+      .hero-block {
+        padding: 2px 1px 1px;
+      }
+
+      .hero-title {
+        font-size: clamp(22px, 6.2vw, 28px);
+        line-height: 1.16;
+      }
+
+      .hero-subtitle {
+        margin-top: 4px;
+        font-size: 12px;
+      }
+
+      .live-status-card {
+        gap: 10px;
+        padding: 14px 14px;
+        border-radius: 22px;
+      }
+
+      .live-status-left {
+        gap: 10px;
+      }
+
+      .beacon-box {
+        width: 20px;
+        height: 20px;
+      }
+
+      .beacon-core {
+        width: 10px;
+        height: 10px;
+      }
+
+      .live-status-heading {
+        font-size: 14px;
+        line-height: 1.3;
+      }
+
+      .live-status-sub {
+        font-size: 11px;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+      }
+
+      .live-status-badge {
+        padding: 5px 9px;
+        font-size: 10px;
+      }
+
+      .schedule-card {
+        gap: 16px;
+        padding: 17px 13px;
+        border-radius: 24px;
+      }
+
+      .schedule-header {
+        gap: 10px;
+        align-items: center;
+      }
+
+      .schedule-title {
+        font-size: 16px;
+        line-height: 1.25;
+      }
+
+      .schedule-date {
+        margin-top: 3px;
+        font-size: 11px;
+      }
+
+      .outage-counter-badge {
+        padding: 8px 10px;
+        border-radius: 18px 8px 18px 18px;
+        text-align: center;
+      }
+
+      .outage-counter-num {
+        font-size: 17px;
+      }
+
+      .outage-counter-label {
+        font-size: 8px;
+        letter-spacing: 0.05em;
+      }
+
+      .m3-segmented-group {
+        display: grid;
+        width: 100%;
+        min-width: 0;
+        align-self: stretch;
+      }
+
+      .m3-segment-btn {
+        min-height: 40px;
+        padding: 9px 10px;
+        font-size: 12px;
+      }
+
+      .timeline-block {
+        gap: 8px;
+      }
+
+      .handle-header-lane {
+        height: 26px;
+      }
+
+      .floating-time-pill {
+        padding: 4px 9px;
+        font-size: 10px;
+      }
+
+      .m3-track-shell {
+        padding: 6px 0;
+      }
+
+      .m3-segmented-track {
+        gap: 2px;
+        height: 44px;
+      }
+
+      .m3-track-segment {
+        padding: 0 1px;
+        border-radius: 4px;
+      }
+
+      .m3-track-segment.is-first {
+        border-top-left-radius: 14px;
+        border-bottom-left-radius: 14px;
+      }
+
+      .m3-track-segment.is-last {
+        border-top-right-radius: 14px;
+        border-bottom-right-radius: 14px;
+      }
+
+      .segment-inline-duration {
+        font-size: 9px;
+        letter-spacing: -0.04em;
+      }
+
+      .time-axis-labels {
+        padding: 0;
+        font-size: 9px;
+      }
+
+      .legend-list {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding-top: 3px;
+        font-size: 11px;
+      }
+
+      .legend-entry {
+        gap: 8px;
+      }
+
+      .legend-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 3px;
+      }
+
+      .inspector-hint {
+        font-size: 11px;
+        line-height: 1.4;
+      }
+
+      .segment-inspector {
+        align-items: flex-start;
+        gap: 10px;
+        padding: 12px;
+        border-radius: 18px;
+      }
+
+      .inspector-content {
+        gap: 9px;
+      }
+
+      .inspector-header-row {
+        gap: 6px;
+      }
+
+      .inspector-time-range {
+        font-size: 13px;
+      }
+
+      .inspector-duration,
+      .inspector-status-line {
+        font-size: 11px;
+      }
+
+      .inspector-clear-btn {
+        min-height: 36px;
+        padding: 7px 10px;
+      }
+
+      .kv-list {
+        gap: 0;
+      }
+
+      .kv-row {
+        align-items: flex-start;
+        gap: 8px;
+        padding: 11px 1px;
+        font-size: 11.5px;
+      }
+
+      .kv-key {
+        flex: 1 1 44%;
+        min-width: 0;
+      }
+
+      .kv-val {
+        flex: 0 1 56%;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .m3-expand-btn {
+        min-height: 44px;
+        padding: 12px 14px;
+        font-size: 12px;
+      }
+
+      .details-container {
+        gap: 12px;
+      }
+
+      .step-chart-card {
+        gap: 10px;
+        padding: 14px 10px;
+        border-radius: 20px;
+      }
+
+      .step-chart-title {
+        font-size: 13px;
+      }
+
+      .step-chart-sub {
+        font-size: 10px;
+        line-height: 1.4;
+      }
+
+      .step-chart-legend {
+        gap: 8px 12px;
+        font-size: 10px;
+      }
+
+      .interval-block-label {
+        font-size: 11px;
+      }
+
+      .interval-accent-card {
+        padding: 12px 13px 12px 16px;
+        border-radius: 16px;
+        font-size: 12px;
+        line-height: 1.55;
+        overflow-wrap: anywhere;
+      }
+
+      .info-callout {
+        padding: 12px 13px;
+        border-radius: 16px;
+        font-size: 11px;
+        line-height: 1.5;
+      }
+
+      .footer-card {
+        padding: 13px 14px;
+        border-radius: 18px;
+        text-align: left;
+        font-size: 10.5px;
+        line-height: 1.55;
+        overflow-wrap: anywhere;
+      }
+
+      .footer-source-caption {
+        font-size: 10px;
+      }
+
+      button {
+        touch-action: manipulation;
+      }
+    }
+
+    @media (max-width: 380px) {
+      body {
+        padding-right: 8px;
+        padding-left: 8px;
+      }
+
+      .app-container {
+        gap: 10px;
+      }
+
+      .top-pills {
+        gap: 5px;
+      }
+
+      .m3-static-chip,
+      .m3-theme-pill {
+        padding: 0 9px;
+        font-size: 10px;
+      }
+
+      .schedule-card {
+        padding-right: 11px;
+        padding-left: 11px;
+      }
+
+      .schedule-header:not(.is-unavailable) {
+        align-items: flex-start;
+      }
+
+      .outage-counter-badge {
+        padding: 7px 8px;
+      }
+
+      .outage-counter-label {
+        max-width: 100px;
+        line-height: 1.25;
+      }
+
+      .m3-segmented-track {
+        gap: 1.5px;
+        height: 40px;
+      }
+
+      .segment-inline-duration {
+        font-size: 8px;
+      }
+
+      .kv-row {
+        font-size: 10.5px;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
