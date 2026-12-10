@@ -1323,7 +1323,7 @@
         </div>
         <div class="kv-row">
           <span class="kv-key">Данные обновлены</span>
-          <span id="kvUpdatedAt" class="kv-val">08:57</span>
+          <span id="kvUpdatedAt" class="kv-val">—</span>
         </div>
       </div>
 
@@ -1408,8 +1408,9 @@
     function applyScheduleData(payload){
       if(!payload||!Array.isArray(payload.days)||!payload.days.length)throw Error('Некорректный формат data.json');
       sourcePayload=payload;
-      const convert=(day)=>{const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Kyiv'}));const todayKey=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');const tomorrow=new Date(now);tomorrow.setDate(tomorrow.getDate()+1);const tomorrowKey=tomorrow.getFullYear()+'-'+String(tomorrow.getMonth()+1).padStart(2,'0')+'-'+String(tomorrow.getDate()).padStart(2,'0');const date=new Date(day.date+'T12:00:00');const label=day.date===todayKey?'Сегодня, ':day.date===tomorrowKey?'Завтра, ':'';if(day.available===false){return {date:day.date,dateLabel:label+date.toLocaleDateString('ru-RU',{day:'numeric',month:'long'}),outageDurationLabel:'—',slots:new Array(48).fill('U'),redText:'Информация отсутствует',yellowText:'Информация отсутствует'};}const slots=(day.slots||[]).slice(0,48).map(s=>STATUS_MAP[s.status]||'U');while(slots.length<48)slots.push('U');return {date:day.date,dateLabel:label+date.toLocaleDateString('ru-RU',{day:'numeric',month:'long'}),outageDurationLabel:durationForStatus(slots,'R'),slots,redText:rangesText(slots,'R'),yellowText:rangesText(slots,'Y')};};
-      const missingDay={date:'',dateLabel:'Информация отсутствует',outageDurationLabel:'—',slots:new Array(48).fill('U'),redText:'Информация отсутствует',yellowText:'Информация отсутствует'};
+      const updatedAt=document.getElementById('kvUpdatedAt');if(updatedAt&&payload.updated_at){const parsed=new Date(payload.updated_at);if(!Number.isNaN(parsed.getTime()))updatedAt.textContent=parsed.toLocaleTimeString('ru-RU',{timeZone:'Europe/Kyiv',hour:'2-digit',minute:'2-digit'});}
+      const convert=(day)=>{const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Kyiv'}));const todayKey=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');const tomorrow=new Date(now);tomorrow.setDate(tomorrow.getDate()+1);const tomorrowKey=tomorrow.getFullYear()+'-'+String(tomorrow.getMonth()+1).padStart(2,'0')+'-'+String(tomorrow.getDate()).padStart(2,'0');const date=new Date(day.date+'T12:00:00');const label=day.date===todayKey?'Сегодня, ':day.date===tomorrowKey?'Завтра, ':'';if(day.available===false){return {date:day.date,dateLabel:label+date.toLocaleDateString('ru-RU',{day:'numeric',month:'long'}),outageDurationLabel:'Информация отсутствует',slots:new Array(48).fill('U'),redText:'Информация отсутствует',yellowText:'Информация отсутствует'};}const slots=(day.slots||[]).slice(0,48).map(s=>STATUS_MAP[s.status]||'U');while(slots.length<48)slots.push('U');return {date:day.date,dateLabel:label+date.toLocaleDateString('ru-RU',{day:'numeric',month:'long'}),outageDurationLabel:durationForStatus(slots,'R'),slots,redText:rangesText(slots,'R'),yellowText:rangesText(slots,'Y')};};
+      const missingDay={date:'',dateLabel:'Информация отсутствует',outageDurationLabel:'Информация отсутствует',slots:new Array(48).fill('U'),redText:'Информация отсутствует',yellowText:'Информация отсутствует'};
       QUEUE_6_1_DATA={today:convert(payload.days[0]),tomorrow:payload.days.length>1?convert(payload.days[1]):missingDay};
       if(uiState.day==='today'&&uiState.selectedStartSlot===null)uiState.currentMinutes=getNowMinutes();render(true);
     }
