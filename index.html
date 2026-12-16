@@ -1586,6 +1586,145 @@
       }
     }
 
+    /* =====================================================================
+       TABLET + TOUCH OPTIMIZATION
+       ===================================================================== */
+    @media (min-width: 641px) and (max-width: 1024px) {
+      body {
+        padding: 24px 22px calc(40px + env(safe-area-inset-bottom));
+      }
+
+      .app-container {
+        width: 100%;
+        max-width: 780px;
+        gap: 20px;
+      }
+
+      .brand-overline { font-size: 12px; }
+      .m3-static-chip,
+      .m3-theme-pill {
+        min-height: 46px;
+        height: 46px;
+        padding: 0 17px;
+        font-size: 14px;
+      }
+
+      .hero-title { font-size: clamp(30px, 4.2vw, 38px); }
+      .hero-subtitle { font-size: 16px; }
+
+      .live-status-card {
+        padding: 22px 24px;
+        border-radius: 28px;
+      }
+      .live-status-heading { font-size: 19px; }
+      .live-status-sub { font-size: 15px; }
+      .live-status-badge { font-size: 12px; padding: 8px 14px; }
+
+      .schedule-card {
+        padding: 30px 28px;
+        gap: 24px;
+        border-radius: 30px;
+      }
+      .schedule-title { font-size: 22px; }
+      .schedule-date { font-size: 15px; }
+      .outage-counter-num { font-size: 24px; }
+      .outage-counter-label { font-size: 10px; }
+
+      .m3-segmented-group { min-width: 270px; }
+      .m3-segment-btn {
+        min-height: 48px;
+        padding: 11px 22px;
+        font-size: 15px;
+      }
+
+      .handle-header-lane { height: 34px; }
+      .floating-time-pill { font-size: 13px; padding: 6px 13px; }
+      .m3-segmented-track { height: 64px; gap: 3px; }
+      .segment-inline-duration { font-size: 12px; }
+      .time-axis-labels { font-size: 12px; }
+      .legend-list { font-size: 14px; gap: 12px 22px; }
+      .inspector-hint { font-size: 14px; }
+      .segment-inspector { padding: 17px 19px; }
+      .inspector-time-range { font-size: 17px; }
+      .inspector-duration,
+      .inspector-status-line { font-size: 14px; }
+      .inspector-clear-btn { min-height: 44px; padding: 9px 15px; font-size: 13px; }
+
+      .kv-row { padding: 16px 2px; font-size: 15px; }
+      .m3-expand-btn { min-height: 52px; font-size: 15px; }
+      .step-chart-title { font-size: 17px; }
+      .step-chart-sub { font-size: 13px; }
+      .interval-block-label { font-size: 14px; }
+      .interval-accent-card,
+      .info-callout { font-size: 14px; }
+      .footer-card { font-size: 13px; }
+      .footer-source-caption { font-size: 12px; }
+    }
+
+    /* Larger, easier-to-hit controls and readable type on phones. */
+    @media (max-width: 640px) {
+      .m3-theme-pill {
+        min-height: 44px;
+        height: 44px;
+        padding-inline: 13px;
+        font-size: 12px;
+      }
+
+      .hero-subtitle { font-size: 13px; }
+      .live-status-card { padding: 16px; }
+      .live-status-heading { font-size: 15px; }
+      .live-status-sub { font-size: 12px; }
+      .live-status-badge { font-size: 11px; padding: 6px 10px; }
+
+      .schedule-title { font-size: 18px; }
+      .schedule-date { font-size: 12px; }
+      .outage-counter-num { font-size: 18px; }
+      .outage-counter-label { font-size: 9px; }
+
+      .m3-segment-btn {
+        min-height: 48px;
+        padding: 11px 10px;
+        font-size: 14px;
+      }
+
+      .handle-header-lane { height: 30px; }
+      .floating-time-pill { font-size: 11px; padding: 5px 10px; }
+      .m3-segmented-track { height: 54px; }
+      .segment-inline-duration { font-size: 9px; }
+      .time-axis-labels { font-size: 10px; }
+      .legend-list { font-size: 12.5px; gap: 9px; }
+      .inspector-hint { font-size: 12.5px; }
+      .inspector-time-range { font-size: 14px; }
+      .inspector-duration,
+      .inspector-status-line { font-size: 12px; }
+      .inspector-clear-btn { min-height: 44px; font-size: 12px; }
+
+      .kv-row { font-size: 12.5px; padding-block: 13px; }
+      .m3-expand-btn { min-height: 48px; font-size: 14px; }
+      .step-chart-title { font-size: 14px; }
+      .step-chart-sub { font-size: 11.5px; }
+      .step-chart-legend { font-size: 11px; }
+      .interval-block-label { font-size: 12px; }
+      .interval-accent-card { font-size: 12.5px; }
+      .info-callout { font-size: 12px; }
+      .footer-card { font-size: 11.5px; }
+      .footer-source-caption { font-size: 11px; }
+
+      button { touch-action: manipulation; }
+    }
+
+    /* Wider phones should use the available width rather than a narrow column. */
+    @media (min-width: 441px) and (max-width: 640px) {
+      .app-container { max-width: 560px; }
+      .schedule-card { padding-inline: 18px; }
+      .legend-list {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 10px 16px;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
