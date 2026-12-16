@@ -1856,6 +1856,36 @@
       }
     }
 
+    /* Expanded outage details: comfortable reading on tablets and phones. */
+    @media (max-width: 1024px) {
+      .intervals-grid { grid-template-columns: 1fr; gap: 16px; }
+      .interval-block { padding: 20px; gap: 13px; border-radius: 26px; }
+      .interval-heading { gap: 12px; }
+      .interval-block-label { padding-left: 0; font-size: 18px; line-height: 1.25; color: var(--md-sys-color-on-surface); }
+      .interval-block-hint { margin-top: 5px; font-size: 14px; line-height: 1.45; }
+      .interval-total { padding: 7px 11px; font-size: 13px; }
+      .interval-list { gap: 9px; }
+      .interval-item { min-height: 60px; padding: 13px 16px; border-radius: 17px; gap: 12px; }
+      .interval-item-main { gap: 12px; }
+      .interval-item-index { width: 32px; height: 32px; flex-basis: 32px; border-radius: 11px; font-size: 14px; }
+      .interval-item-time { font-size: 18px; letter-spacing: 0; }
+      .interval-item-duration { font-size: 14px; }
+      .interval-empty { padding: 16px; font-size: 15px; }
+      .step-chart-title { font-size: 19px; }
+      .step-chart-sub { font-size: 15px; }
+      .step-chart-legend { font-size: 14px; }
+    }
+
+    @media (max-width: 640px) {
+      .interval-block { padding: 17px; border-radius: 22px; }
+      .interval-block-label { font-size: 17px; }
+      .interval-block-hint { font-size: 13px; }
+      .interval-total { font-size: 12px; }
+      .interval-item { min-height: 58px; padding: 12px 13px; }
+      .interval-item-time { font-size: 17px; }
+      .interval-item-duration { font-size: 13px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
