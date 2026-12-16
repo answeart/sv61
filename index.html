@@ -1112,10 +1112,141 @@
       border-radius: 99px;
     }
 
+    .intervals-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
     .interval-block {
       display: flex;
       flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+      padding: 15px;
+      border-radius: 24px;
+      background: var(--md-sys-color-surface-container-low);
+      border: 1px solid var(--md-sys-color-outline-variant);
+    }
+
+    .interval-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .interval-block-label {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .interval-block-hint {
+      margin-top: 3px;
+      font-size: 11px;
+      line-height: 1.35;
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .interval-total {
+      flex: 0 0 auto;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      line-height: 1.2;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .interval-total.is-error {
+      color: var(--md-sys-color-error);
+      background: var(--md-sys-color-error-container);
+    }
+
+    .interval-total.is-warn {
+      color: var(--md-status-warn-text);
+      background: var(--md-status-warn-container);
+    }
+
+    .interval-list {
+      display: flex;
+      flex-direction: column;
       gap: 7px;
+    }
+
+    .interval-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+      padding: 10px 11px;
+      border-radius: 15px;
+      background: var(--md-sys-color-surface-container);
+      border: 1px solid var(--md-sys-color-outline-variant);
+    }
+
+    .interval-item-main {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .interval-item-index {
+      display: grid;
+      place-items: center;
+      width: 25px;
+      height: 25px;
+      flex: 0 0 25px;
+      border-radius: 9px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .interval-list.is-error .interval-item-index {
+      color: var(--md-sys-color-error);
+      background: var(--md-sys-color-error-container);
+    }
+
+    .interval-list.is-warn .interval-item-index {
+      color: var(--md-status-warn-text);
+      background: var(--md-status-warn-container);
+    }
+
+    .interval-item-time {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .interval-item-duration {
+      flex: 0 0 auto;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--md-sys-color-on-surface-variant);
+      white-space: nowrap;
+    }
+
+    .interval-empty {
+      padding: 13px 11px;
+      border-radius: 15px;
+      background: var(--md-sys-color-surface-container);
+      color: var(--md-sys-color-on-surface-variant);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    @media (max-width: 520px) {
+      .intervals-grid { grid-template-columns: 1fr; gap: 12px; }
+      .interval-block { padding: 14px; }
+      .interval-item { min-height: 48px; }
+      .interval-item-time { font-size: 15px; }
+      .interval-item-duration { font-size: 12px; }
     }
 
     .interval-block-label {
@@ -1890,6 +2021,30 @@
 
       <!-- Collapsible Details Section -->
       <div id="detailsContainer" class="details-container">
+        <div class="intervals-grid">
+          <section class="interval-block">
+            <div class="interval-heading">
+              <div>
+                <div class="interval-block-label">Отключения</div>
+                <div class="interval-block-hint">Плановые периоды без света</div>
+              </div>
+              <span class="interval-total is-error" id="redIntervalTotal">—</span>
+            </div>
+            <div id="redSummaryCard" class="interval-list is-error" aria-live="polite"></div>
+          </section>
+
+          <section class="interval-block">
+            <div class="interval-heading">
+              <div>
+                <div class="interval-block-label">Возможные отключения</div>
+                <div class="interval-block-hint">Переходные или нестабильные периоды</div>
+              </div>
+              <span class="interval-total is-warn" id="yellowIntervalTotal">—</span>
+            </div>
+            <div id="yellowSummaryCard" class="interval-list is-warn" aria-live="polite"></div>
+          </section>
+        </div>
+
         <div class="step-chart-card">
           <div>
             <div class="step-chart-title">Энергия в течение суток</div>
@@ -1912,16 +2067,6 @@
               Возможно отключение
             </span>
           </div>
-        </div>
-
-        <div class="interval-block">
-          <div class="interval-block-label">Отключения</div>
-          <div id="redSummaryCard" class="interval-accent-card is-error">09:00–11:30; 23:00–23:30</div>
-        </div>
-
-        <div class="interval-block">
-          <div class="interval-block-label">Возможные отключения</div>
-          <div id="yellowSummaryCard" class="interval-accent-card is-warn">08:30–09:00; 11:30–12:00; 22:30–23:00</div>
         </div>
       </div>
 
@@ -2251,6 +2396,70 @@
       svg.innerHTML = svgContent;
     }
 
+    function renderIntervalList(containerId, totalId, slots, status, unavailable) {
+      const container = document.getElementById(containerId);
+      const total = document.getElementById(totalId);
+      container.innerHTML = '';
+      if (unavailable) {
+        total.textContent = 'Нет данных';
+        const empty = document.createElement('div');
+        empty.className = 'interval-empty';
+        empty.textContent = 'Расписание на этот день пока недоступно';
+        container.appendChild(empty);
+        return;
+      }
+
+      const ranges = [];
+      let i = 0;
+      let totalSlots = 0;
+      while (i < 48) {
+        if (slots[i] !== status) { i++; continue; }
+        const start = i;
+        while (i < 48 && slots[i] === status) i++;
+        const length = i - start;
+        totalSlots += length;
+        ranges.push({ start, end: i, length });
+      }
+
+      const totalMins = totalSlots * 30;
+      const totalHours = Math.floor(totalMins / 60);
+      const totalRemainder = totalMins % 60;
+      const totalDuration = totalHours
+        ? (totalRemainder ? totalHours + ' ч ' + totalRemainder + ' мин' : totalHours + ' ч')
+        : totalMins + ' мин';
+      const countLabel = ranges.length === 1 ? 'период' : ranges.length < 5 ? 'периода' : 'периодов';
+      total.textContent = ranges.length
+        ? ranges.length + ' ' + countLabel + ' · ' + totalDuration
+        : 'Нет периодов';
+
+      if (!ranges.length) {
+        const empty = document.createElement('div');
+        empty.className = 'interval-empty';
+        empty.textContent = 'По этому типу интервалов нет';
+        container.appendChild(empty);
+        return;
+      }
+
+      ranges.forEach((range, index) => {
+        const item = document.createElement('div');
+        item.className = 'interval-item';
+        const main = document.createElement('div');
+        main.className = 'interval-item-main';
+        const number = document.createElement('span');
+        number.className = 'interval-item-index';
+        number.textContent = String(index + 1);
+        const time = document.createElement('span');
+        time.className = 'interval-item-time';
+        time.textContent = slotToTime(range.start) + '–' + slotToTime(range.end);
+        const duration = document.createElement('span');
+        duration.className = 'interval-item-duration';
+        duration.textContent = formatDuration(range.length);
+        main.append(number, time);
+        item.append(main, duration);
+        container.appendChild(item);
+      });
+    }
+
     function render(animateWave = false) {
       const dayData = QUEUE_6_1_DATA[uiState.day];
       const segments = groupContiguousSegments(dayData.slots);
@@ -2272,8 +2481,9 @@
 
       renderSegmentedTrack(segments, animateWave);
 
-      document.getElementById('redSummaryCard').textContent = dayData.redText;
-      document.getElementById('yellowSummaryCard').textContent = dayData.yellowText;
+      const unavailable = dayData.outageDurationLabel === 'Информация отсутствует';
+      renderIntervalList('redSummaryCard', 'redIntervalTotal', dayData.slots, 'R', unavailable);
+      renderIntervalList('yellowSummaryCard', 'yellowIntervalTotal', dayData.slots, 'Y', unavailable);
       renderStepLineChart(dayData.slots);
     }
 
