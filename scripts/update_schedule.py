@@ -120,11 +120,29 @@ def main():
                 except (ValueError, IndexError):
                     continue
 
-                status_type = str(item.get("type", "")).upper()
+                status_type = str(item.get("type", "")).strip().upper()
+                normalized_type = status_type.replace("-", "_").replace(" ", "_")
+
+                # The operator API now exposes a separate "possible outage" state.
+                # Treat all of its known naming variants as the same yellow
+                # half-hour state used by the UI, rather than silently turning
+                # these intervals into UNKNOWN and breaking the schedule.
+                is_possible_off = (
+                    normalized_type in {
+                        "PROBABLY_OFF", "POSSIBLE_OFF", "MAYBE_OFF",
+                        "POSSIBLE_OUTAGE", "OUTAGE_POSSIBLE",
+                        "MAYBE_OUTAGE", "OFF_POSSIBLE",
+                    }
+                    or (
+                        ("POSSIBLE" in normalized_type or "MAYBE" in normalized_type)
+                        and any(token in normalized_type for token in ("OFF", "OUTAGE", "DISCONNECT"))
+                    )
+                )
+
                 status = (
-                    "off" if status_type in ("OFF", "SURE_OFF")
-                    else "probably" if status_type == "PROBABLY_OFF"
-                    else "enable" if status_type == "ENABLE"
+                    "off" if normalized_type in ("OFF", "SURE_OFF")
+                    else "probably" if is_possible_off
+                    else "enable" if normalized_type in ("ENABLE", "ON", "POWER_ON")
                     else "unknown"
                 )
                 for i in range(max(0, first), min(48, last)):
