@@ -2083,7 +2083,7 @@
             <div class="interval-heading">
               <div>
                 <div class="interval-block-label">Отключения</div>
-                <div class="interval-block-hint">Плановые периоды без света</div>
+                <div class="interval-block-hint">Подтверждённые периоды без света</div>
               </div>
               <span class="interval-total is-error" id="redIntervalTotal">—</span>
             </div>
@@ -2094,7 +2094,7 @@
             <div class="interval-heading">
               <div>
                 <div class="interval-block-label">Вероятное отключение</div>
-                <div class="interval-block-hint">Вероятный период без электроснабжения</div>
+                <div class="interval-block-hint">Периоды с вероятностью отключения</div>
               </div>
               <span class="interval-total is-warn" id="yellowIntervalTotal">—</span>
             </div>
@@ -2105,22 +2105,11 @@
             <div class="interval-heading">
               <div>
                 <div class="interval-block-label">Возможное отключение</div>
-                <div class="interval-block-hint">Новый статус источника расписания</div>
+                <div class="interval-block-hint">Отдельный статус из обновлённого источника</div>
               </div>
               <span class="interval-total is-possible" id="possibleIntervalTotal">—</span>
             </div>
             <div id="possibleSummaryCard" class="interval-list is-possible" aria-live="polite"></div>
-          </section>
-
-          <section class="interval-block">
-            <div class="interval-heading">
-              <div>
-                <div class="interval-block-label">Отключение</div>
-                <div class="interval-block-hint">Переходные или нестабильные периоды</div>
-              </div>
-              <span class="interval-total is-warn" id="yellowIntervalTotal">—</span>
-            </div>
-            <div id="yellowSummaryCard" class="interval-list is-warn" aria-live="polite"></div>
           </section>
         </div>
 
@@ -2139,15 +2128,15 @@
             </span>
             <span class="step-legend-item">
               <span class="step-legend-bar" style="background-color: var(--md-sys-color-error);"></span>
-              Нет света
+              Подтверждённое отключение
+            </span>
+            <span class="step-legend-item">
+              <span class="step-legend-bar" style="background-color: var(--md-status-warn-fill);"></span>
+              Вероятное отключение
             </span>
             <span class="step-legend-item">
               <span class="step-legend-bar" style="background-color: #8B5CF6;"></span>
               Возможное отключение
-            </span>
-            <span class="step-legend-item">
-              <span class="step-legend-bar" style="background-color: var(--md-status-warn-fill);"></span>
-              Возможно отключение
             </span>
           </div>
         </div>
@@ -2448,7 +2437,7 @@
 
       [
         { key: 'G', label: 'ВКЛ' },
-        { key: 'Y', label: 'ВОЗМ.' },
+        { key: 'Y', label: 'ВЕРОЯТ.' },
         { key: 'R', label: 'ОТКЛ.' },
         { key: 'P', label: 'ВОЗМ.' }
       ].forEach((lvl) => {
