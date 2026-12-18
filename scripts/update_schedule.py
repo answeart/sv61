@@ -132,6 +132,9 @@ def main():
                         "PROBABLY_OFF", "POSSIBLE_OFF", "MAYBE_OFF",
                         "POSSIBLE_OUTAGE", "OUTAGE_POSSIBLE",
                         "MAYBE_OUTAGE", "OFF_POSSIBLE",
+                        "POSSIBLE", "MAYBE", "UNCERTAIN_OFF",
+                        "POTENTIAL_OFF", "POSSIBLE_DISCONNECTION",
+                        "DISCONNECTION_POSSIBLE",
                     }
                     or (
                         ("POSSIBLE" in normalized_type or "MAYBE" in normalized_type)
