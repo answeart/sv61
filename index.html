@@ -699,30 +699,37 @@
     }
 
     .m3-track-segment.status-P {
-      background-color: #8B5CF6;
+      background-color: #87909F;
       color: #FFFFFF;
     }
 
     .live-status-card.state-P {
-      background-color: rgba(139, 92, 246, 0.14);
-      border-color: #8B5CF6;
+      background-color: #E5E7EB;
+      border-color: #AAB1BC;
+      color: #374151;
     }
 
     .live-status-card.state-P .beacon-halo,
     .live-status-card.state-P .beacon-core,
     .live-status-card.state-P .live-status-badge {
-      background-color: #8B5CF6;
+      background-color: #87909F;
       color: #FFFFFF;
     }
 
+    [data-theme="dark"] .live-status-card.state-P {
+      background-color: #374151;
+      border-color: #87909F;
+      color: #F9FAFB;
+    }
+
     .interval-list.is-possible .interval-item-index {
-      color: #8B5CF6;
-      background: rgba(139, 92, 246, 0.14);
+      color: #4B5563;
+      background: #E5E7EB;
     }
 
     .interval-total.is-possible {
-      color: #8B5CF6;
-      background: rgba(139, 92, 246, 0.14);
+      color: #4B5563;
+      background: #E5E7EB;
     }
 
     .m3-track-segment.status-U {
@@ -2132,10 +2139,10 @@
             </span>
             <span class="step-legend-item">
               <span class="step-legend-bar" style="background-color: var(--md-status-warn-fill);"></span>
-              Вероятное отключение
+              Электричество возможно
             </span>
             <span class="step-legend-item">
-              <span class="step-legend-bar" style="background-color: #8B5CF6;"></span>
+              <span class="step-legend-bar" style="background-color: #87909F;"></span>
               Возможное отключение
             </span>
           </div>
@@ -2191,9 +2198,9 @@
       P: {
         label: 'Возможное отключение',
         badge: 'Возможно',
-        colorVar: '#8B5CF6',
-        containerVar: 'rgba(139, 92, 246, 0.14)',
-        borderVar: '#8B5CF6'
+        colorVar: '#87909F',
+        containerVar: '#E5E7EB',
+        borderVar: '#AAB1BC'
       },
       R: {
         label: 'Нет электричества',
@@ -2203,8 +2210,8 @@
         borderVar: 'var(--md-sys-color-error-border)'
       },
       Y: {
-        label: 'Возможно отключение',
-        badge: 'Возм.',
+        label: 'Электричество возможно',
+        badge: 'Возможно',
         colorVar: 'var(--md-status-warn-fill)',
         containerVar: 'var(--md-status-warn-container)',
         borderVar: 'var(--md-status-warn-border)'
@@ -2427,8 +2434,8 @@
 
       const isLight = uiState.theme === 'light';
       const colors = isLight
-        ? { G: '#12A16B', Y: '#E09400', R: '#D93848', P: '#8B5CF6', U: '#87909F' }
-        : { G: '#34D399', Y: '#FBBF24', R: '#FF6B78', P: '#A78BFA', U: '#87909F' };
+        ? { G: '#12A16B', Y: '#E09400', R: '#D93848', P: '#87909F', U: '#87909F' }
+        : { G: '#34D399', Y: '#FBBF24', R: '#FF6B78', P: '#AAB1BC', U: '#87909F' };
 
       const gridColor = isLight ? 'rgba(18, 27, 46, 0.09)' : 'rgba(158, 176, 207, 0.12)';
       const textColor = isLight ? '#6B7E9E' : '#7A8EB2';
@@ -2462,7 +2469,7 @@
         if (status === 'R' || status === 'P' || status === 'Y') {
           const tint = status === 'Y'
             ? (isLight ? 'rgba(224, 148, 0, 0.10)' : 'rgba(251, 191, 36, 0.10)')
-            : (status === 'P' ? 'rgba(139, 92, 246, 0.12)' : (isLight ? 'rgba(217, 56, 72, 0.10)' : 'rgba(255, 107, 120, 0.12)'));
+            : (status === 'P' ? 'rgba(135, 144, 159, 0.14)' : (isLight ? 'rgba(217, 56, 72, 0.10)' : 'rgba(255, 107, 120, 0.12)'));
           svgContent += `<rect x="${x1}" y="${y}" width="${x2 - x1}" height="${H - padB - y}" fill="${tint}" />`;
         }
 
