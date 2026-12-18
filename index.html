@@ -698,26 +698,31 @@
       color: #FFFFFF;
     }
 
-    .m3-track-segment.status-A {
-      background-color: #A91F32;
+    .m3-track-segment.status-P {
+      background-color: #8B5CF6;
       color: #FFFFFF;
     }
 
-    .live-status-card.state-A {
-      background-color: var(--md-sys-color-error-container);
-      border-color: #A91F32;
+    .live-status-card.state-P {
+      background-color: rgba(139, 92, 246, 0.14);
+      border-color: #8B5CF6;
     }
 
-    .live-status-card.state-A .beacon-halo,
-    .live-status-card.state-A .beacon-core,
-    .live-status-card.state-A .live-status-badge {
-      background-color: #A91F32;
+    .live-status-card.state-P .beacon-halo,
+    .live-status-card.state-P .beacon-core,
+    .live-status-card.state-P .live-status-badge {
+      background-color: #8B5CF6;
       color: #FFFFFF;
     }
 
-    .interval-list.is-active .interval-item-index {
-      color: #A91F32;
-      background: var(--md-sys-color-error-container);
+    .interval-list.is-possible .interval-item-index {
+      color: #8B5CF6;
+      background: rgba(139, 92, 246, 0.14);
+    }
+
+    .interval-total.is-possible {
+      color: #8B5CF6;
+      background: rgba(139, 92, 246, 0.14);
     }
 
     .m3-track-segment.status-U {
@@ -2088,18 +2093,29 @@
           <section class="interval-block">
             <div class="interval-heading">
               <div>
-                <div class="interval-block-label">Актуальные отключения</div>
-                <div class="interval-block-hint">Подтверждённое текущее отключение</div>
+                <div class="interval-block-label">Вероятное отключение</div>
+                <div class="interval-block-hint">Вероятный период без электроснабжения</div>
               </div>
-              <span class="interval-total is-error" id="activeIntervalTotal">—</span>
+              <span class="interval-total is-warn" id="yellowIntervalTotal">—</span>
             </div>
-            <div id="activeSummaryCard" class="interval-list is-active" aria-live="polite"></div>
+            <div id="yellowSummaryCard" class="interval-list is-warn" aria-live="polite"></div>
           </section>
 
           <section class="interval-block">
             <div class="interval-heading">
               <div>
                 <div class="interval-block-label">Возможное отключение</div>
+                <div class="interval-block-hint">Новый статус источника расписания</div>
+              </div>
+              <span class="interval-total is-possible" id="possibleIntervalTotal">—</span>
+            </div>
+            <div id="possibleSummaryCard" class="interval-list is-possible" aria-live="polite"></div>
+          </section>
+
+          <section class="interval-block">
+            <div class="interval-heading">
+              <div>
+                <div class="interval-block-label">Отключение</div>
                 <div class="interval-block-hint">Переходные или нестабильные периоды</div>
               </div>
               <span class="interval-total is-warn" id="yellowIntervalTotal">—</span>
@@ -2123,11 +2139,11 @@
             </span>
             <span class="step-legend-item">
               <span class="step-legend-bar" style="background-color: var(--md-sys-color-error);"></span>
-              Плановое отключение
+              Нет света
             </span>
             <span class="step-legend-item">
-              <span class="step-legend-bar" style="background-color: #A91F32;"></span>
-              Актуальное отключение
+              <span class="step-legend-bar" style="background-color: #8B5CF6;"></span>
+              Возможное отключение
             </span>
             <span class="step-legend-item">
               <span class="step-legend-bar" style="background-color: var(--md-status-warn-fill);"></span>
@@ -2170,7 +2186,7 @@
 
     let QUEUE_6_1_DATA = { today: {dateLabel:'Загрузка…',outageDurationLabel:'—',slots:new Array(48).fill('G'),redText:'',yellowText:''}, tomorrow: {dateLabel:'Загрузка…',outageDurationLabel:'—',slots:new Array(48).fill('G'),redText:'',yellowText:''} };
     let sourcePayload = null;
-    const STATUS_MAP = { off:'R', sure_off:'A', probably:'Y', possible:'Y', possible_off:'Y', maybe_off:'Y', possible_outage:'Y', outage_possible:'Y', probably_off:'Y', maybe_outage:'Y', enable:'G', on:'G', unknown:'U' };
+    const STATUS_MAP = { off:'R', sure_off:'R', probably:'Y', probably_off:'Y', possible:'P', possible_off:'P', maybe_off:'P', possible_outage:'P', outage_possible:'P', maybe_outage:'P', enable:'G', on:'G', unknown:'U' };
     function rangesText(slots,status){const out=[];let i=0;while(i<48){if(slots[i]!==status){i++;continue;}let j=i+1;while(j<48&&slots[j]===status)j++;out.push(slotToTime(i)+'–'+slotToTime(j));i=j;}return out.length?out.join('; '):'Нет периодов';}
     function durationForStatus(slots,status){let n=0;for(const s of slots)if(s===status)n++;const mins=n*30,h=Math.floor(mins/60),m=mins%60;return h?(m?h+' ч '+m+' мин':h+' ч'):m+' мин';}
     function applyScheduleData(payload){
@@ -2183,15 +2199,15 @@
       if(uiState.day==='today'&&uiState.selectedStartSlot===null)uiState.currentMinutes=getNowMinutes();render(true);
     }
     const STATUS_META = {
-      A: {
-        label: 'Актуальное отключение',
-        badge: 'Сейчас',
-        colorVar: '#B42332',
-        containerVar: 'var(--md-sys-color-error-container)',
-        borderVar: 'var(--md-sys-color-error-border)'
+      P: {
+        label: 'Возможное отключение',
+        badge: 'Возможно',
+        colorVar: '#8B5CF6',
+        containerVar: 'rgba(139, 92, 246, 0.14)',
+        borderVar: '#8B5CF6'
       },
       R: {
-        label: 'Запланированное отключение',
+        label: 'Нет электричества',
         badge: 'Откл.',
         colorVar: 'var(--md-sys-color-error)',
         containerVar: 'var(--md-sys-color-error-container)',
@@ -2416,14 +2432,14 @@
         G: padT + plotH * 0.10,
         Y: padT + plotH * 0.40,
         R: padT + plotH * 0.70,
-        A: padT + plotH * 0.90,
+        P: padT + plotH * 0.90,
         U: padT + plotH * 0.40
       };
 
       const isLight = uiState.theme === 'light';
       const colors = isLight
-        ? { G: '#12A16B', Y: '#E09400', R: '#D93848', A: '#A91F32', U: '#87909F' }
-        : { G: '#34D399', Y: '#FBBF24', R: '#FF6B78', A: '#F43F5E', U: '#87909F' };
+        ? { G: '#12A16B', Y: '#E09400', R: '#D93848', P: '#8B5CF6', U: '#87909F' }
+        : { G: '#34D399', Y: '#FBBF24', R: '#FF6B78', P: '#A78BFA', U: '#87909F' };
 
       const gridColor = isLight ? 'rgba(18, 27, 46, 0.09)' : 'rgba(158, 176, 207, 0.12)';
       const textColor = isLight ? '#6B7E9E' : '#7A8EB2';
@@ -2433,8 +2449,8 @@
       [
         { key: 'G', label: 'ВКЛ' },
         { key: 'Y', label: 'ВОЗМ.' },
-        { key: 'R', label: 'ПЛАН' },
-        { key: 'A', label: 'ФАКТ' }
+        { key: 'R', label: 'ОТКЛ.' },
+        { key: 'P', label: 'ВОЗМ.' }
       ].forEach((lvl) => {
         const y = yCoords[lvl.key];
         svgContent += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${gridColor}" stroke-dasharray="3 3" stroke-width="1" />`;
@@ -2454,10 +2470,10 @@
         const y = yCoords[status];
         const stroke = colors[status];
 
-        if (status === 'R' || status === 'A' || status === 'Y') {
+        if (status === 'R' || status === 'P' || status === 'Y') {
           const tint = status === 'Y'
             ? (isLight ? 'rgba(224, 148, 0, 0.10)' : 'rgba(251, 191, 36, 0.10)')
-            : (status === 'A' ? 'rgba(169, 31, 50, 0.12)' : (isLight ? 'rgba(217, 56, 72, 0.10)' : 'rgba(255, 107, 120, 0.12)'));
+            : (status === 'P' ? 'rgba(139, 92, 246, 0.12)' : (isLight ? 'rgba(217, 56, 72, 0.10)' : 'rgba(255, 107, 120, 0.12)'));
           svgContent += `<rect x="${x1}" y="${y}" width="${x2 - x1}" height="${H - padB - y}" fill="${tint}" />`;
         }
 
@@ -2559,8 +2575,8 @@
 
       const unavailable = dayData.outageDurationLabel === 'Информация отсутствует';
       renderIntervalList('redSummaryCard', 'redIntervalTotal', dayData.slots, 'R', unavailable);
-      renderIntervalList('activeSummaryCard', 'activeIntervalTotal', dayData.slots, 'A', unavailable);
       renderIntervalList('yellowSummaryCard', 'yellowIntervalTotal', dayData.slots, 'Y', unavailable);
+      renderIntervalList('possibleSummaryCard', 'possibleIntervalTotal', dayData.slots, 'P', unavailable);
       renderStepLineChart(dayData.slots);
     }
 
