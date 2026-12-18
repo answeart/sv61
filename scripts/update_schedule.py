@@ -129,9 +129,8 @@ def main():
                 # these intervals into UNKNOWN and breaking the schedule.
                 is_possible_off = (
                     normalized_type in {
-                        "PROBABLY_OFF", "POSSIBLE_OFF", "MAYBE_OFF",
-                        "POSSIBLE_OUTAGE", "OUTAGE_POSSIBLE",
-                        "MAYBE_OUTAGE", "OFF_POSSIBLE",
+                        "POSSIBLE_OFF", "OFF_POSSIBLE", "POSSIBLE_OUTAGE",
+                        "OUTAGE_POSSIBLE", "MAYBE_OFF", "MAYBE_OUTAGE",
                         "POSSIBLE", "MAYBE", "UNCERTAIN_OFF",
                         "POTENTIAL_OFF", "POSSIBLE_DISCONNECTION",
                         "DISCONNECTION_POSSIBLE",
@@ -144,7 +143,8 @@ def main():
 
                 status = (
                     "off" if normalized_type in ("OFF", "SURE_OFF")
-                    else "probably" if is_possible_off
+                    else "possible" if is_possible_off
+                    else "probably" if normalized_type in ("PROBABLY_OFF", "PROBABLE_OFF")
                     else "enable" if normalized_type in ("ENABLE", "ON", "POWER_ON")
                     else "unknown"
                 )
