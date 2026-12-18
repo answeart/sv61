@@ -24,7 +24,7 @@ except (KeyError, TypeError, ValueError):
     raise SystemExit("Отсутствует корректный updated_at")
 
 parsed_dates = []
-valid_statuses = {"off", "probably", "enable", "unknown"}
+valid_statuses = {"off", "probably", "possible", "enable", "unknown"}
 for day in data["days"]:
     try:
         parsed_dates.append(date.fromisoformat(day["date"]))
