@@ -2133,7 +2133,7 @@
 
     let QUEUE_6_1_DATA = { today: {dateLabel:'Загрузка…',outageDurationLabel:'—',slots:new Array(48).fill('G'),redText:'',yellowText:''}, tomorrow: {dateLabel:'Загрузка…',outageDurationLabel:'—',slots:new Array(48).fill('G'),redText:'',yellowText:''} };
     let sourcePayload = null;
-    const STATUS_MAP = { off:'R', probably:'Y', enable:'G', unknown:'U' };
+    const STATUS_MAP = { off:'R', sure_off:'R', probably:'Y', possible:'Y', possible_off:'Y', maybe_off:'Y', possible_outage:'Y', outage_possible:'Y', probably_off:'Y', maybe_outage:'Y', enable:'G', on:'G', unknown:'U' };
     function rangesText(slots,status){const out=[];let i=0;while(i<48){if(slots[i]!==status){i++;continue;}let j=i+1;while(j<48&&slots[j]===status)j++;out.push(slotToTime(i)+'–'+slotToTime(j));i=j;}return out.length?out.join('; '):'Нет периодов';}
     function durationForStatus(slots,status){let n=0;for(const s of slots)if(s===status)n++;const mins=n*30,h=Math.floor(mins/60),m=mins%60;return h?(m?h+' ч '+m+' мин':h+' ч'):m+' мин';}
     function applyScheduleData(payload){
