@@ -2222,9 +2222,9 @@
       P: {
         label: 'Возможное отключение',
         badge: 'Возможно',
-        colorVar: '#87909F',
-        containerVar: '#E5E7EB',
-        borderVar: '#AAB1BC'
+        colorVar: 'var(--md-status-possible-fill)',
+        containerVar: 'var(--md-status-possible-container)',
+        borderVar: 'var(--md-status-possible-border)'
       },
       R: {
         label: 'Нет электричества',
@@ -2374,7 +2374,7 @@
       const selectedSeg=uiState.selectedStartSlot!==null?segments.find(s=>s.startSlot===uiState.selectedStartSlot):null;
       const hint=document.getElementById('inspectorHint'),box=document.getElementById('segmentInspector'),dot=document.getElementById('inspectorDot'),chip=document.getElementById('inspectorChip'),range=document.getElementById('inspectorRange'),duration=document.getElementById('inspectorDuration'),statusLine=document.getElementById('inspectorStatusLine'),clearBtn=document.getElementById('inspectorClearBtn');
       if(!selectedSeg){hint.classList.remove('is-hidden');box.classList.remove('is-active');clearBtn.classList.remove('is-visible');return;}
-      const meta=STATUS_META[selectedSeg.status];hint.classList.add('is-hidden');box.classList.add('is-active');box.style.backgroundColor=meta.containerVar;box.style.borderColor=meta.borderVar;dot.style.backgroundColor=meta.colorVar;chip.textContent='Выбранный отрезок';chip.style.backgroundColor=meta.colorVar;chip.style.color='#FFFFFF';range.textContent=selectedSeg.rangeLabel;duration.textContent='('+selectedSeg.durationLabel+')';statusLine.textContent=meta.label+' • Выделен весь непрерывный участок';statusLine.style.color=meta.colorVar;clearBtn.classList.add('is-visible');
+      const meta=STATUS_META[selectedSeg.status];hint.classList.add('is-hidden');box.classList.add('is-active');box.style.backgroundColor=meta.containerVar;box.style.borderColor=meta.borderVar;dot.style.backgroundColor=meta.colorVar;chip.textContent='Выбранный отрезок';chip.style.backgroundColor=meta.colorVar;chip.style.color=selectedSeg.status==='P'?'var(--md-status-possible-text)':'#FFFFFF';range.textContent=selectedSeg.rangeLabel;duration.textContent='('+selectedSeg.durationLabel+')';statusLine.textContent=meta.label+' • Выделен весь непрерывный участок';statusLine.style.color=meta.colorVar;clearBtn.classList.add('is-visible');
     }
     function renderSegmentedTrack(segments, animateWave = false) {
       const track = document.getElementById('m3SegmentedTrack');
