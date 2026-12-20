@@ -1927,6 +1927,38 @@
         transition-duration: 0.01ms !important;
       }
     }
+  
+    /* Four distinct schedule states. Unknown data is deliberately separate. */
+    :root {
+      --md-status-possible-fill:#F3F4F6; --md-status-possible-text:#273244;
+      --md-status-possible-container:rgba(243,244,246,.13); --md-status-possible-border:rgba(243,244,246,.58);
+      --md-status-unknown-fill:#667085; --md-status-unknown-container:rgba(102,112,133,.18); --md-status-unknown-border:rgba(148,163,184,.34);
+    }
+    html[data-theme="light"] {
+      --md-status-possible-fill:#9CA3AF; --md-status-possible-text:#111827;
+      --md-status-possible-container:#F3F4F6; --md-status-possible-border:#9CA3AF;
+      --md-status-unknown-fill:#667085; --md-status-unknown-container:#E5E7EB; --md-status-unknown-border:#98A2B3;
+    }
+    .m3-track-segment.status-P {background:var(--md-status-possible-fill);color:var(--md-status-possible-text);border:1px solid var(--md-status-possible-border);}
+    .live-status-card.state-P {background:var(--md-status-possible-container);border-color:var(--md-status-possible-border);color:var(--md-sys-color-on-surface);}
+    .live-status-card.state-P .beacon-halo,.live-status-card.state-P .beacon-core {background:var(--md-status-possible-fill);}
+    .live-status-card.state-P .live-status-badge,.floating-time-pill.state-P {background:var(--md-status-possible-fill);color:var(--md-status-possible-text);}
+    .m3-track-segment.status-U {background:var(--md-status-unknown-fill);color:#fff;background-image:repeating-linear-gradient(135deg,transparent 0 5px,rgba(255,255,255,.16) 5px 7px);}
+    .live-status-card.state-U {background:var(--md-status-unknown-container);border-color:var(--md-status-unknown-border);color:var(--md-sys-color-on-surface);}
+    .live-status-card.state-U .beacon-halo,.live-status-card.state-U .beacon-core,.live-status-card.state-U .live-status-badge,.floating-time-pill.state-U {background:var(--md-status-unknown-fill);color:#fff;}
+    .interval-list.is-possible .interval-item-index,.interval-total.is-possible {color:var(--md-status-possible-text);background:var(--md-status-possible-container);border:1px solid var(--md-status-possible-border);}
+    .legend-dot-off {background:var(--md-sys-color-error);}
+    .legend-dot-uncertain {background:var(--md-status-warn-fill);}
+    .legend-dot-possible {background:var(--md-status-possible-fill);border:1px solid var(--md-status-possible-border);}
+    .legend-dot-on {background:var(--md-status-on-fill);}
+    .legend-list {gap:12px 20px;line-height:1.45;}
+    .legend-entry {min-height:24px;}
+    .legend-dot {width:13px;height:13px;border-radius:4px;}
+    .interval-list.is-possible .interval-item {border-color:var(--md-status-possible-border);background:var(--md-status-possible-container);}
+    .interval-list.is-possible .interval-item-time,.interval-list.is-possible .interval-item-duration {color:var(--md-sys-color-on-surface);}
+    .step-chart-legend {line-height:1.5;}
+    @media(max-width:640px){.legend-list{grid-template-columns:1fr;gap:9px;font-size:13px;}.legend-entry{align-items:flex-start;}.legend-dot{margin-top:3px;flex:0 0 13px;}}
+
   </style>
 </head>
 <body>
@@ -2021,18 +2053,10 @@
 
         <!-- Color Legend -->
         <div class="legend-list">
-          <span class="legend-entry">
-            <span class="legend-dot" style="background-color: var(--md-sys-color-error);"></span>
-            Электричество отсутствует
-          </span>
-          <span class="legend-entry">
-            <span class="legend-dot" style="background-color: var(--md-status-warn-fill);"></span>
-            Возможно отключение
-          </span>
-          <span class="legend-entry">
-            <span class="legend-dot" style="background-color: var(--md-status-on-fill);"></span>
-            Электричество есть
-          </span>
+          <span class="legend-entry"><span class="legend-dot legend-dot-off"></span>🔴 Отключение</span>
+          <span class="legend-entry"><span class="legend-dot legend-dot-uncertain"></span>🟡 Возможное включение / отключение</span>
+          <span class="legend-entry"><span class="legend-dot legend-dot-possible"></span>⚪ Возможное отключение</span>
+          <span class="legend-entry"><span class="legend-dot legend-dot-on"></span>🟢 Есть электричество</span>
         </div>
 
         <!-- Compact Hint at Rest -->
@@ -2100,8 +2124,8 @@
           <section class="interval-block">
             <div class="interval-heading">
               <div>
-                <div class="interval-block-label">Электричество возможно</div>
-                <div class="interval-block-hint">Периоды, когда подача электричества не гарантирована</div>
+                <div class="interval-block-label">Возможное включение / отключение</div>
+                <div class="interval-block-hint">Переходные интервалы: состояние электроснабжения может измениться</div>
               </div>
               <span class="interval-total is-warn" id="yellowIntervalTotal">—</span>
             </div>
@@ -2139,10 +2163,10 @@
             </span>
             <span class="step-legend-item">
               <span class="step-legend-bar" style="background-color: var(--md-status-warn-fill);"></span>
-              Электричество возможно
+              Возможное включение / отключение
             </span>
             <span class="step-legend-item">
-              <span class="step-legend-bar" style="background-color: #87909F;"></span>
+              <span class="step-legend-bar" style="background-color: var(--md-status-possible-fill);"></span>
               Возможное отключение
             </span>
           </div>
@@ -2151,7 +2175,7 @@
 
       <!-- Yellow Intervals Info Callout -->
       <div class="info-callout">
-        Жёлтые интервалы — возможное отключение или переходный период. Фактическая ситуация может измениться.
+        🟡 Жёлтый — возможное включение или отключение. ⚪ Светлый — возможное отключение по данным источника. Эти интервалы не равны подтверждённому отключению.
       </div>
     </section>
 
@@ -2210,7 +2234,7 @@
         borderVar: 'var(--md-sys-color-error-border)'
       },
       Y: {
-        label: 'Электричество возможно',
+        label: 'Возможное включение / отключение',
         badge: 'Возможно',
         colorVar: 'var(--md-status-warn-fill)',
         containerVar: 'var(--md-status-warn-container)',
@@ -2428,14 +2452,14 @@
         G: padT + plotH * 0.10,
         Y: padT + plotH * 0.40,
         R: padT + plotH * 0.70,
-        P: padT + plotH * 0.90,
-        U: padT + plotH * 0.40
+        P: padT + plotH * 0.70,
+        U: padT + plotH * 0.90
       };
 
       const isLight = uiState.theme === 'light';
       const colors = isLight
-        ? { G: '#12A16B', Y: '#E09400', R: '#D93848', P: '#87909F', U: '#87909F' }
-        : { G: '#34D399', Y: '#FBBF24', R: '#FF6B78', P: '#AAB1BC', U: '#87909F' };
+        ? { G: '#12A16B', Y: '#E09400', R: '#D93848', P: '#9CA3AF', U: '#667085' }
+        : { G: '#34D399', Y: '#FBBF24', R: '#FF6B78', P: '#F3F4F6', U: '#667085' };
 
       const gridColor = isLight ? 'rgba(18, 27, 46, 0.09)' : 'rgba(158, 176, 207, 0.12)';
       const textColor = isLight ? '#6B7E9E' : '#7A8EB2';
@@ -2446,7 +2470,8 @@
         { key: 'G', label: 'ВКЛ' },
         { key: 'Y', label: 'ВЕРОЯТ.' },
         { key: 'R', label: 'ОТКЛ.' },
-        { key: 'P', label: 'ВОЗМ.' }
+        { key: 'P', label: 'ВОЗМ. ОТКЛ.' },
+        { key: 'U', label: 'НЕТ ДАННЫХ' }
       ].forEach((lvl) => {
         const y = yCoords[lvl.key];
         svgContent += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${gridColor}" stroke-dasharray="3 3" stroke-width="1" />`;
@@ -2466,10 +2491,10 @@
         const y = yCoords[status];
         const stroke = colors[status];
 
-        if (status === 'R' || status === 'P' || status === 'Y') {
+        if (status === 'R' || status === 'P' || status === 'Y' || status === 'U') {
           const tint = status === 'Y'
             ? (isLight ? 'rgba(224, 148, 0, 0.10)' : 'rgba(251, 191, 36, 0.10)')
-            : (status === 'P' ? 'rgba(135, 144, 159, 0.14)' : (isLight ? 'rgba(217, 56, 72, 0.10)' : 'rgba(255, 107, 120, 0.12)'));
+            : (status === 'P' ? (isLight ? 'rgba(156, 163, 175, 0.22)' : 'rgba(243, 244, 246, 0.14)') : (status === 'U' ? 'rgba(102, 112, 133, 0.10)' : (isLight ? 'rgba(217, 56, 72, 0.10)' : 'rgba(255, 107, 120, 0.12)')));
           svgContent += `<rect x="${x1}" y="${y}" width="${x2 - x1}" height="${H - padB - y}" fill="${tint}" />`;
         }
 
