@@ -1996,7 +1996,7 @@
           <span class="beacon-core"></span>
         </div>
         <div class="live-status-text">
-          <div id="liveStatusHeading" class="live-status-heading">Нет электричества</div>
+          <div id="liveStatusHeading" class="live-status-heading">Отключение</div>
           <div id="liveStatusSub" class="live-status-sub">Сейчас • 09:00–11:30 • очередь 6.1</div>
         </div>
       </div>
@@ -2054,7 +2054,7 @@
         <!-- Color Legend -->
         <div class="legend-list">
           <span class="legend-entry"><span class="legend-dot legend-dot-off"></span>Отключение</span>
-          <span class="legend-entry"><span class="legend-dot legend-dot-uncertain"></span>Возможное включение / отключение</span>
+          <span class="legend-entry"><span class="legend-dot legend-dot-uncertain"></span>Возможное включение</span>
           <span class="legend-entry"><span class="legend-dot legend-dot-possible"></span>Возможное отключение</span>
           <span class="legend-entry"><span class="legend-dot legend-dot-on"></span>Есть электричество</span>
         </div>
@@ -2075,7 +2075,7 @@
                 <span id="inspectorDuration" class="inspector-duration">(2 ч 30 мин)</span>
               </div>
               <div id="inspectorStatusLine" class="inspector-status-line">
-                Нет электричества
+                Отключение
               </div>
             </div>
           </div>
@@ -2094,7 +2094,7 @@
         </div>
         <div class="kv-row">
           <span class="kv-key">Состояние сейчас</span>
-          <span id="kvCurrentState" class="kv-val">Нет электричества</span>
+          <span id="kvCurrentState" class="kv-val">Отключение</span>
         </div>
         <div class="kv-row">
           <span class="kv-key">Данные обновлены</span>
@@ -2124,7 +2124,7 @@
           <section class="interval-block">
             <div class="interval-heading">
               <div>
-                <div class="interval-block-label">Возможное включение / отключение</div>
+                <div class="interval-block-label">Возможное включение</div>
                 <div class="interval-block-hint">Переходные интервалы: состояние электроснабжения может измениться</div>
               </div>
               <span class="interval-total is-warn" id="yellowIntervalTotal">—</span>
@@ -2155,15 +2155,15 @@
           <div class="step-chart-legend">
             <span class="step-legend-item">
               <span class="step-legend-bar" style="background-color: var(--md-status-on-fill);"></span>
-              Есть свет
+              Есть электричество
             </span>
             <span class="step-legend-item">
               <span class="step-legend-bar" style="background-color: var(--md-sys-color-error);"></span>
-              Подтверждённое отключение
+              Отключение
             </span>
             <span class="step-legend-item">
               <span class="step-legend-bar" style="background-color: var(--md-status-warn-fill);"></span>
-              Возможное включение / отключение
+              Возможное включение
             </span>
             <span class="step-legend-item">
               <span class="step-legend-bar" style="background-color: var(--md-status-possible-fill);"></span>
@@ -2227,21 +2227,21 @@
         borderVar: 'var(--md-status-possible-border)'
       },
       R: {
-        label: 'Нет электричества',
+        label: 'Отключение',
         badge: 'Откл.',
         colorVar: 'var(--md-sys-color-error)',
         containerVar: 'var(--md-sys-color-error-container)',
         borderVar: 'var(--md-sys-color-error-border)'
       },
       Y: {
-        label: 'Возможное включение / отключение',
+        label: 'Возможное включение',
         badge: 'Возможно',
         colorVar: 'var(--md-status-warn-fill)',
         containerVar: 'var(--md-status-warn-container)',
         borderVar: 'var(--md-status-warn-border)'
       },
       G: {
-        label: 'Электричество есть',
+        label: 'Есть электричество',
         badge: 'Вкл.',
         colorVar: 'var(--md-status-on-fill)',
         containerVar: 'var(--md-status-on-container)',
@@ -2467,9 +2467,9 @@
       let svgContent = '';
 
       [
-        { key: 'G', label: 'ВКЛ' },
-        { key: 'Y', label: 'ВЕРОЯТ.' },
-        { key: 'R', label: 'ОТКЛ.' },
+        { key: 'G', label: 'ЕСТЬ СВЕТ' },
+        { key: 'Y', label: 'ВОЗМ. ВКЛ.' },
+        { key: 'R', label: 'ОТКЛЮЧЕНИЕ' },
         { key: 'P', label: 'ВОЗМ. ОТКЛ.' },
         { key: 'U', label: 'НЕТ ДАННЫХ' }
       ].forEach((lvl) => {
